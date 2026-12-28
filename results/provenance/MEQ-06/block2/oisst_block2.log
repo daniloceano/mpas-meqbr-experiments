@@ -1,0 +1,781 @@
+[2026-12-28T18:27:39Z] START download
+[INFO] 2023-07-01 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230701.nc
+[INFO] 2023-07-02 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230702.nc
+[INFO] 2023-07-03 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230703.nc
+[INFO] 2023-07-04 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230704.nc
+[INFO] 2023-07-05 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230705.nc
+[INFO] 2023-07-06 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230706.nc
+[INFO] 2023-07-07 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230707.nc
+[INFO] 2023-07-08 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230708.nc
+[INFO] 2023-07-09 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230709.nc
+[INFO] 2023-07-10 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230710.nc
+[INFO] 2023-07-11 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230711.nc
+[INFO] 2023-07-12 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230712.nc
+[INFO] 2023-07-13 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230713.nc
+[INFO] 2023-07-14 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230714.nc
+[INFO] 2023-07-15 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230715.nc
+[INFO] 2023-07-16 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230716.nc
+[INFO] 2023-07-17 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230717.nc
+[INFO] 2023-07-18 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230718.nc
+[INFO] 2023-07-19 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230719.nc
+[INFO] 2023-07-20 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230720.nc
+[INFO] 2023-07-21 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230721.nc
+[INFO] 2023-07-22 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230722.nc
+[INFO] 2023-07-23 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230723.nc
+[INFO] 2023-07-24 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230724.nc
+[INFO] 2023-07-25 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230725.nc
+[INFO] 2023-07-26 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230726.nc
+[INFO] 2023-07-27 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230727.nc
+[INFO] 2023-07-28 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230728.nc
+[INFO] 2023-07-29 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230729.nc
+[INFO] 2023-07-30 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230730.nc
+[INFO] 2023-07-31 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230731.nc
+[INFO] 2023-08-01 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230801.nc
+[INFO] 2023-08-02 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230802.nc
+[INFO] 2023-08-03 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230803.nc
+[INFO] 2023-08-04 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230804.nc
+[INFO] 2023-08-05 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230805.nc
+[INFO] 2023-08-06 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230806.nc
+[INFO] 2023-08-07 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230807.nc
+[INFO] 2023-08-08 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230808.nc
+[INFO] 2023-08-09 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230809.nc
+[INFO] 2023-08-10 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230810.nc
+[INFO] 2023-08-11 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230811.nc
+[INFO] 2023-08-12 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230812.nc
+[INFO] 2023-08-13 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230813.nc
+[INFO] 2023-08-14 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230814.nc
+[INFO] 2023-08-15 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230815.nc
+[INFO] 2023-08-16 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230816.nc
+[INFO] 2023-08-17 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230817.nc
+[INFO] 2023-08-18 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230818.nc
+[INFO] 2023-08-19 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230819.nc
+[INFO] 2023-08-20 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230820.nc
+[INFO] 2023-08-21 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230821.nc
+[INFO] 2023-08-22 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230822.nc
+[INFO] 2023-08-23 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230823.nc
+[INFO] 2023-08-24 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230824.nc
+[INFO] 2023-08-25 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230825.nc
+[INFO] 2023-08-26 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230826.nc
+[INFO] 2023-08-27 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230827.nc
+[INFO] 2023-08-28 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230828.nc
+[INFO] 2023-08-29 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230829.nc
+[INFO] 2023-08-30 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230830.nc
+[INFO] 2023-08-31 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230831.nc
+[INFO] 2023-09-01 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230901.nc
+[INFO] 2023-09-02 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230902.nc
+[INFO] 2023-09-03 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230903.nc
+[INFO] 2023-09-04 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230904.nc
+[INFO] 2023-09-05 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230905.nc
+[INFO] 2023-09-06 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230906.nc
+[INFO] 2023-09-07 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230907.nc
+[INFO] 2023-09-08 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230908.nc
+[INFO] 2023-09-09 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230909.nc
+[INFO] 2023-09-10 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230910.nc
+[INFO] 2023-09-11 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230911.nc
+[INFO] 2023-09-12 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230912.nc
+[INFO] 2023-09-13 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230913.nc
+[INFO] 2023-09-14 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230914.nc
+[INFO] 2023-09-15 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230915.nc
+[INFO] 2023-09-16 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230916.nc
+[INFO] 2023-09-17 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230917.nc
+[INFO] 2023-09-18 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230918.nc
+[INFO] 2023-09-19 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230919.nc
+[INFO] 2023-09-20 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230920.nc
+[INFO] 2023-09-21 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230921.nc
+[INFO] 2023-09-22 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230922.nc
+[INFO] 2023-09-23 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230923.nc
+[INFO] 2023-09-24 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230924.nc
+[INFO] 2023-09-25 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230925.nc
+[INFO] 2023-09-26 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230926.nc
+[INFO] 2023-09-27 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230927.nc
+[INFO] 2023-09-28 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230928.nc
+[INFO] 2023-09-29 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230929.nc
+[INFO] 2023-09-30 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20230930.nc
+[INFO] 2023-10-01 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231001.nc
+[INFO] 2023-10-02 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231002.nc
+[INFO] 2023-10-03 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231003.nc
+[INFO] 2023-10-04 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231004.nc
+[INFO] 2023-10-05 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231005.nc
+[INFO] 2023-10-06 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231006.nc
+[INFO] 2023-10-07 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231007.nc
+[INFO] 2023-10-08 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231008.nc
+[INFO] 2023-10-09 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231009.nc
+[INFO] 2023-10-10 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231010.nc
+[INFO] 2023-10-11 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231011.nc
+[INFO] 2023-10-12 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231012.nc
+[INFO] 2023-10-13 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231013.nc
+[INFO] 2023-10-14 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231014.nc
+[INFO] 2023-10-15 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231015.nc
+[INFO] 2023-10-16 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231016.nc
+[INFO] 2023-10-17 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231017.nc
+[INFO] 2023-10-18 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231018.nc
+[INFO] 2023-10-19 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231019.nc
+[INFO] 2023-10-20 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231020.nc
+[INFO] 2023-10-21 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231021.nc
+[INFO] 2023-10-22 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231022.nc
+[INFO] 2023-10-23 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231023.nc
+[INFO] 2023-10-24 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231024.nc
+[INFO] 2023-10-25 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231025.nc
+[INFO] 2023-10-26 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231026.nc
+[INFO] 2023-10-27 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231027.nc
+[INFO] 2023-10-28 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231028.nc
+[INFO] 2023-10-29 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231029.nc
+[INFO] 2023-10-30 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231030.nc
+[INFO] 2023-10-31 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231031.nc
+[INFO] 2023-11-01 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231101.nc
+[INFO] 2023-11-02 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231102.nc
+[INFO] 2023-11-03 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231103.nc
+[INFO] 2023-11-04 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231104.nc
+[INFO] 2023-11-05 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231105.nc
+[INFO] 2023-11-06 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231106.nc
+[INFO] 2023-11-07 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231107.nc
+[INFO] 2023-11-08 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231108.nc
+[INFO] 2023-11-09 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231109.nc
+[INFO] 2023-11-10 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231110.nc
+[INFO] 2023-11-11 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231111.nc
+[INFO] 2023-11-12 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231112.nc
+[INFO] 2023-11-13 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231113.nc
+[INFO] 2023-11-14 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231114.nc
+[INFO] 2023-11-15 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231115.nc
+[INFO] 2023-11-16 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231116.nc
+[INFO] 2023-11-17 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231117.nc
+[INFO] 2023-11-18 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231118.nc
+[INFO] 2023-11-19 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231119.nc
+[INFO] 2023-11-20 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231120.nc
+[INFO] 2023-11-21 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231121.nc
+[INFO] 2023-11-22 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231122.nc
+[INFO] 2023-11-23 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231123.nc
+[INFO] 2023-11-24 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231124.nc
+[INFO] 2023-11-25 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231125.nc
+[INFO] 2023-11-26 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231126.nc
+[INFO] 2023-11-27 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231127.nc
+[INFO] 2023-11-28 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231128.nc
+[INFO] 2023-11-29 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231129.nc
+[INFO] 2023-11-30 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231130.nc
+[INFO] 2023-12-01 -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2/oisst-avhrr-v02r01.20231201.nc
+[OK] 154 OISST file(s) in /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2
+[INFO] Next: python oisst_to_intermediate.py --indir /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2 --start 2023-07-01 --end 2023-12-01
+[2026-12-28T18:33:34Z] END download rc=0 355s
+[2026-12-28T18:33:34Z] START convert
+[INFO] oisst-avhrr-v02r01.20230701.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.10 degC
+SST:2023-07-01_00
+[OK] SST:2023-07-01_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230702.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.93 degC
+SST:2023-07-02_00
+[OK] SST:2023-07-02_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230703.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.87 degC
+SST:2023-07-03_00
+[OK] SST:2023-07-03_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230704.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.74 degC
+SST:2023-07-04_00
+[OK] SST:2023-07-04_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230705.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.70 degC
+SST:2023-07-05_00
+[OK] SST:2023-07-05_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230706.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.89 degC
+SST:2023-07-06_00
+[OK] SST:2023-07-06_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230707.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.20 degC
+SST:2023-07-07_00
+[OK] SST:2023-07-07_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230708.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.19 degC
+SST:2023-07-08_00
+[OK] SST:2023-07-08_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230709.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.52 degC
+SST:2023-07-09_00
+[OK] SST:2023-07-09_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230710.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.74 degC
+SST:2023-07-10_00
+[OK] SST:2023-07-10_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230711.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.85 degC
+SST:2023-07-11_00
+[OK] SST:2023-07-11_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230712.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.00 degC
+SST:2023-07-12_00
+[OK] SST:2023-07-12_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230713.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.06 degC
+SST:2023-07-13_00
+[OK] SST:2023-07-13_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230714.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.05 degC
+SST:2023-07-14_00
+[OK] SST:2023-07-14_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230715.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.03 degC
+SST:2023-07-15_00
+[OK] SST:2023-07-15_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230716.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.86 degC
+SST:2023-07-16_00
+[OK] SST:2023-07-16_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230717.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.92 degC
+SST:2023-07-17_00
+[OK] SST:2023-07-17_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230718.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.09 degC
+SST:2023-07-18_00
+[OK] SST:2023-07-18_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230719.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.36 degC
+SST:2023-07-19_00
+[OK] SST:2023-07-19_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230720.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.45 degC
+SST:2023-07-20_00
+[OK] SST:2023-07-20_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230721.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.10 degC
+SST:2023-07-21_00
+[OK] SST:2023-07-21_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230722.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.94 degC
+SST:2023-07-22_00
+[OK] SST:2023-07-22_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230723.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.95 degC
+SST:2023-07-23_00
+[OK] SST:2023-07-23_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230724.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.80 degC
+SST:2023-07-24_00
+[OK] SST:2023-07-24_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230725.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.84 degC
+SST:2023-07-25_00
+[OK] SST:2023-07-25_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230726.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.78 degC
+SST:2023-07-26_00
+[OK] SST:2023-07-26_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230727.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.87 degC
+SST:2023-07-27_00
+[OK] SST:2023-07-27_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230728.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.23 degC
+SST:2023-07-28_00
+[OK] SST:2023-07-28_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230729.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.66 degC
+SST:2023-07-29_00
+[OK] SST:2023-07-29_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230730.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.61 degC
+SST:2023-07-30_00
+[OK] SST:2023-07-30_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230731.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.75 degC
+SST:2023-07-31_00
+[OK] SST:2023-07-31_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230801.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.91 degC
+SST:2023-08-01_00
+[OK] SST:2023-08-01_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230802.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.84 degC
+SST:2023-08-02_00
+[OK] SST:2023-08-02_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230803.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.97 degC
+SST:2023-08-03_00
+[OK] SST:2023-08-03_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230804.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.84 degC
+SST:2023-08-04_00
+[OK] SST:2023-08-04_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230805.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.75 degC
+SST:2023-08-05_00
+[OK] SST:2023-08-05_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230806.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.72 degC
+SST:2023-08-06_00
+[OK] SST:2023-08-06_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230807.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.99 degC
+SST:2023-08-07_00
+[OK] SST:2023-08-07_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230808.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..36.47 degC
+SST:2023-08-08_00
+[OK] SST:2023-08-08_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230809.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..36.33 degC
+SST:2023-08-09_00
+[OK] SST:2023-08-09_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230810.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.95 degC
+SST:2023-08-10_00
+[OK] SST:2023-08-10_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230811.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.85 degC
+SST:2023-08-11_00
+[OK] SST:2023-08-11_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230812.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.98 degC
+SST:2023-08-12_00
+[OK] SST:2023-08-12_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230813.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..36.35 degC
+SST:2023-08-13_00
+[OK] SST:2023-08-13_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230814.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..36.40 degC
+SST:2023-08-14_00
+[OK] SST:2023-08-14_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230815.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..36.34 degC
+SST:2023-08-15_00
+[OK] SST:2023-08-15_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230816.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..36.28 degC
+SST:2023-08-16_00
+[OK] SST:2023-08-16_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230817.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.89 degC
+SST:2023-08-17_00
+[OK] SST:2023-08-17_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230818.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.47 degC
+SST:2023-08-18_00
+[OK] SST:2023-08-18_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230819.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.46 degC
+SST:2023-08-19_00
+[OK] SST:2023-08-19_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230820.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.48 degC
+SST:2023-08-20_00
+[OK] SST:2023-08-20_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230821.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.78 degC
+SST:2023-08-21_00
+[OK] SST:2023-08-21_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230822.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.90 degC
+SST:2023-08-22_00
+[OK] SST:2023-08-22_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230823.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..36.00 degC
+SST:2023-08-23_00
+[OK] SST:2023-08-23_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230824.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.85 degC
+SST:2023-08-24_00
+[OK] SST:2023-08-24_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230825.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.91 degC
+SST:2023-08-25_00
+[OK] SST:2023-08-25_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230826.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.81 degC
+SST:2023-08-26_00
+[OK] SST:2023-08-26_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230827.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.72 degC
+SST:2023-08-27_00
+[OK] SST:2023-08-27_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230828.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.66 degC
+SST:2023-08-28_00
+[OK] SST:2023-08-28_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230829.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.61 degC
+SST:2023-08-29_00
+[OK] SST:2023-08-29_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230830.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.49 degC
+SST:2023-08-30_00
+[OK] SST:2023-08-30_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230831.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.23 degC
+SST:2023-08-31_00
+[OK] SST:2023-08-31_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230901.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.84 degC
+SST:2023-09-01_00
+[OK] SST:2023-09-01_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230902.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.03 degC
+SST:2023-09-02_00
+[OK] SST:2023-09-02_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230903.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.02 degC
+SST:2023-09-03_00
+[OK] SST:2023-09-03_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230904.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.91 degC
+SST:2023-09-04_00
+[OK] SST:2023-09-04_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230905.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.14 degC
+SST:2023-09-05_00
+[OK] SST:2023-09-05_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230906.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.26 degC
+SST:2023-09-06_00
+[OK] SST:2023-09-06_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230907.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.41 degC
+SST:2023-09-07_00
+[OK] SST:2023-09-07_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230908.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.52 degC
+SST:2023-09-08_00
+[OK] SST:2023-09-08_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230909.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.45 degC
+SST:2023-09-09_00
+[OK] SST:2023-09-09_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230910.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.51 degC
+SST:2023-09-10_00
+[OK] SST:2023-09-10_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230911.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.72 degC
+SST:2023-09-11_00
+[OK] SST:2023-09-11_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230912.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.40 degC
+SST:2023-09-12_00
+[OK] SST:2023-09-12_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230913.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.30 degC
+SST:2023-09-13_00
+[OK] SST:2023-09-13_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230914.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.32 degC
+SST:2023-09-14_00
+[OK] SST:2023-09-14_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230915.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.22 degC
+SST:2023-09-15_00
+[OK] SST:2023-09-15_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230916.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.00 degC
+SST:2023-09-16_00
+[OK] SST:2023-09-16_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230917.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.92 degC
+SST:2023-09-17_00
+[OK] SST:2023-09-17_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230918.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.66 degC
+SST:2023-09-18_00
+[OK] SST:2023-09-18_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230919.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.63 degC
+SST:2023-09-19_00
+[OK] SST:2023-09-19_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230920.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.78 degC
+SST:2023-09-20_00
+[OK] SST:2023-09-20_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230921.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.06 degC
+SST:2023-09-21_00
+[OK] SST:2023-09-21_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230922.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.05 degC
+SST:2023-09-22_00
+[OK] SST:2023-09-22_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230923.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..35.01 degC
+SST:2023-09-23_00
+[OK] SST:2023-09-23_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230924.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.95 degC
+SST:2023-09-24_00
+[OK] SST:2023-09-24_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230925.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.90 degC
+SST:2023-09-25_00
+[OK] SST:2023-09-25_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230926.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.79 degC
+SST:2023-09-26_00
+[OK] SST:2023-09-26_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230927.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.53 degC
+SST:2023-09-27_00
+[OK] SST:2023-09-27_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230928.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.62 degC
+SST:2023-09-28_00
+[OK] SST:2023-09-28_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230929.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.63 degC
+SST:2023-09-29_00
+[OK] SST:2023-09-29_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20230930.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.58 degC
+SST:2023-09-30_00
+[OK] SST:2023-09-30_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231001.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.34 degC
+SST:2023-10-01_00
+[OK] SST:2023-10-01_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231002.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.46 degC
+SST:2023-10-02_00
+[OK] SST:2023-10-02_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231003.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.42 degC
+SST:2023-10-03_00
+[OK] SST:2023-10-03_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231004.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.47 degC
+SST:2023-10-04_00
+[OK] SST:2023-10-04_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231005.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.56 degC
+SST:2023-10-05_00
+[OK] SST:2023-10-05_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231006.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.22 degC
+SST:2023-10-06_00
+[OK] SST:2023-10-06_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231007.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.24 degC
+SST:2023-10-07_00
+[OK] SST:2023-10-07_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231008.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.27 degC
+SST:2023-10-08_00
+[OK] SST:2023-10-08_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231009.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.07 degC
+SST:2023-10-09_00
+[OK] SST:2023-10-09_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231010.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..34.11 degC
+SST:2023-10-10_00
+[OK] SST:2023-10-10_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231011.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.99 degC
+SST:2023-10-11_00
+[OK] SST:2023-10-11_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231012.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.99 degC
+SST:2023-10-12_00
+[OK] SST:2023-10-12_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231013.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.71 degC
+SST:2023-10-13_00
+[OK] SST:2023-10-13_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231014.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.59 degC
+SST:2023-10-14_00
+[OK] SST:2023-10-14_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231015.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.43 degC
+SST:2023-10-15_00
+[OK] SST:2023-10-15_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231016.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.36 degC
+SST:2023-10-16_00
+[OK] SST:2023-10-16_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231017.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.30 degC
+SST:2023-10-17_00
+[OK] SST:2023-10-17_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231018.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.37 degC
+SST:2023-10-18_00
+[OK] SST:2023-10-18_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231019.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.29 degC
+SST:2023-10-19_00
+[OK] SST:2023-10-19_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231020.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.43 degC
+SST:2023-10-20_00
+[OK] SST:2023-10-20_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231021.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.53 degC
+SST:2023-10-21_00
+[OK] SST:2023-10-21_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231022.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.27 degC
+SST:2023-10-22_00
+[OK] SST:2023-10-22_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231023.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.14 degC
+SST:2023-10-23_00
+[OK] SST:2023-10-23_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231024.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.33 degC
+SST:2023-10-24_00
+[OK] SST:2023-10-24_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231025.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.54 degC
+SST:2023-10-25_00
+[OK] SST:2023-10-25_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231026.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.40 degC
+SST:2023-10-26_00
+[OK] SST:2023-10-26_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231027.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.50 degC
+SST:2023-10-27_00
+[OK] SST:2023-10-27_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231028.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.18 degC
+SST:2023-10-28_00
+[OK] SST:2023-10-28_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231029.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.29 degC
+SST:2023-10-29_00
+[OK] SST:2023-10-29_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231030.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.15 degC
+SST:2023-10-30_00
+[OK] SST:2023-10-30_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231031.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..32.91 degC
+SST:2023-10-31_00
+[OK] SST:2023-10-31_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231101.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..32.72 degC
+SST:2023-11-01_00
+[OK] SST:2023-11-01_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231102.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..32.54 degC
+SST:2023-11-02_00
+[OK] SST:2023-11-02_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231103.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..32.51 degC
+SST:2023-11-03_00
+[OK] SST:2023-11-03_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231104.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..32.41 degC
+SST:2023-11-04_00
+[OK] SST:2023-11-04_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231105.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..32.27 degC
+SST:2023-11-05_00
+[OK] SST:2023-11-05_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231106.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..32.64 degC
+SST:2023-11-06_00
+[OK] SST:2023-11-06_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231107.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..32.25 degC
+SST:2023-11-07_00
+[OK] SST:2023-11-07_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231108.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..32.29 degC
+SST:2023-11-08_00
+[OK] SST:2023-11-08_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231109.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..32.48 degC
+SST:2023-11-09_00
+[OK] SST:2023-11-09_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231110.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..32.21 degC
+SST:2023-11-10_00
+[OK] SST:2023-11-10_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231111.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..31.96 degC
+SST:2023-11-11_00
+[OK] SST:2023-11-11_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231112.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..31.77 degC
+SST:2023-11-12_00
+[OK] SST:2023-11-12_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231113.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..31.64 degC
+SST:2023-11-13_00
+[OK] SST:2023-11-13_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231114.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..31.61 degC
+SST:2023-11-14_00
+[OK] SST:2023-11-14_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231115.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..31.51 degC
+SST:2023-11-15_00
+[OK] SST:2023-11-15_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231116.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..31.51 degC
+SST:2023-11-16_00
+[OK] SST:2023-11-16_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231117.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..31.46 degC
+SST:2023-11-17_00
+[OK] SST:2023-11-17_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231118.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..31.41 degC
+SST:2023-11-18_00
+[OK] SST:2023-11-18_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231119.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..31.35 degC
+SST:2023-11-19_00
+[OK] SST:2023-11-19_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231120.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..31.39 degC
+SST:2023-11-20_00
+[OK] SST:2023-11-20_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231121.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..31.42 degC
+SST:2023-11-21_00
+[OK] SST:2023-11-21_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231122.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..31.44 degC
+SST:2023-11-22_00
+[OK] SST:2023-11-22_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231123.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.40 degC
+SST:2023-11-23_00
+[OK] SST:2023-11-23_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231124.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..33.70 degC
+SST:2023-11-24_00
+[OK] SST:2023-11-24_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231125.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..31.78 degC
+SST:2023-11-25_00
+[OK] SST:2023-11-25_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231126.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..31.69 degC
+SST:2023-11-26_00
+[OK] SST:2023-11-26_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231127.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..31.42 degC
+SST:2023-11-27_00
+[OK] SST:2023-11-27_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231128.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..32.23 degC
+SST:2023-11-28_00
+[OK] SST:2023-11-28_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231129.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..31.47 degC
+SST:2023-11-29_00
+[OK] SST:2023-11-29_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231130.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..31.83 degC
+SST:2023-11-30_00
+[OK] SST:2023-11-30_00 (12.4 MB)
+[INFO] oisst-avhrr-v02r01.20231201.nc
+[QC] coastal-safe SST: preserved 691,150 ocean cells; extended 345,650 land cells from nearest ocean; ocean range -1.80..31.97 degC
+SST:2023-12-01_00
+[OK] SST:2023-12-01_00 (12.4 MB)
+[OK] wrote 154 SST: intermediate file(s) -> /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/oisst_corrected_block2
+[INFO] Next: run init_atmosphere config_init_case=8 with config_sfc_prefix='SST' (see README 'SST / sea-ice update').
+[2026-12-28T18:34:15Z] END convert rc=0 41s
+OVERLAP 2023-07-01 identical
+raw=154 prelim=0 sst_block2=154/154 sst_total=772/772
+[2026-12-28T18:34:16Z] ALL DONE

@@ -1,0 +1,6 @@
+records new 772 2021-10-21_00:00:00 2023-12-01_00:00:00 | block 1 619 2021-10-21_00:00:00 2023-07-01_00:00:00 | common 619
+variables equal set: True
+xtime identical in all common times
+Time identical in all common times
+sst identical in all common times
+xice identical in all common times

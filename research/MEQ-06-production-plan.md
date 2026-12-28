@@ -11,8 +11,8 @@
 | Início da integração (spin-up) | 2021-10-21 00 UTC |
 | Início da produção (fim do spin-up) | 2021-11-01 00 UTC — 11 dias de spin-up descartados, como na perna 2021 das rodadas validadas (a perna 2022 teve 10) |
 | Duração | aberta, em trechos mensais por restart |
-| Ponto de decisão 1 | 2023-06-30 (fim do dia; restart de 2023-07-01 00 UTC) |
-| Ponto de decisão 2 | 2023-11-30 (restart de 2023-12-01 00 UTC) |
+| Ponto de decisão 1 | 2023-06-30 (fim do dia; restart de 2023-07-01 00 UTC) — **alcançado em 24/12/2026; continuar até o ponto 2** (`DEC-MEQ-007`, 28/12/2026) |
+| Ponto de decisão 2 | 2023-11-30 (restart de 2023-12-01 00 UTC) — parada obrigatória |
 | Ponto de decisão 3 | 2025-01-31 (restart de 2025-02-01 00 UTC) |
 | Continuação além de cada ponto | exige nova autorização do responsável (nova `DEC-MEQ-NNN`) |
 
@@ -77,6 +77,13 @@ Comparar nov/2021 da produção (90 processos, fixação) com a rodada existente
 | sfc_update (OISST diária corrigida) | 34 731 176 B por perna de 41 dias (~0,85 MB/dia) | ~0,5 GB |
 | **Total do bloco 1** | | **~455 GB** |
 
+**Bloco 2 (MEQ-06.9, autorizado em 28/12/2026):** 2023-07-01 00 UTC → 2023-12-01 00 UTC (153 dias; ponto de decisão 2). Mesmos scripts e configuração do bloco 1:
+
+- ERA5: 613 horários de 6 em 6 h, em pedidos mensais (`era5_block2_monthly.py`). O horário comum 2023-07-01 00 do bloco 1 não é sobrescrito.
+- `sfc_update`: arquivo novo cobrindo 2021-10-21 → 2023-12-01 (`preproc/sfc_blocks1_2/`); o do bloco 1 é preservado, e os horários comuns devem ter valores idênticos. Portão da SST obrigatório.
+- LBC: 5 trechos mensais (2023-07 a 2023-11; 617 arquivos, ~98 GB), com manifesto e a mesma regra de partida.
+- Produção (MEQ-06.10, autorizada em 28/12/2026): 153 dias simulados, ~7,8 dias de máquina à vazão média medida no bloco 1 (19,7 dias/dia). Saída horária de ~0,71 TB e ~0,35 TB de restarts diários, mantidos até a revisão ao fim de nov/2023.
+
 - **Tempo (estimativa, sem contar o download):** o pré-processamento da perna 2022 da `EXP03` (`run_preproc_2022.log` no Swell; `init_atmosphere` casos 7/9/8) levou ≈ 148 s para 41 dias. O registro versionado em `results/provenance/EXP03_2022/` dá `preproc.elapsed_seconds` = 149 s (2026-10-14 16:12:25 → 16:14:54 UTC) e 12 s para a conversão da OISST (`oisst_conversion.elapsed_seconds`). Extrapolado linearmente para os 618 dias do bloco 1: ~37 min de pré-processamento e ~3 min de conversão da OISST. O download do ERA5 não está incluído e tende a dominar. A MEQ-06.5 mede e registra o tempo real do 1º mês antes de seguir.
 - **Fonte dos números:** LBC, init e sfc_update em `docs/provenance/MEQ-05.5-benchmark-complement-record.md`; o valor do ERA5 (~2,85 GB/mês) foi informado na missão e **não está registrado no repositório**; a MEQ-06.5 deve medi-lo e registrá-lo em `data/metadata/`.
 - **Pré-processamento incremental (MEQ-06.5, 21/11/2026):** dentro do bloco 1, o `sfc_update` é gerado de uma vez para o bloco inteiro (a OISST corrigida está completa) e as LBC são geradas mês a mês, conforme o ERA5 chega. Para cada mês N gera-se `lbc_manifest_<AAAA-MM>.txt` (horários de 6 em 6 h do início do mês até o 00 UTC do dia 1 do mês seguinte, inclusive; contagem esperada × encontrada; tamanho e MD5 de cada arquivo; status `PRONTO`/`FALHA`). O 1º "mês" é o spin-up, 2021-10-21 00 → 2021-11-01 00. **Regra de partida:** um trecho N só começa se o manifesto de N estiver `PRONTO`, cobrindo do início do trecho até o 00 UTC do dia 1 do mês seguinte, inclusive, e se o `sfc_update` cobrir até o fim do trecho. Isso não muda a física, o namelist nem a configuração do `init_atmosphere` (mesmas etapas da `EXP03`).
@@ -110,7 +117,9 @@ Vazão de referência: **25,2 dias simulados por dia de máquina** (90 compactos
 
 1. **MEQ-06.5** — pré-processamento do bloco 1 (2021-10-21 → 2023-07-01): download do ERA5 com proveniência, OISST com correção costeira, `init`, `lbc` e `sfc_update`; portão `check_sst_forcing.py`; MD5 de tudo; medição do tempo.
 2. **MEQ-06.6** — teste de restart (2 dias contínuos × 1+1) a 90 processos.
-3. **MEQ-06.7** — produção até o ponto de decisão 1 (2023-06-30), com o teste 60 × 90 em nov/2021 analisado logo após o 1º trecho. Pré-requisito: decisão da lista de saída (c).
+3. **MEQ-06.7** (concluída em 24/12/2026) — produção até o ponto de decisão 1 (2023-06-30), com o teste 60 × 90 em nov/2021 analisado logo após o 1º trecho. Pré-requisito: decisão da lista de saída (c).
+4. **MEQ-06.9** — decisão de continuidade (`DEC-MEQ-007`) e pré-processamento do bloco 2 (2023-07-01 → 2023-12-01).
+5. **MEQ-06.10** — produção do bloco 2 até o ponto de decisão 2 (2023-11-30), com parada obrigatória em 2023-12-01 00 UTC. Planejada (autorizada em 28/12/2026).
 
 ## j) Limitações
 
@@ -122,7 +131,7 @@ Vazão de referência: **25,2 dias simulados por dia de máquina** (90 compactos
 - Espaço livre em disco de 13/11/2026 não versionado.
 
 **Novas:**
-- Invariância 60 × 90 não testada até a MEQ-06.7; se houver diferença, nov/2021 da produção e da seleção não são idênticos.
+- Invariância 60 × 90: testada na MEQ-06.7 e ampliada na MEQ-06.9. As rodadas **não** são idênticas (RMS a 100 m de 0,45 a 0,61 m/s nos sítios), com viés de no máximo 0,25 % e sem crescimento no mês (`DEC-MEQ-007`); nov/2021 da produção e da seleção não são, portanto, a mesma série.
 - ANM-1/PPE1A sem altura nem fuso informados (horário tratado como UTC); qualificação por avaliação independente não versionada.
 - Volume do ERA5 por mês não registrado no repositório; tempo de pré-processamento estimado por extrapolação linear de uma perna de 41 dias (download não incluído).
 - `6754c6f` é uma reaplicação do PR #19 em `master`, não o merge registrado em `develop`; conteúdo idêntico nos arquivos do PR, demais diferenças de histórico não avaliadas.

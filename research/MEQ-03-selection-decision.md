@@ -177,3 +177,38 @@ Período da produção climatológica da `EXP03` e extensão do escopo de 1 ano 
 - **Limitações:** invariância 60 × 90 ainda não testada (será medida em nov/2021); fuso e altura da ANM-1/PPE1A não informados (horário tratado como UTC no painel); o controle de qualidade do SODAR é mais simples que o do P0 (nota de 13/11/2026 da `DEC-MEQ-003`); custo e disco além do 1º ponto de decisão são projeções do benchmark, não medições da rodada longa.
 - **Consequências:** MEQ-06 em andamento com o plano `research/MEQ-06-production-plan.md`. Esta entrada **não autoriza** pré-processamento, testes nem integrações: cada missão (MEQ-06.5, 06.6, 06.7) exige autorização própria.
 - **Condição de revisão:** em cada ponto de decisão (continuar, parar ou alterar), por nova entrada `DEC-MEQ-NNN`; ou se o teste 60 × 90 ou o teste de restart indicarem diferença não aceitável. Esta entrada não é apagada.
+
+---
+
+## Registro de decisão `DEC-MEQ-007`
+
+Continuação da produção climatológica da `EXP03` além do ponto de decisão 1. Entrada no formato da seção 7 do [ROADMAP](ROADMAP.md); as entradas `DEC-MEQ-001` a `DEC-MEQ-006` acima não são apagadas nem alteradas.
+
+- **Identificador:** `DEC-MEQ-007`
+- **Data:** 28/12/2026
+- **Frente:** MEQ-06 — Integrações climatológicas
+- **Referencia:** `DEC-MEQ-006` (exerce a decisão prevista no ponto 1; mantém o restante); `DEC-MEQ-005` (90 processos compactos com fixação); `DEC-MEQ-001` (configuração `EXP03`).
+- **Enunciado:**
+  1. A produção **continua de 2023-06-30 até 2023-11-30** (ponto de decisão 2), a partir do restart de 2023-07-01 00 UTC, com a mesma configuração: física, malha, níveis, passo de tempo, 90 processos, partição, fixação e lista de saída.
+  2. **Parada obrigatória em 2023-12-01 00 UTC.** Seguir até 2025-01-31 (ponto de decisão 3) continua exigindo nova autorização.
+  3. **Restarts:** os 595 restarts fora da regra de retenção do bloco 1 são mantidos; a remoção será reavaliada ao fim de nov/2023. O restart de 2023-07-01 00 UTC (2 284 781 648 B, MD5 `f5e699504baa15bff830eda888bb86b5`) é o ponto de partida do bloco 2 e não pode ser apagado.
+- **Responsável pela aprovação:** o pesquisador responsável, em 28/12/2026.
+- **Alternativas consideradas:** parar em 2023-06-30 (ponto de decisão 1) ou seguir direto até 2025-01-31 (ponto de decisão 3).
+- **Justificativa:** completar dois ciclos anuais (nov/2021–out/2023). O teste 60 × 90 (nov/2021, 721 h; velocidade do vento, 90 menos 60 processos) mostra **médias mensais equivalentes; sem reprodutibilidade hora a hora**:
+
+  | Altura | Local | Máx. abs. (m/s) | RMS (m/s) | Viés (m/s) | Viés (% da média) |
+  |---|---|---|---|---|---|
+  | 10 m | Domínio | 14,22 | 0,622 | +0,006 | +0,13 |
+  | 10 m | P0 e P1 (mesma célula) | 2,47 | 0,514 | +0,013 | +0,17 |
+  | 10 m | LPI | 2,70 | 0,427 | +0,002 | +0,02 |
+  | 10 m | ANM | 1,76 | 0,381 | −0,015 | −0,17 |
+  | 100 m | Domínio | 16,77 | 0,866 | +0,008 | +0,13 |
+  | 100 m | P0 e P1 (mesma célula) | 3,05 | 0,609 | +0,021 | +0,25 |
+  | 100 m | LPI | 3,01 | 0,504 | +0,007 | +0,06 |
+  | 100 m | ANM | 2,02 | 0,450 | −0,018 | −0,17 |
+
+  O RMS por blocos de 5 dias, a 100 m no domínio, foi 0,86, 0,94, 0,79, 0,76, 0,85 e 0,97 m/s, sem crescimento ao longo do mês. **Hipótese** para a causa, não demonstrada: caos numérico, isto é, crescimento de diferenças de arredondamento que dependem da decomposição do domínio.
+- **Fontes:** decisão comunicada pelo responsável em 28/12/2026; `results/provenance/MEQ-06/production/test_60x90/` (`compare_60x90_summary.txt`, commit `df1be91`; viés em `compare_60x90_bias_summary.txt`, MEQ-06.9); integridade da série do bloco 1 em `results/provenance/MEQ-06/production/history_series_check.txt` (PR #41, merge `8e1bfa2`).
+- **Limitações:** as rodadas de 60 e 90 processos **não** são idênticas hora a hora: já diferem em 2021-11-01 00, após o spin-up, e a diferença máxima no domínio é grande em células e horas isoladas. O teste cobre um só mês, e o efeito nas métricas de validação contra observações de nov/2021 ainda não foi medido. P0 e P1 caem na mesma célula oceânica do modelo.
+- **Consequências:** o pré-processamento do bloco 2 (2023-07-01 00 → 2023-12-01 00 UTC) é feito na MEQ-06.9. Esta entrada **não inicia** a integração: a produção do bloco 2 é a MEQ-06.10, com autorização própria.
+- **Condição de revisão:** ao alcançar 2023-12-01 00 UTC, por nova entrada `DEC-MEQ-NNN`; ou antes, se houver instabilidade numérica ou falha no portão da SST. Esta entrada não é apagada.

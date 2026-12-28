@@ -31,3 +31,11 @@ Small text records copied from Swell (`runs/meqbr_05km_oval_meq02a/meq06_product
 - `test_60x90/`: 60 × 90 comparison, Nov/2021.
 - `history_series_check.txt`, `.tsv`: integrity check of the whole hourly series (`check_history_series.py`). Result: 14833/14833 files read, 34 variables each, internal time correct, no non-finite values in the five fields read (u10, v10, t2m, surface pressure, ocean SST); the other variables were not scanned. The five hours computed twice around the 2026-12-11 shutdown (2022-10-16 01-05) are bit-identical in all 34 variables. The 0 K `t2m` minimum is the initial instant only (2021-10-21 00), where surface diagnostics are not computed yet, as in EXP03.
 - Retention: 595 restarts listed in `restarts_deletable_pending_authorization.txt`; none deleted.
+
+## MEQ-06.9 — continuation decision and block 2 preprocessing (`block2/`)
+- Period 2023-07-01 00 → 2023-12-01 00 UTC (`DEC-MEQ-007`). Same scripts, configuration and MPAS commit as block 1; the block 2 scripts are copies with only period, names and overwrite protection changed.
+- Starting restart: `run/restart.2023-07-01_00.00.00.nc`, 2 284 781 648 B, MD5 `f5e699504baa15bff830eda888bb86b5`, 296 variables read, all finite. **Must never be deleted.**
+- OISST: 154/154 days, 0 preliminary; the 2023-07-01 intermediate is byte-identical to block 1.
+- `sfc_update`: new file `preproc/sfc_blocks1_2/` (2021-10-21 → 2023-12-01, 772 records, 636 113 936 B, MD5 `31e536c5595d7dcdb2215841d398e0c8`, case 8 in 193 s). SST gate **PASS** (`sst_gate_blocks1_2.log`). All 619 records shared with block 1 are identical (`sfc_blocks1_2_vs_block1.txt`); the block 1 file is untouched.
+- ERA5 (613 times) and the monthly LBC (2023-07 to 2023-11) were still in progress when this was written.
+- 60 × 90 test, bias and time evolution: `production/test_60x90/compare_60x90_bias_summary.txt` (`production/compare_60x90_bias.py`).
