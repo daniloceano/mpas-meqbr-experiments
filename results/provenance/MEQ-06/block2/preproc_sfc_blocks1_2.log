@@ -1,0 +1,5 @@
+[INFO] MPAS env: PNETCDF=/home/danilocs/mpas-build/libs  (PIO/NETCDF unset -> SMIOL I/O)
+[INFO] mpirun -> /home/danilocs/mpas-build/libs/bin/mpirun
+[2026-12-28T18:34:27Z] sfc_blocks1_2 | 2021-10-21_00:00:00 -> 2023-12-01_00:00:00 | cases 8 | linked 2473 ERA5, 772 SST
+[2026-12-28T18:37:40Z] case 8 OK 193s
+[2026-12-28T18:37:40Z] sfc_blocks1_2 done exit=0 init=0 lbc=0 sfc=1
