@@ -1,0 +1,2 @@
+dce4bf8dbfb79f4bdc0a00f7084c8606  namelist.atmosphere
+1739c91a902771a9d778b1c4a826f722  /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/manifests/lbc_manifest_2023-02.txt

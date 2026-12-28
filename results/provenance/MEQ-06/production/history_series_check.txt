@@ -1,0 +1,14 @@
+files read: 14833/14833
+number of variables per file: {34: 14833}
+problems: 0
+u10: min=-22.67 max=17.37
+v10: min=-19.52 max=18.66
+t2m: min=0 max=314.2
+surface_pressure: min=8.979e+04 max=1.023e+05
+sst_ocean: min=297.7 max=305
+recomputed history.2022-10-16_01.00.00.nc: 34 variables, 0 differ []
+recomputed history.2022-10-16_02.00.00.nc: 34 variables, 0 differ []
+recomputed history.2022-10-16_03.00.00.nc: 34 variables, 0 differ []
+recomputed history.2022-10-16_04.00.00.nc: 34 variables, 0 differ []
+recomputed history.2022-10-16_05.00.00.nc: 34 variables, 0 differ []
+DONE

@@ -1,0 +1,2 @@
+78bc29aa8930c095dd12a5384e3dde94  namelist.atmosphere
+c9a58e41f4d132f482c9c0e0133dd6a6  /p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/manifests/lbc_manifest_2022-11.txt

@@ -143,6 +143,462 @@
       },
       "convert_seconds": 24.2,
       "convert_fail": []
+    },
+    {
+      "month": "2022-01",
+      "n_times": 124,
+      "first": "2022-01-01_00",
+      "last": "2022-01-31_18",
+      "files": {
+        "pl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_pl_202201.grib",
+          "bytes": 925812520,
+          "md5": "69c20d02f8495006a739cb06e66e6f14",
+          "download_seconds": 12398.9,
+          "dataset": "reanalysis-era5-pressure-levels"
+        },
+        "sl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_sl_202201.grib",
+          "bytes": 80862136,
+          "md5": "afbd21b56f1e21ebb2aa5db973064c8e",
+          "download_seconds": 23069.8,
+          "dataset": "reanalysis-era5-single-levels"
+        }
+      },
+      "convert_seconds": 48.1,
+      "convert_fail": []
+    },
+    {
+      "month": "2022-02",
+      "n_times": 112,
+      "first": "2022-02-01_00",
+      "last": "2022-02-28_18",
+      "files": {
+        "pl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_pl_202202.grib",
+          "bytes": 836217760,
+          "md5": "439f156402796549c4756e96b3b91ffd",
+          "download_seconds": 18220.0,
+          "dataset": "reanalysis-era5-pressure-levels"
+        },
+        "sl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_sl_202202.grib",
+          "bytes": 73036768,
+          "md5": "0a5091607b303c5b57fabae7547dca06",
+          "download_seconds": 16396.6,
+          "dataset": "reanalysis-era5-single-levels"
+        }
+      },
+      "convert_seconds": 22.0,
+      "convert_fail": []
+    },
+    {
+      "month": "2022-03",
+      "n_times": 124,
+      "first": "2022-03-01_00",
+      "last": "2022-03-31_18",
+      "files": {
+        "pl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_pl_202203.grib",
+          "bytes": 925812520,
+          "md5": "a0b816bb84917764f0ab22dd9b6ede46",
+          "download_seconds": 22143.9,
+          "dataset": "reanalysis-era5-pressure-levels"
+        },
+        "sl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_sl_202203.grib",
+          "bytes": 80862136,
+          "md5": "a7411afa976c2e4dedeb4173857af056",
+          "download_seconds": 23326.1,
+          "dataset": "reanalysis-era5-single-levels"
+        }
+      },
+      "convert_seconds": 68.2,
+      "convert_fail": []
+    },
+    {
+      "month": "2022-04",
+      "n_times": 120,
+      "first": "2022-04-01_00",
+      "last": "2022-04-30_18",
+      "files": {
+        "pl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_pl_202204.grib",
+          "bytes": 895947600,
+          "md5": "12a156b5ec7d71b47f72454c4a8f708a",
+          "download_seconds": 19770.1,
+          "dataset": "reanalysis-era5-pressure-levels"
+        },
+        "sl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_sl_202204.grib",
+          "bytes": 78253680,
+          "md5": "0071c0d28582ca3dccdf3c70daa96f70",
+          "download_seconds": 19072.2,
+          "dataset": "reanalysis-era5-single-levels"
+        }
+      },
+      "convert_seconds": 58.0,
+      "convert_fail": []
+    },
+    {
+      "month": "2022-05",
+      "n_times": 124,
+      "first": "2022-05-01_00",
+      "last": "2022-05-31_18",
+      "files": {
+        "pl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_pl_202205.grib",
+          "bytes": 925812520,
+          "md5": "8ebeb080427bcffa2e060f3a6532eb6a",
+          "download_seconds": 17100.2,
+          "dataset": "reanalysis-era5-pressure-levels"
+        },
+        "sl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_sl_202205.grib",
+          "bytes": 80862136,
+          "md5": "0913696be19d7d8222e7483cf33aa3ae",
+          "download_seconds": 18583.5,
+          "dataset": "reanalysis-era5-single-levels"
+        }
+      },
+      "convert_seconds": 61.0,
+      "convert_fail": []
+    },
+    {
+      "month": "2022-06",
+      "n_times": 120,
+      "first": "2022-06-01_00",
+      "last": "2022-06-30_18",
+      "files": {
+        "pl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_pl_202206.grib",
+          "bytes": 895947600,
+          "md5": "824a65413a351ac7935453c960b4b4a8",
+          "download_seconds": 24729.2,
+          "dataset": "reanalysis-era5-pressure-levels"
+        },
+        "sl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_sl_202206.grib",
+          "bytes": 78253680,
+          "md5": "055c855e3cfa2116b2c731a5c5568196",
+          "download_seconds": 17873.5,
+          "dataset": "reanalysis-era5-single-levels"
+        }
+      },
+      "convert_seconds": 46.4,
+      "convert_fail": []
+    },
+    {
+      "month": "2022-07",
+      "n_times": 124,
+      "first": "2022-07-01_00",
+      "last": "2022-07-31_18",
+      "files": {
+        "pl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_pl_202207.grib",
+          "bytes": 925812520,
+          "md5": "8520cc2d88cde760afad6c9eeb36294b",
+          "download_seconds": 25740.6,
+          "dataset": "reanalysis-era5-pressure-levels"
+        },
+        "sl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_sl_202207.grib",
+          "bytes": 80862136,
+          "md5": "96dd7792fd17c73388cabd0890aef436",
+          "download_seconds": 34209.6,
+          "dataset": "reanalysis-era5-single-levels"
+        }
+      },
+      "convert_seconds": 50.1,
+      "convert_fail": []
+    },
+    {
+      "month": "2022-08",
+      "n_times": 124,
+      "first": "2022-08-01_00",
+      "last": "2022-08-31_18",
+      "files": {
+        "pl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_pl_202208.grib",
+          "bytes": 925812520,
+          "md5": "0a01ff0517364ad4926f2130ee0e0a3d",
+          "download_seconds": 24669.9,
+          "dataset": "reanalysis-era5-pressure-levels"
+        },
+        "sl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_sl_202208.grib",
+          "bytes": 80862136,
+          "md5": "546888c112d4edc0f5bce39b3b4abd0f",
+          "download_seconds": 23776.9,
+          "dataset": "reanalysis-era5-single-levels"
+        }
+      },
+      "convert_seconds": 47.2,
+      "convert_fail": []
+    },
+    {
+      "month": "2022-09",
+      "n_times": 120,
+      "first": "2022-09-01_00",
+      "last": "2022-09-30_18",
+      "files": {
+        "pl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_pl_202209.grib",
+          "bytes": 895947600,
+          "md5": "3d157023b0345f67201a92f177f38af7",
+          "download_seconds": 28911.9,
+          "dataset": "reanalysis-era5-pressure-levels"
+        },
+        "sl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_sl_202209.grib",
+          "bytes": 78253680,
+          "md5": "b057f2807ea397591237d7c89e90c79b",
+          "download_seconds": 20753.7,
+          "dataset": "reanalysis-era5-single-levels"
+        }
+      },
+      "convert_seconds": 45.8,
+      "convert_fail": []
+    },
+    {
+      "month": "2022-10",
+      "n_times": 124,
+      "first": "2022-10-01_00",
+      "last": "2022-10-31_18",
+      "files": {
+        "pl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_pl_202210.grib",
+          "bytes": 925812520,
+          "md5": "31e867d7d2b88e70d48645964b489090",
+          "download_seconds": 16664.3,
+          "dataset": "reanalysis-era5-pressure-levels"
+        },
+        "sl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_sl_202210.grib",
+          "bytes": 80861888,
+          "md5": "7deb75e96e310e805dfe838f3a810874",
+          "download_seconds": 19054.6,
+          "dataset": "reanalysis-era5-single-levels"
+        }
+      },
+      "convert_seconds": 47.6,
+      "convert_fail": []
+    },
+    {
+      "month": "2022-11",
+      "n_times": 120,
+      "first": "2022-11-01_00",
+      "last": "2022-11-30_18",
+      "files": {
+        "pl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_pl_202211.grib",
+          "bytes": 895947600,
+          "md5": "3eab9d468eb0cee4334cacb601e3a25a",
+          "download_seconds": 22445.5,
+          "dataset": "reanalysis-era5-pressure-levels"
+        },
+        "sl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_sl_202211.grib",
+          "bytes": 78253440,
+          "md5": "a49c63637917544d1146ee41ffaade74",
+          "download_seconds": 20508.0,
+          "dataset": "reanalysis-era5-single-levels"
+        }
+      },
+      "convert_seconds": 45.7,
+      "convert_fail": []
+    },
+    {
+      "month": "2022-12",
+      "n_times": 124,
+      "first": "2022-12-01_00",
+      "last": "2022-12-31_18",
+      "files": {
+        "pl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_pl_202212.grib",
+          "bytes": 925812520,
+          "md5": "75dba91a88b5684a960fdb3d40a3f637",
+          "download_seconds": 18151.1,
+          "dataset": "reanalysis-era5-pressure-levels"
+        },
+        "sl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_sl_202212.grib",
+          "bytes": 80861888,
+          "md5": "9baa8416fd8ef1f841091b7b1db638d0",
+          "download_seconds": 15901.5,
+          "dataset": "reanalysis-era5-single-levels"
+        }
+      },
+      "convert_seconds": 47.9,
+      "convert_fail": []
+    },
+    {
+      "month": "2023-01",
+      "n_times": 124,
+      "first": "2023-01-01_00",
+      "last": "2023-01-31_18",
+      "files": {
+        "pl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_pl_202301.grib",
+          "bytes": 925812520,
+          "md5": "bc70c97edb47b7b36d24b86604cf5f4d",
+          "download_seconds": 16043.6,
+          "dataset": "reanalysis-era5-pressure-levels"
+        },
+        "sl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_sl_202301.grib",
+          "bytes": 80861888,
+          "md5": "6085eb778605458034cc89013c9a3011",
+          "download_seconds": 16683.2,
+          "dataset": "reanalysis-era5-single-levels"
+        }
+      },
+      "convert_seconds": 49.6,
+      "convert_fail": []
+    },
+    {
+      "month": "2023-02",
+      "n_times": 112,
+      "first": "2023-02-01_00",
+      "last": "2023-02-28_18",
+      "files": {
+        "pl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_pl_202302.grib",
+          "bytes": 836217760,
+          "md5": "1730c4996c3b5ffc393e8f1412715e9d",
+          "download_seconds": 15424.1,
+          "dataset": "reanalysis-era5-pressure-levels"
+        },
+        "sl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_sl_202302.grib",
+          "bytes": 73036544,
+          "md5": "7993f11cd29b49a76417a4f177da513b",
+          "download_seconds": 156289.1,
+          "dataset": "reanalysis-era5-single-levels"
+        }
+      },
+      "convert_seconds": 43.3,
+      "convert_fail": []
+    },
+    {
+      "month": "2023-03",
+      "n_times": 124,
+      "first": "2023-03-01_00",
+      "last": "2023-03-31_18",
+      "files": {
+        "pl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_pl_202303.grib",
+          "bytes": 925812520,
+          "md5": "82a0bb6469f0dc0ae5f15c1f8337c974",
+          "download_seconds": 1990.8,
+          "dataset": "reanalysis-era5-pressure-levels"
+        },
+        "sl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_sl_202303.grib",
+          "bytes": 80861888,
+          "md5": "5db6736d23b1c28107819d686846ea10",
+          "download_seconds": 18170.5,
+          "dataset": "reanalysis-era5-single-levels"
+        }
+      },
+      "convert_seconds": 47.2,
+      "convert_fail": []
+    },
+    {
+      "month": "2023-04",
+      "n_times": 120,
+      "first": "2023-04-01_00",
+      "last": "2023-04-30_18",
+      "files": {
+        "pl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_pl_202304.grib",
+          "bytes": 895947600,
+          "md5": "d38ea7df1e733bbb1320ae547ccf2caa",
+          "download_seconds": 14923.8,
+          "dataset": "reanalysis-era5-pressure-levels"
+        },
+        "sl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_sl_202304.grib",
+          "bytes": 78253440,
+          "md5": "2fdf71deb0027979c519878b508dfa7c",
+          "download_seconds": 13373.2,
+          "dataset": "reanalysis-era5-single-levels"
+        }
+      },
+      "convert_seconds": 43.9,
+      "convert_fail": []
+    },
+    {
+      "month": "2023-05",
+      "n_times": 124,
+      "first": "2023-05-01_00",
+      "last": "2023-05-31_18",
+      "files": {
+        "pl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_pl_202305.grib",
+          "bytes": 925812520,
+          "md5": "2fe25d170f70994b1f95f01ac591380f",
+          "download_seconds": 16763.6,
+          "dataset": "reanalysis-era5-pressure-levels"
+        },
+        "sl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_sl_202305.grib",
+          "bytes": 80861888,
+          "md5": "65762554188b41beb565ce4f506d8e53",
+          "download_seconds": 21650.7,
+          "dataset": "reanalysis-era5-single-levels"
+        }
+      },
+      "convert_seconds": 46.8,
+      "convert_fail": []
+    },
+    {
+      "month": "2023-06",
+      "n_times": 120,
+      "first": "2023-06-01_00",
+      "last": "2023-06-30_18",
+      "files": {
+        "pl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_pl_202306.grib",
+          "bytes": 895947600,
+          "md5": "cf717ddddb43efdf7b9bfb49ada85534",
+          "download_seconds": 26954.8,
+          "dataset": "reanalysis-era5-pressure-levels"
+        },
+        "sl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_sl_202306.grib",
+          "bytes": 78253440,
+          "md5": "daa622b008046a2c284b31e1a167f53d",
+          "download_seconds": 17009.4,
+          "dataset": "reanalysis-era5-single-levels"
+        }
+      },
+      "convert_seconds": 46.2,
+      "convert_fail": []
+    },
+    {
+      "month": "2023-07",
+      "n_times": 1,
+      "first": "2023-07-01_00",
+      "last": "2023-07-01_00",
+      "files": {
+        "pl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_pl_202307.grib",
+          "bytes": 7466230,
+          "md5": "bcb907c158da27a29decdc3a9c748feb",
+          "download_seconds": 18926.0,
+          "dataset": "reanalysis-era5-pressure-levels"
+        },
+        "sl": {
+          "path": "/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production/met_data/era5_monthly/era5_sl_202307.grib",
+          "bytes": 652112,
+          "md5": "6fc90a4493c27a1f121ff1702f255530",
+          "download_seconds": 20013.8,
+          "dataset": "reanalysis-era5-single-levels"
+        }
+      },
+      "convert_seconds": 3.9,
+      "convert_fail": []
     }
   ]
 }
