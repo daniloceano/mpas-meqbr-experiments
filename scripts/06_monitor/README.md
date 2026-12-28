@@ -30,10 +30,11 @@ Histórico: `git show origin/monitor:status_history.csv`; estado bruto: `git sho
 
 ## Cálculos e alertas (resumo)
 
+- Bloco 2 (MEQ-06.10): lê também `logs/production_block2.log`; vazão contada desde o 1.º START do bloco 2, e 2023-11-30 aparece como autorizado.
 - Vazão = dias simulados por dia de máquina a partir do mtime dos `history.*.nc` (24 h, 6 h, média desde o 1.º START;
   também s/passo do log). ETA de cada ponto de decisão = o maior entre a conta pela vazão e a chegada dos dados
-  (só o ponto 1 tem ERA5 previsto). Pontos 2023-11-30 e 2025-01-31: "projeção; pressupõe ERA5 e autorização a tempo".
-- Disco projetado = ocupação de `meq06_production/` + 5,35 GB por dia simulado (24 history + 4 LBC + ERA5).
+  (só os pontos autorizados). Ponto 2025-01-31: "projeção; pressupõe ERA5 e autorização a tempo".
+- Disco projetado = ocupação de `meq06_production/` + 7,64 GB por dia simulado (24 history + 4 LBC + ERA5 + restart diário).
 - Alertas (indícios, não causas): thread de outro usuário > 20 % de CPU instantânea (5 s) nos núcleos da P90C; script não sincronizado; carga > 95; vazão 6 h
   < 90 % da mediana; sem restart novo > 36 h; falha/retomada/STOP no driver (48 h); disco < 5 TB; folga de
   contorno < 2 dias.
