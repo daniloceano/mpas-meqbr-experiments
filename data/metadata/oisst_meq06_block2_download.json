@@ -1,0 +1,12 @@
+{
+  "dataset": "NOAA OISST v2.1 (daily, 0.25 deg)",
+  "purpose": "MEQ-06 block 2 sfc_update (EXP03), 2023-07-01 to 2023-12-01",
+  "tool": "usp-utils download_oisst.py + oisst_to_intermediate.py (oisst_land_fill coastal-safe)",
+  "source_url": "https://www.ncei.noaa.gov/data/",
+  "download_date": "2026-12-28",
+  "files": "154 daily files, 0 preliminary",
+  "converter_sha256": "results/provenance/MEQ-06/block2/oisst_converter_sha256_block2.txt",
+  "raw_location_swell": "runs/meqbr_05km_oval_meq02a/meq06_production/met_data/oisst_block2",
+  "intermediates_swell": "runs/meqbr_05km_oval_meq02a/meq06_production/oisst_corrected_block2 (hard-linked into oisst_corrected)",
+  "qc": "154 '[QC] coastal-safe SST' lines; 2023-07-01 intermediate byte-identical to block 1; SST gate PASS (results/provenance/MEQ-06/block2/sst_gate_blocks1_2.log)"
+}
