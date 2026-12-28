@@ -21,3 +21,13 @@ Small text records copied from Swell (`runs/meqbr_05km_oval_meq02a/meq06_product
 ## Limits
 - SST gate used `sst_gate_files.py`, a wrapper applying the `check_sst_forcing.py` criterion to all records of the raw forcing files (the stock script expects experiment legs).
 - ERA5 batched by month (not per time as in EXP03); identity verified on 3 sampled timestamps.
+
+## MEQ-06.7 — production to decision point 1 (`production/`)
+- 2021-10-21 00 → 2023-07-01 00 (618 simulated days), EXP03 physics unchanged, 90 processes, P90C, `part.90`, hourly output, daily restart. Finished 2026-12-24 05:43Z at the mandatory stop; nothing was run beyond it.
+- `production.log`: driver log. `legs/`: per-leg namelist diff, MD5s, wall time and the last 150 lines of the model logs. `monthly_throughput.csv`: 19.7 simulated days per machine-day on average (13.7 in Jul/2022 to 22.0 in Apr/2023); the spread was not diagnosed.
+- Incidents: (1) 2026-11-23, the driver stopped after the spin-up (`mpiexec` consumed the leg list from stdin; ~5.5 h idle; fixed; the first `REACHED` line of the log is false); (2) 2026-12-11 ~19:58Z, Swell shut down; resumed 20:25Z from restart 2022-10-16 00 (`shutdown_20261211.txt`, `resume_20261211.sh`).
+- The log lines of attempt 0 of 2022-10 appear twice (before and after the shutdown); `legs/2022-10_a0_interrupted_shutdown` holds the first.
+- LBC: 2021-10 and 2021-11 made with 60 processes, 2021-12 onwards with 20 (`lbc_case9_np20_change.txt`).
+- `test_60x90/`: 60 × 90 comparison, Nov/2021.
+- `history_series_check.txt`, `.tsv`: integrity check of the whole hourly series (`check_history_series.py`). Result: 14833/14833 files read, 34 variables each, internal time correct, no non-finite values in the five fields read (u10, v10, t2m, surface pressure, ocean SST); the other variables were not scanned. The five hours computed twice around the 2026-12-11 shutdown (2022-10-16 01-05) are bit-identical in all 34 variables. The 0 K `t2m` minimum is the initial instant only (2021-10-21 00), where surface diagnostics are not computed yet, as in EXP03.
+- Retention: 595 restarts listed in `restarts_deletable_pending_authorization.txt`; none deleted.

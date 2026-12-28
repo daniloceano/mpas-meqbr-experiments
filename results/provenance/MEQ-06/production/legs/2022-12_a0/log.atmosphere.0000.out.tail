@@ -1,0 +1,150 @@
+ --- time to apply limit to accumulated radiation diags. L_ACRADT   = F
+ --- time to calculate additional physics_diagnostics               = F
+  split dynamics-transport integration 3
+ 
+ global min, max w -3.16758 14.2841
+ global min, max u -30.9569 30.9192
+  Timing for integration step: 1.99497 s
+ 
+ Begin timestep 2022-12-31_23:57:00
+ --- time to run the LW radiation scheme L_RADLW = F
+ --- time to run the SW radiation scheme L_RADSW = F
+ --- time to run the convection scheme L_CONV    = T
+ --- time to apply limit to accumulated rainc and rainnc L_ACRAIN   = F
+ --- time to apply limit to accumulated radiation diags. L_ACRADT   = F
+ --- time to calculate additional physics_diagnostics               = F
+  split dynamics-transport integration 3
+ 
+ global min, max w -3.11726 13.9576
+ global min, max u -30.9676 30.9273
+  Timing for integration step: 1.93489 s
+ 
+ Begin timestep 2022-12-31_23:57:30
+ --- time to run the LW radiation scheme L_RADLW = F
+ --- time to run the SW radiation scheme L_RADSW = F
+ --- time to run the convection scheme L_CONV    = T
+ --- time to apply limit to accumulated rainc and rainnc L_ACRAIN   = F
+ --- time to apply limit to accumulated radiation diags. L_ACRADT   = F
+ --- time to calculate additional physics_diagnostics               = F
+  split dynamics-transport integration 3
+ 
+ global min, max w -3.02483 13.5699
+ global min, max u -30.9783 30.9355
+  Timing for integration step: 1.89301 s
+ 
+ Begin timestep 2022-12-31_23:58:00
+ --- time to run the LW radiation scheme L_RADLW = F
+ --- time to run the SW radiation scheme L_RADSW = F
+ --- time to run the convection scheme L_CONV    = T
+ --- time to apply limit to accumulated rainc and rainnc L_ACRAIN   = F
+ --- time to apply limit to accumulated radiation diags. L_ACRADT   = F
+ --- time to calculate additional physics_diagnostics               = F
+  split dynamics-transport integration 3
+ 
+ global min, max w -2.89705 13.1245
+ global min, max u -30.9890 30.9436
+  Timing for integration step: 1.85495 s
+ 
+ Begin timestep 2022-12-31_23:58:30
+ --- time to run the LW radiation scheme L_RADLW = F
+ --- time to run the SW radiation scheme L_RADSW = F
+ --- time to run the convection scheme L_CONV    = T
+ --- time to apply limit to accumulated rainc and rainnc L_ACRAIN   = F
+ --- time to apply limit to accumulated radiation diags. L_ACRADT   = F
+ --- time to calculate additional physics_diagnostics               = F
+  split dynamics-transport integration 3
+ 
+ global min, max w -2.81949 12.6180
+ global min, max u -30.9997 30.9518
+  Timing for integration step: 1.94152 s
+ 
+ Begin timestep 2022-12-31_23:59:00
+ --- time to run the LW radiation scheme L_RADLW = F
+ --- time to run the SW radiation scheme L_RADSW = F
+ --- time to run the convection scheme L_CONV    = T
+ --- time to apply limit to accumulated rainc and rainnc L_ACRAIN   = F
+ --- time to apply limit to accumulated radiation diags. L_ACRADT   = F
+ --- time to calculate additional physics_diagnostics               = F
+  split dynamics-transport integration 3
+ 
+ global min, max w -2.82169 12.4978
+ global min, max u -31.0104 30.9599
+  Timing for integration step: 1.84150 s
+ 
+ Begin timestep 2022-12-31_23:59:30
+ --- time to run the LW radiation scheme L_RADLW = F
+ --- time to run the SW radiation scheme L_RADSW = F
+ --- time to run the convection scheme L_CONV    = T
+ --- time to apply limit to accumulated rainc and rainnc L_ACRAIN   = F
+ --- time to apply limit to accumulated radiation diags. L_ACRADT   = F
+ --- time to calculate additional physics_diagnostics               = T
+  split dynamics-transport integration 3
+ 
+ global min, max w -2.78269 12.4691
+ global min, max u -31.0211 30.9681
+  Timing for integration step: 2.14134 s
+ Timing for diagnostic computation: 0.493270E-01 s
+ Timing for stream output: 6.66034 s
+ 
+ ********************************************************
+    Finished running the atmosphere core
+ ********************************************************
+ 
+ 
+  Timer information:
+     Globals are computed across all threads and processors
+ 
+  Columns:
+     total time: Global max of accumulated time spent in timer
+     calls: Total number of times this timer was started / stopped.
+     min: Global min of time spent in a single start / stop
+     max: Global max of time spent in a single start / stop
+     avg: Global max of average time spent in a single start / stop
+     pct_tot: Percent of the timer at level 1
+     pct_par: Percent of the parent timer (one level up)
+     par_eff: Parallel efficiency, global average total time / global max total time
+ 
+ 
+    timer_name                                            total       calls        min            max            avg      pct_tot   pct_par     par_eff
+  1 total time                                      136525.82812         1   136525.75000   136525.82812   136525.78125   100.00       0.00       1.00
+  2  initialize                                          4.54726         1        4.53415        4.54726        4.54645     0.00       0.00       1.00
+  3   mpas_block_decomp_cells_for_proc                   0.13979         1        0.13864        0.13979        0.13893     0.00       3.07       0.99
+  3   read_ICs                                           3.11874         1        3.11720        3.11874        3.11790     0.00      68.59       1.00
+  2  diagnostic_fields                                 142.21361    178562        0.00002        0.23770        0.00063     0.10       0.10       0.79
+  2  stream_output                                     654.14447     89281        0.00000        7.78256        0.00730     0.48       0.48       1.00
+  2  stream_input                                        9.31316        34        0.00001        2.18190        0.27236     0.01       0.01       0.99
+  2  time integration                               135676.81250     89280        1.13482       19.81168        1.51944    99.38      99.38       1.00
+  3   physics driver                                 15944.57910     89280        0.05885        8.37218        0.15269    11.68      11.75       0.85
+  4    calc_cldfraction                                  2.34368      1488        0.00017        0.05762        0.00097     0.00       0.01       0.61
+  4    rrtmg_swrad                                    1919.85803      1488        0.00005        7.55110        1.06874     1.41      12.04       0.83
+  4    rrtmg_lwrad                                    1394.23059      1488        0.50474        2.63466        0.77693     1.02       8.74       0.83
+  4    sf_monin_obukhov_rev                           1009.38116     89280        0.00305        0.25790        0.00867     0.74       6.33       0.77
+  4    sf_noah                                         455.93750     89280        0.00006        0.18705        0.00183     0.33       2.86       0.36
+  4    bl_ysu                                         2694.90894     89280        0.01099        0.63032        0.02492     1.97      16.90       0.83
+  4    bl_gwdo                                         499.83365     89280        0.00203        0.15641        0.00450     0.37       3.13       0.80
+  4    cu_ntiedtke                                    5963.69336     89280        0.01979        0.69781        0.05385     4.37      37.40       0.81
+  3   atm_rk_integration_setup                         231.46771     89280        0.00123        0.14264        0.00208     0.17       0.17       0.80
+  3   atm_compute_moist_coefficients                  1177.14844     89280        0.00276        0.41867        0.01004     0.86       0.87       0.76
+  3   physics_get_tend                                4630.25830     89280        0.00319        4.55291        0.02223     3.39       3.41       0.43
+  3   atm_compute_vert_imp_coefs                       497.89325    267840        0.00098        0.16118        0.00148     0.36       0.37       0.80
+  3   atm_compute_dyn_tend                           29194.40039    803520        0.01435        1.29640        0.02928    21.38      21.52       0.81
+  3   small_step_prep                                 1397.83545    803520        0.00056        0.14089        0.00116     1.02       1.03       0.67
+  3   atm_bdy_adjust_dynamics_relaxzone_tend          1450.52930    803520        0.00005        0.15464        0.00020     1.06       1.07       0.11
+  3   atm_advance_acoustic_step                       4266.45020   1071360        0.00159        0.23046        0.00293     3.13       3.14       0.73
+  3   atm_divergence_damping_3d                       1392.22766   1071360        0.00057        0.15479        0.00101     1.02       1.03       0.78
+  3   atm_recover_large_step_variables                5111.77002    803520        0.00130        0.24841        0.00470     3.74       3.77       0.74
+  3   atm_compute_solve_diagnostics                   6281.04346    803520        0.00249        0.31549        0.00631     4.60       4.63       0.81
+  3   atm_rk_dynamics_substep_finish                   905.61115    267840        0.00062        0.18094        0.00236     0.66       0.67       0.70
+  3   atm_advance_scalars                            24672.98242    178560        0.01875        2.17285        0.10269    18.07      18.19       0.74
+  3   atm_advance_scalars_mono                       20030.39453     89280        0.09000        4.23326        0.19794    14.67      14.76       0.88
+  3   microphysics                                   11082.99805     89280        0.06621        1.71344        0.10398     8.12       8.17       0.84
+  4    mp_wsm6                                        9260.51465     89280        0.05499        1.42337        0.08674     6.78      83.56       0.84
+ 
+ -----------------------------------------
+ Total log messages printed:
+    Output messages =              1164829
+    Warning messages =                 625
+    Error messages =                     0
+    Critical error messages =            0
+ -----------------------------------------
+ Logging complete.  Closing file at 2026/12/15 14:12:21

@@ -1,0 +1,7 @@
+Swell shut down ~2026-12-11T19:58Z (log.atmosphere last write 19:58:08Z; reboot, uptime 6 min at 20:25Z).
+Leg 2022-10 attempt 0 (started 2026-12-11T01:27:10Z) interrupted at simulated 2022-10-16_05.
+Last complete restart: restart.2022-10-16_00.00.00.nc (2284781648 B, 296 vars, readable, xtime 2022-10-16_00).
+History 2022-10-16_01..05 (written after that restart) moved, not deleted, to run/_partial_after_restart_2022-10-16_crash_20261211/ with the log/mpas.out.
+Leg records of the interrupted attempt: records/legs/2022-10_a0_interrupted_shutdown/.
+ERA5 (2473/2473) and LBC manifests (21/21 PRONTO) were complete before the shutdown.
+Resumed 2026-12-11T20:25:43Z with the same production.sh (continues from last restart). Pre-resume load: 6.82 2.96 1.47
