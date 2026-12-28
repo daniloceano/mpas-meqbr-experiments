@@ -1,0 +1,35 @@
+60 x 90 divergence since 2021-10-21 00; cells=102968; missing files: none
+cells: {'P0': 12266, 'LPI': 84205, 'ANM': 35433}
+h0: variables that differ (0): none
+h1: variables that differ (25): uReconstructZonal:0.878 uReconstructMeridional:1.43 w:0.0763 pressure:54.1 surface_pressure:5.77 rho:0.00168 theta:0.666 relhum:6.24 u10:0.828 v10:0.655 t2m:0.383 q2:0.00117 hpbl:855 kpbl:16 ust:0.0893 znt:1.85e-06 zol:202 cd:0.0522 hfx:6.09 qfx:4.29e-06 lh:10.7 skintemp:0.827 precipw:0.0843 rainnc:0.00025 rainc:0.0631
+h2: variables that differ (25): uReconstructZonal:1.76 uReconstructMeridional:1.8 w:2.03 pressure:239 surface_pressure:21.5 rho:0.00897 theta:5.21 relhum:81.9 u10:1.67 v10:1.45 t2m:0.933 q2:0.00154 hpbl:964 kpbl:17 ust:0.174 znt:4.97e-06 zol:120 cd:0.0251 hfx:9.91 qfx:6.13e-06 lh:15.3 skintemp:2.56 precipw:1.02 rainnc:0.161 rainc:0.986
+h3: variables that differ (25): uReconstructZonal:4.02 uReconstructMeridional:3.53 w:0.802 pressure:206 surface_pressure:132 rho:0.00908 theta:4.14 relhum:47.2 u10:1.24 v10:0.962 t2m:1.31 q2:0.00139 hpbl:834 kpbl:15 ust:0.168 znt:7.27e-06 zol:438 cd:0.0121 hfx:23.1 qfx:7.26e-06 lh:18.2 skintemp:2.55 precipw:1.5 rainnc:0.204 rainc:0.989
+h4: variables that differ (25): uReconstructZonal:5.04 uReconstructMeridional:8.61 w:3.13 pressure:101 surface_pressure:101 rho:0.0157 theta:5.08 relhum:93 u10:4.65 v10:6.2 t2m:4.6 q2:0.00175 hpbl:807 kpbl:14 ust:0.366 znt:7.39e-06 zol:1.6e+03 cd:0.0678 hfx:25.1 qfx:7.97e-06 lh:19.9 skintemp:3.06 precipw:7.67 rainnc:13 rainc:1.05
+h5: variables that differ (25): uReconstructZonal:8.71 uReconstructMeridional:7.47 w:2.91 pressure:184 surface_pressure:40 rho:0.0112 theta:4.49 relhum:77.4 u10:3.83 v10:6.99 t2m:2.45 q2:0.00182 hpbl:917 kpbl:16 ust:0.313 znt:1.78e-05 zol:1.19e+03 cd:0.0313 hfx:32.1 qfx:1.05e-05 lh:26.2 skintemp:3.03 precipw:5.64 rainnc:17.6 rainc:1.07
+h6: variables that differ (25): uReconstructZonal:6.91 uReconstructMeridional:9.96 w:4.48 pressure:256 surface_pressure:40.6 rho:0.0184 theta:4.31 relhum:94.8 u10:4.26 v10:3.94 t2m:2.15 q2:0.00171 hpbl:927 kpbl:16 ust:0.386 znt:7.44e-05 zol:1.77e+03 cd:0.0422 hfx:25.8 qfx:1.53e-05 lh:38.3 skintemp:3.47 precipw:13.2 rainnc:30.2 rainc:1.07
+hour	rms10	max10	rms100	max100	cells_differ_100
+0	0	0	0	0	0
+1	0.01098	1.025	0.009249	1.663	102634
+2	0.02485	1.811	0.01688	1.176	102634
+3	0.03381	1.354	0.02978	1.429	102634
+4	0.0572	4.448	0.06138	5.718	102634
+5	0.07273	4.779	0.07446	4.866	102634
+6	0.08543	3.943	0.09301	5.235	102634
+9	0.1723	4.643	0.2216	4.911	102634
+12	0.2162	5.213	0.2497	5.59	102634
+18	0.5477	7.811	0.7401	10.82	102634
+24	0.4684	6.758	0.8259	9.912	102634
+36	0.5617	7.076	0.6893	9.456	102634
+48	0.6944	8.486	1.094	11.62	102634
+day (24 h window)	rms10	max10	rms100	max100
+2021-10-21	0.3524	10.84	0.5181	13.65
+2021-10-22	0.6329	12.18	0.8745	13.43
+2021-10-23	0.6609	10.08	0.9257	16.22
+2021-10-24	0.5831	11.21	0.8191	14.13
+2021-10-25	0.5556	9.902	0.7577	12.13
+2021-10-26	0.5111	10.2	0.7091	19.72
+2021-10-27	0.517	12.02	0.7523	12.64
+2021-10-28	0.5786	12.17	0.7975	14.79
+2021-10-29	0.6776	12.09	0.8924	17.6
+2021-10-30	0.5846	10.33	0.7932	14.6
+2021-10-31	0.5524	12.34	0.7692	14.37

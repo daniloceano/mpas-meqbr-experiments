@@ -1,0 +1,7 @@
+meqbr_05km_oval_meq02a.init.nc: 132 variables; value differences: none; global attributes that differ: ['config_stop_time', 'file_id']
+meqbr_05km_oval_meq02a.sfc_update.nc: 4 variables; value differences: none; global attributes that differ: ['config_stop_time', 'file_id']
+LBC: 165 files, 44 with all values identical, 121 different; attributes that differ: ['config_start_time', 'config_stop_time', 'file_id', 'parent_id']
+variables that differ in any LBC file: ['Time'] (7 variables per file)
+  lbc.2021-11-01_00.00.00.nc: ['Time(max 9.5e+05, n 1/1)']
+  lbc.2021-11-01_06.00.00.nc: ['Time(max 9.5e+05, n 1/1)']
+  lbc.2021-12-01_00.00.00.nc: ['Time(max 9.5e+05, n 1/1)']
