@@ -39,27 +39,29 @@ from zoneinfo import ZoneInfo
 # ----------------------------------------------------------------- config ---
 P = Path("/p1-swell/danilocs/MPAS-Research/runs/meqbr_05km_oval_meq02a/meq06_production")
 RUN = P / "run"
-DRIVER_LOG = P / "logs" / "production.log"
+DRIVER_LOGS = [P / "logs" / "production.log", P / "logs" / "production_block2.log"]   # blocks 1 and 2
 MODEL_LOG = RUN / "log.atmosphere.0000.out"
 MANIFESTS = P / "manifests"
 ERA5_DIR = P / "met_data" / "era5"
-ERA5_LOG = P / "logs" / "era5_block1_monthly.log"
+ERA5_LOG = P / "logs" / "era5_block2_monthly.log"
 
 UTC = dt.timezone.utc
 SP = ZoneInfo("America/Sao_Paulo")
 SPINUP = dt.datetime(2021, 10, 21, tzinfo=UTC)
-BLOCK1_END = dt.datetime(2023, 7, 1, tzinfo=UTC)          # ERA5/LBC/sfc_update block 1
+BLOCK_START = dt.datetime(2023, 7, 1, tzinfo=UTC)         # block 2 (MEQ-06.10, DEC-MEQ-007)
+BLOCK_END = dt.datetime(2023, 12, 1, tzinfo=UTC)          # ERA5/LBC/sfc_update of block 2
 AXIS_END = dt.datetime(2025, 2, 1, tzinfo=UTC)
-# (label, simulated instant = end of day, authorized?)
-DECISIONS = [("2023-06-30", dt.datetime(2023, 7, 1, tzinfo=UTC), True),
-             ("2023-11-30", dt.datetime(2023, 12, 1, tzinfo=UTC), False),
-             ("2025-01-31", dt.datetime(2025, 2, 1, tzinfo=UTC), False)]
+# (label, simulated instant = end of day, authorized?, status)
+DECISIONS = [("2023-06-30", dt.datetime(2023, 7, 1, tzinfo=UTC), True, "alcançado em 24/12/2026 (MEQ-06.7)"),
+             ("2023-11-30", dt.datetime(2023, 12, 1, tzinfo=UTC), True, "autorizado (MEQ-06.10, DEC-MEQ-007); parada obrigatória"),
+             ("2025-01-31", dt.datetime(2025, 2, 1, tzinfo=UTC), False, "projeção; pressupõe ERA5 e autorização a tempo")]
+RATE_BLOCK1 = 19.7                    # simulated days per machine day, measured in block 1
 REF_RATE = 21.9                       # simulated days per machine day (plan, MEQ-06.6)
 PIN = ("0-22,56-78,28-49,84-105")     # P90C (production.sh)
 PROD_CORES = {c for part in PIN.split(",") for c in range(int(part.split("-")[0]), int(part.split("-")[1]) + 1)}
-# Disk growth per simulated day (plan, section c/g): 24 history + 4 LBC + ERA5.
-HIST_B, LBC_B, ERA5_B_DAY = 192_475_360, 159_188_972, 0.097e9
-GROWTH_B_DAY = 24 * HIST_B + 4 * LBC_B + ERA5_B_DAY
+# Disk growth per simulated day (plan, section c/g): 24 history + 4 LBC + ERA5 + 1 daily restart (all kept).
+HIST_B, LBC_B, ERA5_B_DAY, RST_B = 192_475_360, 159_188_972, 0.097e9, 2_284_781_648
+GROWTH_B_DAY = 24 * HIST_B + 4 * LBC_B + ERA5_B_DAY + RST_B
 
 # Alert thresholds.
 TH_CPU_OTHER = 20.0      # % CPU of a foreign thread on a production core
@@ -236,16 +238,21 @@ def collect(now: float) -> dict:
         missing.append("log.atmosphere.0000.out")
 
     # Driver log.
-    drv = []
-    try:
-        for line in DRIVER_LOG.read_text(errors="replace").splitlines():
-            m = DRV_RE.match(line)
-            if m:
-                drv.append((dt.datetime.strptime(m[1], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC),
-                            m[2], m[3].strip()))
-        got.append(f"log do driver: {len(drv)} linhas com carimbo")
-    except OSError as ex:
-        missing.append(f"log do driver: {ex}")
+    drv, R["drv2"] = [], []
+    for path in DRIVER_LOGS:
+        try:
+            part = []
+            for line in path.read_text(errors="replace").splitlines():
+                m = DRV_RE.match(line)
+                if m:
+                    part.append((dt.datetime.strptime(m[1], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC),
+                                 m[2], m[3].strip()))
+            drv += part
+            R["drv2"] = part              # last log = current block
+            got.append(f"{path.name}: {len(part)} linhas com carimbo")
+        except OSError as ex:
+            R["drv2"] = []
+            missing.append(f"log do driver: {ex}")
     R["drv"] = drv
 
     # LBC manifests.
@@ -317,7 +324,7 @@ def collect(now: float) -> dict:
 # --------------------------------------------------------------- analysis ---
 def month_windows():
     out, y, m = [], 2021, 10
-    while (y, m) <= (2023, 6):
+    while (y, m) <= (2023, 11):
         s = SPINUP if (y, m) == (2021, 10) else dt.datetime(y, m, 1, tzinfo=UTC)
         ny, nm = (y + 1, 1) if m == 12 else (y, m + 1)
         out.append((f"{y:04d}-{m:02d}", s, dt.datetime(ny, nm, 1, tzinfo=UTC)))
@@ -336,18 +343,19 @@ def analyse(R: dict, history_rows: list[dict]) -> dict:
     S["sim_now"] = iso(sim)
     S["sim_days"] = days(sim - SPINUP)
 
-    # Production start = first START in the driver log.
-    starts = [t for t, k, _ in R["drv"] if k == "START"]
-    t0 = starts[0].timestamp() if starts else (min((m for m, _ in R["hist"]), default=now) - 3600)
+    # Block start = first START in the block 2 driver log (none yet: waiting for boundary data).
+    starts = [t for t, k, _ in R["drv2"] if k == "START"]
+    S["block_started"] = bool(starts)
+    t0 = starts[0].timestamp() if starts else now
     S["prod_start"] = iso(ts(t0))
     wall_d = (now - t0) / 86400.0
-    S["rate_mean"] = S["sim_days"] / wall_d if wall_d > 0.02 else None
+    S["rate_mean"] = days(sim - BLOCK_START) / wall_d if wall_d > 0.02 else None
     # Use the log instant as "now" progress so rates are not quantised to 1 h.
     def rate_win(h):
         a = max(t0, now - h * 3600)
         if now - a < 1800:
             return None
-        sa = prog.at(a) or SPINUP
+        sa = max(prog.at(a) or BLOCK_START, BLOCK_START)
         return days(sim - sa) / ((now - a) / 86400.0)
     S["rate_24h"], S["rate_6h"] = rate_win(24), rate_win(6)
     S["rate_step"] = (30.0 / R["s_per_step"]) if R["s_per_step"] else None  # dt = 30 s
@@ -357,7 +365,7 @@ def analyse(R: dict, history_rows: list[dict]) -> dict:
     bins = []
     b = t0
     while b + 6 * 3600 <= now:
-        r = prog.rate(b, b + 6 * 3600, SPINUP)
+        r = prog.rate(b, b + 6 * 3600, BLOCK_START)
         bins.append({"t": iso(ts(b + 3 * 3600)), "rate": r})
         b += 6 * 3600
     S["bins6"] = bins
@@ -403,12 +411,12 @@ def analyse(R: dict, history_rows: list[dict]) -> dict:
     S["lbc_slack_days"] = days(lbc_ready - sim)
 
     # ETA per decision point.
-    rate = S["rate_24h"] or S["rate_mean"] or REF_RATE
+    rate = S["rate_24h"] or S["rate_mean"] or RATE_BLOCK1
     S["rate_used"] = rate
-    S["rate_used_src"] = "24 h" if S["rate_24h"] else ("média" if S["rate_mean"] else "referência 21,9")
+    S["rate_used_src"] = "24 h" if S["rate_24h"] else ("média" if S["rate_mean"] else "média do bloco 1")
     used = R["used_prod"] or 0
     pts = []
-    for lab, tgt, auth in DECISIONS:
+    for lab, tgt, auth, status in DECISIONS:
         rem = max(0.0, days(tgt - sim))
         eta_rate = nowd + dt.timedelta(days=rem / rate)
         eta_data, data_note = None, ""
@@ -429,7 +437,7 @@ def analyse(R: dict, history_rows: list[dict]) -> dict:
         free_at = (R["disk_free"] - rem * GROWTH_B_DAY) if R["disk_free"] is not None else None
         pts.append({
             "label": lab, "target": iso(tgt), "authorized": auth,
-            "status": "autorizado (MEQ-06.7)" if auth else "projeção; pressupõe ERA5 e autorização a tempo",
+            "status": status,
             "sim_days_total": days(tgt - SPINUP), "sim_days_left": rem,
             "pct": min(100.0, 100.0 * S["sim_days"] / days(tgt - SPINUP)),
             "machine_days_left": rem / rate,
@@ -440,6 +448,8 @@ def analyse(R: dict, history_rows: list[dict]) -> dict:
             "disk_free_tb_at": None if free_at is None else free_at / 1e12,
         })
     S["decisions"] = pts
+    S["active"] = next((i for i, p in enumerate(pts) if p["authorized"] and p["sim_days_left"] > 0),
+                       max(i for i, p in enumerate(pts) if p["authorized"]))
 
     # Legs from the driver log.
     legs, order = {}, []
@@ -499,8 +509,8 @@ def analyse(R: dict, history_rows: list[dict]) -> dict:
             and S["rate_6h"] < TH_RATE6 * S["rate_median6"]:
         alert("vazao", f"vazão 6 h = {S['rate_6h']:.1f} < 90 % da mediana ({S['rate_median6']:.1f})",
               nowd, "mtime dos history.*.nc nas últimas 6 h; indício, a causa não é inferida")
-    reached = any(k == "REACHED" for _, k, _ in R["drv"])
-    ref_t = rst[-1][1] if rst else t0
+    reached = any(k == "REACHED" for _, k, _ in R["drv2"])
+    ref_t = max(rst[-1][1], t0) if rst else t0
     if not reached and (now - ref_t) / 3600 > TH_STALL_H:
         alert("parada", f"sem restart novo há {(now - ref_t) / 3600:.0f} h", ts(ref_t),
               f"último restart: {S['last_restart'] or 'nenhum'}; processos atmosphere_model: {R['n_model']}")
@@ -515,7 +525,7 @@ def analyse(R: dict, history_rows: list[dict]) -> dict:
     if R["disk_free"] is not None and R["disk_free"] / 1e12 < TH_DISK_TB:
         alert("disco", f"disco livre {R['disk_free'] / 1e12:.1f} TB < {TH_DISK_TB:.0f} TB", nowd,
               "statvfs de /p1-swell")
-    if lbc_ready < BLOCK1_END and S["lbc_slack_days"] < TH_SLACK_D:
+    if S["block_started"] and lbc_ready < BLOCK_END and S["lbc_slack_days"] < TH_SLACK_D:
         alert("folga", f"folga de contorno {S['lbc_slack_days']:.1f} d < {TH_SLACK_D:.0f} d", nowd,
               f"LBC PRONTO até {iso(lbc_ready)}; simulado {iso(sim)}; ERA5 até {iso(era_until)}")
     sync_err = os.environ.get("MONITOR_SYNC_ERR", "").strip()
@@ -603,9 +613,9 @@ def tl_svg(S):
     for i, (lab, end, col) in enumerate(rows):
         yy = 30 + i * 30
         o.append(f'<text x="{L - 8}" y="{yy + 13}" text-anchor="end">{lab}</text>')
-        o.append(f'<rect x="{x(SPINUP):.1f}" y="{yy}" width="{x(BLOCK1_END) - x(SPINUP):.1f}" height="18" '
+        o.append(f'<rect x="{x(SPINUP):.1f}" y="{yy}" width="{x(BLOCK_END) - x(SPINUP):.1f}" height="18" '
                  f'fill="none" stroke="#d4d4d4"/>')
-        o.append(f'<rect x="{x(BLOCK1_END):.1f}" y="{yy}" width="{x(b) - x(BLOCK1_END):.1f}" height="18" '
+        o.append(f'<rect x="{x(BLOCK_END):.1f}" y="{yy}" width="{x(b) - x(BLOCK_END):.1f}" height="18" '
                  f'fill="url(#hatch)" opacity=".25"/>')
         if end:
             e = p(end)
@@ -633,7 +643,7 @@ def rate_svg(S, hist_rows):
     pts = [(x["t"], x["rate"]) for x in S["bins6"] if x["rate"] is not None]
     W, H, L, B = 1100, 260, 50, 40
     if not pts:
-        return '<p class="caption">Ainda não há uma janela completa de 6 h de produção.</p>'
+        return '<p class="caption">Ainda não há uma janela completa de 6 h de produção no bloco 2 (média do bloco 1: 19,7 dias/dia).</p>'
     def p(s):
         return dt.datetime.strptime(s, "%Y-%m-%dT%H:%MZ").replace(tzinfo=UTC)
     t0 = p(S["prod_start"])
@@ -683,11 +693,11 @@ def rate_svg(S, hist_rows):
 def render(S, hist_rows, sha, runtime_s):
     now = dt.datetime.strptime(S["generated_utc"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=UTC)
     A = S["alerts"]
-    d1 = S["decisions"][0]
+    d1 = S["decisions"][S["active"]]
     e = html.escape
     kp = [
         ("Data simulada", dshort(S["sim_now"]), f"{f(S['sim_days'])} dias desde 2021-10-21"),
-        ("Até 2023-06-30", f"{f(d1['pct'])} %", f"ETA {d1['eta'][:10]} ({d1['eta_limited_by']})"),
+        (f"Até {d1['label']}", f"{f(d1['pct'])} %", f"ETA {d1['eta'][:10]} ({d1['eta_limited_by']})"),
         ("Vazão 24 h", f(S["rate_24h"]), f"média {f(S['rate_mean'])}; passo {f(S['rate_step'])} · ref. 21,9"),
         ("Último restart", dshort(S["last_restart"])[:16] if S["last_restart"] else "nenhum",
          f"escrito {dshort(S['last_restart_written'])}" if S["last_restart"] else "restart diário (00 UTC)"),
@@ -722,18 +732,18 @@ def render(S, hist_rows, sha, runtime_s):
 <h1>Acompanhamento da produção — simulação climatológica (configuração EXP03)</h1>
 <p class="lead">MEQ-06.8 · Painel automático gerado no Swell a cada 6 h, somente leitura sobre
 <code>meq06_production/</code>. 90 processos com fixação P90C (núcleos 0–22, 28–49 e irmãos SMT); livres 23–27,
-50–55 e SMT 79–83, 106–111. Plano: <code>research/MEQ-06-production-plan.md</code> (DEC-MEQ-006). Alertas são
+50–55 e SMT 79–83, 106–111. Plano: <code>research/MEQ-06-production-plan.md</code> (DEC-MEQ-006 e DEC-MEQ-007). Bloco atual: 2 (2023-07-01 → 2023-12-01).{"" if S["block_started"] else " <b>Integração do bloco 2 ainda não iniciada: o driver espera o contorno lateral.</b>"} Alertas são
 <b>indícios</b>; a causa não é inferida.</p>
 <div class="kpis">{cards}</div>
 <h2>Alertas ativos</h2><ul class="alerts">{al}</ul>
 <h2>a · Linha do tempo (out/2021 a jan/2025)</h2>{tl_svg(S)}
 <p class="caption"><b>a</b> Barras: instante simulado atual, contorno lateral pronto (manifestos <code>PRONTO</code>
-consecutivos) e ERA5 baixado (intermediários <code>ERA5:*</code> consecutivos). Retângulo vazado: bloco 1
-(2021-10-21 → 2023-07-01); hachura: além do bloco 1, ainda sem ERA5 nem autorização. Linhas verticais: pontos de
+consecutivos) e ERA5 baixado (intermediários <code>ERA5:*</code> consecutivos). Retângulo vazado: blocos 1 e 2
+(2021-10-21 → 2023-12-01); hachura: além do bloco 2, sem ERA5 nem autorização. Linhas verticais: pontos de
 decisão; contínua = autorizado; tracejada = projeção. Rótulos: ponto de decisão e ETA (dd/mm/aa).
 <b>* projeção: pressupõe ERA5 e autorização a tempo.</b></p>
 <h2>b · Vazão</h2>{rate_svg(S, hist_rows)}
-<p class="caption"><b>b</b> Dias simulados por dia de máquina em janelas de 6 h, a partir do mtime dos
+<p class="caption"><b>b</b> Dias simulados por dia de máquina em janelas de 6 h, desde o início do bloco 2, a partir do mtime dos
 <code>history.*.nc</code> (inclui esperas por contorno e reinícios). Linha tracejada: referência de 21,9 dias/dia
 (MEQ-06.6). Últimas 6 h: {f(S["rate_6h"])}; mediana das janelas de 6 h: {f(S["rate_median6"])}; s/passo (mediana
 dos últimos 200 passos do log): {f(S["s_per_step"], 3)}.</p>
@@ -742,14 +752,14 @@ dos últimos 200 passos do log): {f(S["s_per_step"], 3)}.</p>
 <th>ETA pelos dados (UTC)</th><th>ETA</th><th>Disco da produção (TB)</th><th>Livre no ponto (TB)</th></tr></thead>
 <tbody>{dec}</tbody></table></div>
 <p class="caption"><b>c</b> Vazão usada: {f(S["rate_used"])} dias/dia ({e(S["rate_used_src"])}). ETA = o maior entre
-a conta pela vazão e a conta pela chegada dos dados (só para o ponto 1, o único com ERA5 previsto: chegada do ERA5
+a conta pela vazão e a conta pela chegada dos dados (só para o ponto autorizado: chegada do ERA5
 ao ponto pelo ritmo de download das últimas 72 h, mais um trecho mensal de integração). Disco projetado = ocupação
 atual de <code>meq06_production/</code> + {f(GROWTH_B_DAY / 1e9, 2)} GB por dia simulado (24 history + 4 LBC +
-ERA5), sem restarts adicionais. Linhas em itálico: projeção; pressupõe ERA5 e autorização a tempo.</p>
+ERA5 + 1 restart diário). Linhas em itálico: projeção; pressupõe ERA5 e autorização a tempo.</p>
 <h2>d · Trechos mensais</h2><div class="scroll"><table><thead><tr><th>Trecho</th><th>Período simulado</th>
 <th>Início (UTC)</th><th>Fim (UTC)</th><th>Duração (h)</th><th>Vazão (d/d)</th><th>Tentativas</th><th>Estado</th></tr>
 </thead><tbody>{legs}</tbody></table></div>
-<p class="caption"><b>d</b> Do log do driver (<code>logs/production.log</code>): início = primeiro START do trecho;
+<p class="caption"><b>d</b> Dos logs do driver (<code>logs/production.log</code> e <code>logs/production_block2.log</code>): início = primeiro START do trecho;
 fim = DONE; tentativas = número de START. Últimas linhas:<br><code>{drv}</code></p>
 <h2>e · Máquina e dados</h2>
 <p class="caption">Carga: {" ".join(f(x, 2) for x in (S["load"] or []))} (nproc {S["nproc"]}); threads
@@ -764,7 +774,7 @@ LBC: {S["lbc_months_ready"]}/{S["lbc_months_total"]} meses PRONTO.</p>
 em {CPU_SAMPLE_S:.0f} s; o núcleo é o último em que a thread rodou); carga (1 min) &gt; {TH_LOAD:.0f}; vazão 6 h &lt; 90 % da mediana; sem
 restart há &gt; {TH_STALL_H:.0f} h; falha/retomada do driver nas últimas {DRIVER_RECENT_H:.0f} h; disco &lt;
 {TH_DISK_TB:.0f} TB; folga de contorno &lt; {TH_SLACK_D:.0f} d. Vazão medida pelo mtime dos history (resolução de 1 h
-simulada). ETAs supõem vazão e ritmo de download constantes. Pontos 2 e 3 são projeções: pressupõem ERA5 e autorização
+simulada). ETAs supõem vazão e ritmo de download constantes. O ponto 3 é projeção: pressupõe ERA5 e autorização
 a tempo, que ainda não existem. Painel não substitui a verificação do log; nada é escrito na produção.</footer>
 </main><script>
 (function () {{
