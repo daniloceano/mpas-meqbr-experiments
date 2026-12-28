@@ -194,7 +194,7 @@ Continuação da produção climatológica da `EXP03` além do ponto de decisão
   3. **Restarts:** os 595 restarts fora da regra de retenção do bloco 1 são mantidos; a remoção será reavaliada ao fim de nov/2023. O restart de 2023-07-01 00 UTC (2 284 781 648 B, MD5 `f5e699504baa15bff830eda888bb86b5`) é o ponto de partida do bloco 2 e não pode ser apagado.
 - **Responsável pela aprovação:** o pesquisador responsável, em 28/12/2026.
 - **Alternativas consideradas:** parar em 2023-06-30 (ponto de decisão 1) ou seguir direto até 2025-01-31 (ponto de decisão 3).
-- **Justificativa:** completar dois ciclos anuais (nov/2021–out/2023). O teste 60 × 90 (nov/2021, 721 h; velocidade do vento, 90 menos 60 processos) mostra diferenças sem viés relevante e sem crescimento ao longo do mês:
+- **Justificativa:** completar dois ciclos anuais (nov/2021–out/2023). O teste 60 × 90 (nov/2021, 721 h; velocidade do vento, 90 menos 60 processos) mostra **médias mensais equivalentes; sem reprodutibilidade hora a hora**:
 
   | Altura | Local | Máx. abs. (m/s) | RMS (m/s) | Viés (m/s) | Viés (% da média) |
   |---|---|---|---|---|---|
@@ -207,8 +207,8 @@ Continuação da produção climatológica da `EXP03` além do ponto de decisão
   | 100 m | LPI | 3,01 | 0,504 | +0,007 | +0,06 |
   | 100 m | ANM | 2,02 | 0,450 | −0,018 | −0,17 |
 
-  O RMS por blocos de 5 dias, a 100 m no domínio, foi 0,86, 0,94, 0,79, 0,76, 0,85 e 0,97 m/s.
+  O RMS por blocos de 5 dias, a 100 m no domínio, foi 0,86, 0,94, 0,79, 0,76, 0,85 e 0,97 m/s, sem crescimento ao longo do mês. **Hipótese** para a causa, não demonstrada: caos numérico, isto é, crescimento de diferenças de arredondamento que dependem da decomposição do domínio.
 - **Fontes:** decisão comunicada pelo responsável em 28/12/2026; `results/provenance/MEQ-06/production/test_60x90/` (`compare_60x90_summary.txt`, commit `df1be91`; viés em `compare_60x90_bias_summary.txt`, MEQ-06.9); integridade da série do bloco 1 em `results/provenance/MEQ-06/production/history_series_check.txt` (PR #41, merge `8e1bfa2`).
 - **Limitações:** as rodadas de 60 e 90 processos **não** são idênticas hora a hora: já diferem em 2021-11-01 00, após o spin-up, e a diferença máxima no domínio é grande em células e horas isoladas. O teste cobre um só mês, e o efeito nas métricas de validação contra observações de nov/2021 ainda não foi medido. P0 e P1 caem na mesma célula oceânica do modelo.
-- **Consequências:** o pré-processamento do bloco 2 (2023-07-01 00 → 2023-12-01 00 UTC) é feito na MEQ-06.9. Esta entrada **não inicia** a integração: a produção do bloco 2 exige autorização própria (MEQ-06.10).
+- **Consequências:** o pré-processamento do bloco 2 (2023-07-01 00 → 2023-12-01 00 UTC) é feito na MEQ-06.9. Esta entrada **não inicia** a integração: a produção do bloco 2 é a MEQ-06.10, com autorização própria.
 - **Condição de revisão:** ao alcançar 2023-12-01 00 UTC, por nova entrada `DEC-MEQ-NNN`; ou antes, se houver instabilidade numérica ou falha no portão da SST. Esta entrada não é apagada.

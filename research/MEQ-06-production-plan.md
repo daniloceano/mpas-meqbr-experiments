@@ -82,7 +82,7 @@ Comparar nov/2021 da produção (90 processos, fixação) com a rodada existente
 - ERA5: 613 horários de 6 em 6 h, em pedidos mensais (`era5_block2_monthly.py`). O horário comum 2023-07-01 00 do bloco 1 não é sobrescrito.
 - `sfc_update`: arquivo novo cobrindo 2021-10-21 → 2023-12-01 (`preproc/sfc_blocks1_2/`); o do bloco 1 é preservado, e os horários comuns devem ter valores idênticos. Portão da SST obrigatório.
 - LBC: 5 trechos mensais (2023-07 a 2023-11; 617 arquivos, ~98 GB), com manifesto e a mesma regra de partida.
-- Produção (exige autorização, MEQ-06.10): 153 dias simulados, ~7,8 dias de máquina à vazão média medida no bloco 1 (19,7 dias/dia). Saída horária de ~0,71 TB e ~0,35 TB de restarts diários, mantidos até a revisão ao fim de nov/2023.
+- Produção (MEQ-06.10, autorizada em 28/12/2026): 153 dias simulados, ~7,8 dias de máquina à vazão média medida no bloco 1 (19,7 dias/dia). Saída horária de ~0,71 TB e ~0,35 TB de restarts diários, mantidos até a revisão ao fim de nov/2023.
 
 - **Tempo (estimativa, sem contar o download):** o pré-processamento da perna 2022 da `EXP03` (`run_preproc_2022.log` no Swell; `init_atmosphere` casos 7/9/8) levou ≈ 148 s para 41 dias. O registro versionado em `results/provenance/EXP03_2022/` dá `preproc.elapsed_seconds` = 149 s (2026-10-14 16:12:25 → 16:14:54 UTC) e 12 s para a conversão da OISST (`oisst_conversion.elapsed_seconds`). Extrapolado linearmente para os 618 dias do bloco 1: ~37 min de pré-processamento e ~3 min de conversão da OISST. O download do ERA5 não está incluído e tende a dominar. A MEQ-06.5 mede e registra o tempo real do 1º mês antes de seguir.
 - **Fonte dos números:** LBC, init e sfc_update em `docs/provenance/MEQ-05.5-benchmark-complement-record.md`; o valor do ERA5 (~2,85 GB/mês) foi informado na missão e **não está registrado no repositório**; a MEQ-06.5 deve medi-lo e registrá-lo em `data/metadata/`.
@@ -119,7 +119,7 @@ Vazão de referência: **25,2 dias simulados por dia de máquina** (90 compactos
 2. **MEQ-06.6** — teste de restart (2 dias contínuos × 1+1) a 90 processos.
 3. **MEQ-06.7** (concluída em 24/12/2026) — produção até o ponto de decisão 1 (2023-06-30), com o teste 60 × 90 em nov/2021 analisado logo após o 1º trecho. Pré-requisito: decisão da lista de saída (c).
 4. **MEQ-06.9** — decisão de continuidade (`DEC-MEQ-007`) e pré-processamento do bloco 2 (2023-07-01 → 2023-12-01).
-5. **MEQ-06.10** — produção do bloco 2 até o ponto de decisão 2 (2023-11-30), com parada obrigatória em 2023-12-01 00 UTC. **Aguardando autorização.**
+5. **MEQ-06.10** — produção do bloco 2 até o ponto de decisão 2 (2023-11-30), com parada obrigatória em 2023-12-01 00 UTC. Planejada (autorizada em 28/12/2026).
 
 ## j) Limitações
 
