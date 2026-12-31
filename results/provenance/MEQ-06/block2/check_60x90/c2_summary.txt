@@ -1,0 +1,48 @@
+meqbr_05km_oval_meq02a.init.nc DIFFERENT 5654ac219e0ee6117b7595439da01847 f0270edd14fdca18bc881bb96f3a5b18
+meqbr_05km_oval_meq02a.sfc_update.nc DIFFERENT 0e7f866961f6f233643999142b97efa1 c65e410fdb20846307e1037f0f403a62
+streams.atmosphere IDENTICAL c2f1957dc0023e7ac6a94bf579f6dfa4 c2f1957dc0023e7ac6a94bf579f6dfa4
+atmosphere_model IDENTICAL e6bd1dc0fd5cd8549eb1340690222193 e6bd1dc0fd5cd8549eb1340690222193
+zeta_wind.txt IDENTICAL 299b15757b51e03768be4198d7957209 299b15757b51e03768be4198d7957209
+CAM_ABS_DATA.DBL IDENTICAL ec0068214cab907695e551ae3063a750 ec0068214cab907695e551ae3063a750
+CAM_AEROPT_DATA.DBL IDENTICAL 066d9ff4920fd85f77b8fd9cb5a6bc42 066d9ff4920fd85f77b8fd9cb5a6bc42
+CCN_ACTIVATE_DATA IDENTICAL b74060011ac6396e54c8d3c461099e20 b74060011ac6396e54c8d3c461099e20
+GENPARM.TBL IDENTICAL ff190522fff25f5c9f2b0f9bcbd44540 ff190522fff25f5c9f2b0f9bcbd44540
+LANDUSE.TBL IDENTICAL 789644f15ebe66e27cc8754cebeca672 789644f15ebe66e27cc8754cebeca672
+NoahmpTable.TBL IDENTICAL 64b7f50fe21fd928a3f4b79560135574 64b7f50fe21fd928a3f4b79560135574
+OZONE_DAT.TBL IDENTICAL 91ff8dbf5021486fc65fce8fc339fd74 91ff8dbf5021486fc65fce8fc339fd74
+OZONE_LAT.TBL IDENTICAL 18e03f9c260c072655e59fdb302bea35 18e03f9c260c072655e59fdb302bea35
+OZONE_PLEV.TBL IDENTICAL 77b03759f60a735720112be94778333e 77b03759f60a735720112be94778333e
+RRTMG_LW_DATA IDENTICAL cca35064272525e14a319899872b06b7 cca35064272525e14a319899872b06b7
+RRTMG_LW_DATA.DBL IDENTICAL 9309a2406281cd34280970b4384ee80c 9309a2406281cd34280970b4384ee80c
+RRTMG_SW_DATA IDENTICAL df50a950da078ed80307bc69832cf3da df50a950da078ed80307bc69832cf3da
+RRTMG_SW_DATA.DBL IDENTICAL e83ea0dd36b605bb3e939ac67885390d e83ea0dd36b605bb3e939ac67885390d
+SOILPARM.TBL IDENTICAL 08d304bf8e16d1711338b60f106f2e05 08d304bf8e16d1711338b60f106f2e05
+stream_list.atmosphere.diagnostics IDENTICAL a64c556712528e87e0dd8ec7bd00191a a64c556712528e87e0dd8ec7bd00191a
+stream_list.atmosphere.diag_ugwp IDENTICAL cfc8f2840a9b4029176e273eca48978c cfc8f2840a9b4029176e273eca48978c
+stream_list.atmosphere.output IDENTICAL 47c36d7307101d956afc31167078ac14 47c36d7307101d956afc31167078ac14
+stream_list.atmosphere.surface IDENTICAL 58a717bd693cb332c32d79fdf7b1ffd0 58a717bd693cb332c32d79fdf7b1ffd0
+stream_list.atmosphere.wind_energy IDENTICAL cc52b9fd3bca7c0c6093c977185a5665 cc52b9fd3bca7c0c6093c977185a5665
+VEGPARM.TBL IDENTICAL 6eb070410dec6e2c19b14f4b31668e3b 6eb070410dec6e2c19b14f4b31668e3b
+LBC compared: 166 (ref 165, prod 166); MD5 identical: 0
+namelist diff, spin-up leg (60 -> 90):
+6c6
+<     config_run_duration = '41_00:00:00'
+---
+>     config_run_duration = '11_00:00:00'
+namelist diff, Nov/2021 leg:
+5,6c5,6
+<     config_start_time = '2021-10-21_00:00:00'
+<     config_run_duration = '41_00:00:00'
+---
+>     config_start_time = '2021-11-01_00:00:00'
+>     config_run_duration = '30_00:00:00'
+46c46
+<     config_do_restart = false
+---
+>     config_do_restart = true
+streams diff:
+(end)
+executable sha256 now: 095ee3b1debac20cf58de77717cc9a7934f61621bef7c393dac765541cd1e494; recorded for the 60-rank run: 095ee3b1debac20cf58de77717cc9a7934f61621bef7c393dac765541cd1e494
+log headers:
+ Output from 'git describe --dirty': v8.4.1-92-gb5fb94d2; Default real precision: single; MPI task count: 60; I/O task count = 60;
+ Output from 'git describe --dirty': v8.4.1-92-gb5fb94d2; Default real precision: single; MPI task count: 90; I/O task count = 90;

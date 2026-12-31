@@ -181,7 +181,7 @@ Situação em 19/11/2026 (v1.4); os textos anteriores desta seção (v1.0 `fe16f
 - `MEQ-06.8` — script de acompanhamento da produção (somente leitura no Swell, uma conexão SSH por consulta, `--watch N`), `scripts/07_production/` — `concluída` (ao merge do PR da branch `meq-06.8-production-monitor`).
 - `MEQ-06.8` (painel) — painel automático de acompanhamento: `scripts/06_monitor/monitor_production.py`, cron no Swell a cada 6 h, publicação no branch órfão `monitor` — `concluída` (ao merge do PR da branch `meq-06.8-monitor-dashboard`).
 - `MEQ-06.9` — decisão de continuidade (`DEC-MEQ-007`) e pré-processamento do bloco 2 (2023-07-01 → 2023-12-01): ERA5, OISST com correção costeira, `sfc_update` e LBC mensais com manifestos — `em andamento` (autorizada em 28/12/2026).
-- `MEQ-06.10` — produção do bloco 2 até o ponto de decisão 2 (2023-11-30), parada obrigatória em 2023-12-01 00 UTC — `aguardando simulação` (autorizada em 28/12/2026; driver lançado no Swell em 28/12/2026; produção ativa na verificação de 30/12/2026).
+- `MEQ-06.10` — produção do bloco 2 até o ponto de decisão 2 (2023-11-30), parada obrigatória em 2023-12-01 00 UTC — `aguardando simulação` (autorizada em 28/12/2026; driver lançado no Swell em 2026-12-28 20:16Z; produção ativa na verificação de 30/12/2026).
 - `GOV.6` — estado `aguardando simulação` na seção 7 e aplicação à MEQ-06 e à MEQ-06.10, por regra do responsável (30/12/2026) — `concluída` (ao merge do PR da branch `gov/gov6-aguardando-simulacao`).
 
 Itens superados: a síntese do HTML em três visões e a nota sobre resolução de 10/15 min, derivadas da `DEC-MEQ-002`, deixaram de ser necessárias com a `DEC-MEQ-003`; a renomeação MS do SODAR P1 caiu com a exclusão do sítio.
