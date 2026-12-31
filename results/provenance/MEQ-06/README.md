@@ -39,3 +39,16 @@ Small text records copied from Swell (`runs/meqbr_05km_oval_meq02a/meq06_product
 - `sfc_update`: new file `preproc/sfc_blocks1_2/` (2021-10-21 → 2023-12-01, 772 records, 636 113 936 B, MD5 `31e536c5595d7dcdb2215841d398e0c8`, case 8 in 193 s). SST gate **PASS** (`sst_gate_blocks1_2.log`). All 619 records shared with block 1 are identical (`sfc_blocks1_2_vs_block1.txt`); the block 1 file is untouched.
 - ERA5 (613 times) and the monthly LBC (2023-07 to 2023-11) were still in progress when this was written.
 - 60 × 90 test, bias and time evolution: `production/test_60x90/compare_60x90_bias_summary.txt` (`production/compare_60x90_bias.py`).
+
+## MEQ-06.10 — block 2 production (`block2/`)
+- Driver `production_block2.sh` (on Swell: `meq06_production/block2/production.sh`), launched 2026-12-28T20:16:49Z, detached; log `logs/production_block2.log`. Same configuration as block 1; the `sfc_update` link in `run/` now points to `preproc/sfc_blocks1_2/`.
+- Failure of 2026-11-23: `mpiexec` inherited the driver's stdin and consumed the list of legs, so the loop ended after the first leg and a false "REACHED" was logged. Fixed on 2026-11-23 (`< /dev/null`); in block 2 the list is also read on a separate descriptor and the final message requires the end restart to exist. Tested in a sandbox with a fake model that drains stdin and fails once.
+- `check24.py`: run by the driver after the first 24 simulated hours (invalid values stop the model; wind continuity is reported).
+
+### 60 x 90 check (`block2/check_60x90/`, read-only, 2026-12-28)
+- **C1** (`c1_divergence_summary.txt`): identical at 2021-10-21 00; domain RMS of the 100 m speed difference 0.009 (1 h), 0.030 (3 h), 0.093 (6 h), 0.25 (12 h), 0.83 (24 h), 1.09 m/s (48 h), then 0.71-0.93 m/s per day with no growth to 11-01. No output missing.
+- **C2** (`c2_summary.txt`, `c2_values.txt`): executable, streams and tables identical (MD5). Namelists differ only in start, duration and restart flag. init, sfc_update and LBC have different MD5 but equal values; the only exception is the `Time` coordinate of 121 of the 165 LBC files (different reference time, since LBC were generated per month).
+- **C3** (`c3_scores_*.csv`, `c3_paired_*.csv`; MEQ-03 method; the published EXP03 scores are reproduced):
+  P0, Nov/2021, 100 m, n=507: bias -0.900 / -0.906, RMSE 1.946 / 1.927, r 0.457 / 0.474 m/s (60 / 90 ranks); paired difference not detectable. The RMSE difference (0.019) is about 1/4 of the EXP03 margin over EXP01 and EXP04 (0.08, not detectable in MEQ-03) and as large as the EXP02 advantage over EXP03 (0.022).
+  LPI has no observations in Nov/2021. Complement, Oct/2022, 100 m, n=740: the continuous production has RMSE 1.755 against 1.861 of the selection run (paired difference detectable). This is **not** a rank test: the production started a year earlier (2021-10-21) than the short selection run.
+- These results do not change `DEC-MEQ-001`. The numerical-chaos explanation remains a hypothesis: it is consistent with C1 and C2, not proven.
