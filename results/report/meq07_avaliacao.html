@@ -289,7 +289,7 @@ table.claims td:first-child { font-weight: 700; width: 30%; }
     <div><b>0,8 × 1,8 m/s</b><span>amplitude diurna simulada e medida no P1, fora de nov/2021. O ciclo não é reproduzido.</span></div>
     <div><b id="head-pct">89 %</b><span>da rodada autorizada (até 30/11/2023) já simulada.</span></div>
   </div>
-  <p class="meta">Gerada em 01/01/2027 14:43 UTC · commit 7a9e479 · ERA5 horário: 7 de 20 meses (faltam 13; os trechos marcados como “ERA5 parcial” serão refeitos) · resultados preliminares, sem conclusão científica aprovada</p>
+  <p class="meta">Gerada em 01/01/2027 15:03 UTC · commit a4b3a53 · ERA5 horário: 7 de 20 meses (faltam 13; os trechos marcados como “ERA5 parcial” serão refeitos) · resultados preliminares, sem conclusão científica aprovada</p>
 </div></header>
 
 <nav class="chapters" aria-label="Capítulos">
@@ -475,7 +475,7 @@ table.claims td:first-child { font-weight: 700; width: 30%; }
   <p class="caption">A organização também se apoia em ferramentas públicas: Global Wind Atlas (rosa, distribuição e densidade de potência por ponto), ESMValTool e PCMDI Metrics Package (quadro de métricas que leva ao diagnóstico de origem).</p>
   <h3>Reprodução</h3>
   <p class="caption">Estatísticas: <code>scripts/08_site_validation/</code> (Swell). Página: <code>scripts/06_report/build_meq07_dashboard.py</code>. Tabelas: <code>results/site_validation/</code>. Seleção da configuração e mapas detalhados: <a href="index.html">relatório principal</a>.</p>
-  <p class="caption">Como citar: Couto de Souza, D. (2027). <i>Meq-BR · EXP03: avaliação do vento offshore (MEQ-07)</i>. Página de resultados preliminares, IAG-USP, commit 7a9e479.</p>
+  <p class="caption">Como citar: Couto de Souza, D. (2027). <i>Meq-BR · EXP03: avaliação do vento offshore (MEQ-07)</i>. Página de resultados preliminares, IAG-USP, commit a4b3a53.</p>
 </section>
 </main>
 <div id="tip" role="status"></div>
@@ -537,8 +537,8 @@ table.claims td:first-child { font-weight: 700; width: 30%; }
   function plot(id, traces, lay, emptyMsg) {
     var n = $(id); if (!n) return;
     if (!window.Plotly) { n.innerHTML = '<div class="empty">Biblioteca de gráficos não encontrada. Abra a página dentro da pasta results/report.</div>'; return; }
-    if (!traces.length) { if (n.data) Plotly.purge(n); n.innerHTML = '<div class="empty">' + (emptyMsg || 'Sem dados para esta seleção.') + '</div>'; return; }
-    if (n.querySelector('.empty')) n.innerHTML = '';
+    // An empty selection stays a (blank) Plotly figure: purging it can break a redraw still pending.
+    if (!traces.length) lay = { xaxis: { visible: false }, yaxis: { visible: false }, annotations: [{ xref: 'paper', yref: 'paper', x: .5, y: .5, showarrow: false, font: { size: 12, color: '#5c5c5c' }, text: emptyMsg || 'Sem dados para esta seleção.' }] };
     var base = { font: FONT, separators: ',.', paper_bgcolor: '#fff', plot_bgcolor: '#fff', margin: { l: 52, r: 12, t: 40, b: 40 }, hovermode: 'x unified',
       hoverlabel: { font: FONT, bgcolor: '#fff', bordercolor: '#1a1a1a' }, legend: { orientation: 'h', y: 1.02, yanchor: 'bottom', x: 0, font: { size: 11 } }, showlegend: traces.length > 1 };
     lay = lay || {};

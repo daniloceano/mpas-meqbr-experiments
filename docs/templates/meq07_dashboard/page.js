@@ -54,8 +54,8 @@
   function plot(id, traces, lay, emptyMsg) {
     var n = $(id); if (!n) return;
     if (!window.Plotly) { n.innerHTML = '<div class="empty">Biblioteca de gráficos não encontrada. Abra a página dentro da pasta results/report.</div>'; return; }
-    if (!traces.length) { if (n.data) Plotly.purge(n); n.innerHTML = '<div class="empty">' + (emptyMsg || 'Sem dados para esta seleção.') + '</div>'; return; }
-    if (n.querySelector('.empty')) n.innerHTML = '';
+    // An empty selection stays a (blank) Plotly figure: purging it can break a redraw still pending.
+    if (!traces.length) lay = { xaxis: { visible: false }, yaxis: { visible: false }, annotations: [{ xref: 'paper', yref: 'paper', x: .5, y: .5, showarrow: false, font: { size: 12, color: '#5c5c5c' }, text: emptyMsg || 'Sem dados para esta seleção.' }] };
     var base = { font: FONT, separators: ',.', paper_bgcolor: '#fff', plot_bgcolor: '#fff', margin: { l: 52, r: 12, t: 40, b: 40 }, hovermode: 'x unified',
       hoverlabel: { font: FONT, bgcolor: '#fff', bordercolor: '#1a1a1a' }, legend: { orientation: 'h', y: 1.02, yanchor: 'bottom', x: 0, font: { size: 11 } }, showlegend: traces.length > 1 };
     lay = lay || {};
