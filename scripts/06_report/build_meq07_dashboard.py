@@ -45,10 +45,22 @@ def clean(x):
     return x
 
 
+def scores():
+    """Scores of MEQ-07.1. In the hours shared with ERA5 the intervals come from whole-day
+    resampling (scores_day_bootstrap.csv): the MEQ-04 routine skips hours near data gaps."""
+    s = pd.read_csv(SV / "scores.csv")
+    key = ["instrument", "group", "height_m", "source"]
+    b = pd.read_csv(SV / "scores_day_bootstrap.csv").set_index(key)
+    k = s["sample"] == "comum_era5"
+    ci = [c for c in s.columns if c.endswith(("_lo", "_hi"))]
+    s.loc[k, ci] = b.loc[pd.MultiIndex.from_frame(s.loc[k, key]), ci].values
+    return s
+
+
 def rows(path, drop=()):
-    if not path.exists():
+    if not isinstance(path, pd.DataFrame) and not path.exists():
         return []
-    d = pd.read_csv(path).drop(columns=list(drop), errors="ignore")
+    d = (path if isinstance(path, pd.DataFrame) else pd.read_csv(path)).drop(columns=list(drop), errors="ignore")
     return {"cols": list(d.columns), "rows": clean(d.astype(object).where(d.notna(), None).values.tolist())}
 
 
@@ -166,7 +178,7 @@ def era_note(diag):
 
 def facts(diag):
     """Every number quoted in the prose, computed from the same tables as the charts."""
-    s = pd.read_csv(SV / "scores.csv")
+    s = scores()
     c = pd.read_csv(SV / "diurnal_metrics.csv")
 
     def sc(inst, group, source, sample="comum_era5", h=100):
@@ -190,6 +202,11 @@ def facts(diag):
         p0_x=sc("P0_LiDAR", "todos", "EXP03"), p0_e=sc("P0_LiDAR", "todos", "ERA5"),
         cyc_p1_o=cy("P1_SODAR", "fora_nov2021", "obs"), cyc_p1_x=cy("P1_SODAR", "fora_nov2021", "EXP03"),
         cyc_lpi_o=cy("LPI_LiDAR", "independentes", "obs"), cyc_lpi_x=cy("LPI_LiDAR", "independentes", "EXP03"),
+        cyc_lpi_e=cy("LPI_LiDAR", "independentes", "ERA5", "comum_era5"),
+        cyc_p1_e=cy("P1_SODAR", "fora_nov2021", "ERA5", "comum_era5"),
+        season={i: [(g, sc(i, g, "EXP03"), sc(i, g, "ERA5")) for g in ("DJF", "MAM", "JJA", "SON")]
+                for i in ("LPI_LiDAR", "P1_SODAR")},
+        rivals={k: V[k]["rival"] for k in ("LPI_LiDAR", "P1_SODAR")},
         prof={k: V[k]["profile"]["ano"] for k in ("P0_LiDAR", "P1_SODAR", "LPI_LiDAR")},
         dist=L["dist"]["common"], rival=L.get("rival"), share=share, direction={k: V[k]["direction"] for k in V},
         n_era=len(diag["era5_months"]), n_months=len(diag["months"]), missing=diag["era5_missing"])
@@ -202,6 +219,8 @@ def facts(diag):
              & (s.source == "EXP03") & (s.height_m == 10)].bias
     F["st_lo"], F["st_hi"] = bias.min(), bias.max()
     F["lpi_months"] = span(L["months_common"])
+    F["span"] = lambda txt: span(txt.split())
+    F["verdict"] = lambda q, k: ("EXP03" if q[k + "_lo"] > 0 else "ERA5" if q[k + "_hi"] < 0 else "")
     return F
 
 
@@ -210,7 +229,7 @@ def main() -> int:
     mon = monitor()
     keep_cols = ("label",)
     data = dict(
-        scores=rows(SV / "scores.csv"), monthly=rows(SV / "scores_monthly.csv"),
+        scores=rows(scores()), monthly=rows(SV / "scores_monthly.csv"),
         cyc=rows(SV / "diurnal_metrics.csv", keep_cols), curves=rows(SV / "diurnal_curves.csv"),
         diag=diag, monitor=mon, clim=climatology(), avail=availability(), geo=geography(), maps=maps(),
         bbox=BBOX, colors={k: EXPERIMENT_COLORS[k] for k in ("OBS", "EXP03", "ERA5")},

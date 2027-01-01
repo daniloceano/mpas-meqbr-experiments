@@ -19,19 +19,19 @@ python scripts/06_report/build_meq07_dashboard.py
 | Conteúdo | Arquivo |
 |---|---|
 | Métricas com IC e ciclo diurno | `results/site_validation/meq07_1/` |
+| IC das comparações com o ERA5 (dias inteiros) | `results/site_validation/meq07_1/scores_day_bootstrap.csv` |
 | Distribuição, rosa, perfil, escala, espectro, rival corrigido | `results/site_validation/meq07_dashboard/site_diagnostics.json` |
 | Andamento da rodada | branch `monitor` |
 | Cobertura das observações | `results/obs_availability/` |
 | Climatologia do ERA5 1990–2020 | `results/tables/era5_climatology_sites.csv` |
 | Mapas de nov/2021 e out/2022 | camadas do relatório principal (MEQ-03) |
 
-Os números do texto são calculados pelo gerador a partir dessas tabelas. As frases de interpretação não são: **releia os capítulos 3, 5 e 7 sempre que entrarem meses novos.**
+Os números do texto são calculados pelo gerador a partir dessas tabelas. As frases de interpretação não são: **releia os capítulos 3, 4, 5 e 7 sempre que entrarem meses novos.** Última releitura: 01/01/2027, com o ERA5 nos 20 meses. Os avisos “ERA5 parcial” só voltam se faltar algum mês.
 
 ## Estrutura pronta, à espera de dados ou decisão
 
 | Painel | Falta |
 |---|---|
-| Comparações com o ERA5 (avisos “ERA5 parcial”) | meses do ERA5 horário; os avisos somem quando os 20 existirem |
 | Mapas climatológicos da produção | autorização para compostos do domínio |
 | Incerteza de longo prazo (MCP) | 12 meses balanceados ou mais e decisão sobre estender a rodada |
 
