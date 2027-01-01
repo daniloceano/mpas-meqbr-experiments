@@ -1,0 +1,252 @@
+{
+ "dataset": "ERA5",
+ "product": "reanalysis-era5-single-levels",
+ "source": "Copernicus Climate Data Store (cdsapi)",
+ "source_url": "https://cds.climate.copernicus.eu",
+ "tool": "cdsapi",
+ "script": "scripts/08_site_validation/download_missing_era5.sh (uma requisição por mês)",
+ "folder": "/p1-swell/danilocs/mpas-meqbr-experiments/data/era5",
+ "expver": "0001 (ERA5 final; nenhum ERA5T)",
+ "request_common": {
+  "product_type": [
+   "reanalysis"
+  ],
+  "variable": [
+   "10m_u_component_of_wind",
+   "10m_v_component_of_wind",
+   "100m_u_component_of_wind",
+   "100m_v_component_of_wind"
+  ],
+  "time": [
+   "00:00",
+   "01:00",
+   "02:00",
+   "03:00",
+   "04:00",
+   "05:00",
+   "06:00",
+   "07:00",
+   "08:00",
+   "09:00",
+   "10:00",
+   "11:00",
+   "12:00",
+   "13:00",
+   "14:00",
+   "15:00",
+   "16:00",
+   "17:00",
+   "18:00",
+   "19:00",
+   "20:00",
+   "21:00",
+   "22:00",
+   "23:00"
+  ],
+  "area": [
+   5,
+   -52,
+   -10,
+   -32
+  ],
+  "data_format": "netcdf",
+  "download_format": "unarchived"
+ },
+ "files": [
+  {
+   "file": "era5_wind_2022-01.nc",
+   "year": [
+    "2022"
+   ],
+   "month": [
+    "01"
+   ],
+   "days": 31,
+   "download_date": "2027-01-01T12:37:59.041013+00:00",
+   "size_bytes": 31444480,
+   "md5": "c49d902113ced8e372fe09ba632ffd7b"
+  },
+  {
+   "file": "era5_wind_2022-02.nc",
+   "year": [
+    "2022"
+   ],
+   "month": [
+    "02"
+   ],
+   "days": 28,
+   "download_date": "2027-01-01T13:54:49.187710+00:00",
+   "size_bytes": 28061627,
+   "md5": "96d757923ee12ac8e7d9413e01087010"
+  },
+  {
+   "file": "era5_wind_2022-03.nc",
+   "year": [
+    "2022"
+   ],
+   "month": [
+    "03"
+   ],
+   "days": 31,
+   "download_date": "2027-01-01T15:30:14.096248+00:00",
+   "size_bytes": 31632232,
+   "md5": "30c06747e1b4f21fe6334a967ef869c6"
+  },
+  {
+   "file": "era5_wind_2022-04.nc",
+   "year": [
+    "2022"
+   ],
+   "month": [
+    "04"
+   ],
+   "days": 30,
+   "download_date": "2027-01-01T17:04:00.175333+00:00",
+   "size_bytes": 30348986,
+   "md5": "9ff76e8a93a1215047e80d205040eb02"
+  },
+  {
+   "file": "era5_wind_2022-05.nc",
+   "year": [
+    "2022"
+   ],
+   "month": [
+    "05"
+   ],
+   "days": 31,
+   "download_date": "2027-01-01T19:40:53.596792+00:00",
+   "size_bytes": 31567327,
+   "md5": "3698fabbe5bf01415629ed6f6ad559de"
+  },
+  {
+   "file": "era5_wind_2022-06.nc",
+   "year": [
+    "2022"
+   ],
+   "month": [
+    "06"
+   ],
+   "days": 30,
+   "download_date": "2027-01-01T20:39:57.368143+00:00",
+   "size_bytes": 30393190,
+   "md5": "78f4de1f0d08c39e2f7c7dd20f2a8b02"
+  },
+  {
+   "file": "era5_wind_2022-07.nc",
+   "year": [
+    "2022"
+   ],
+   "month": [
+    "07"
+   ],
+   "days": 31,
+   "download_date": "2027-01-01T22:03:17.267493+00:00",
+   "size_bytes": 31119275,
+   "md5": "ee4add980c683720375bf495b9f2d332"
+  },
+  {
+   "file": "era5_wind_2022-08.nc",
+   "year": [
+    "2022"
+   ],
+   "month": [
+    "08"
+   ],
+   "days": 31,
+   "download_date": "2027-01-01T21:09:08.448008+00:00",
+   "size_bytes": 31091954,
+   "md5": "199ab4933c62087b455d0e5794a2d1da"
+  },
+  {
+   "file": "era5_wind_2022-12.nc",
+   "year": [
+    "2022"
+   ],
+   "month": [
+    "12"
+   ],
+   "days": 31,
+   "download_date": "2027-01-01T21:09:11.137663+00:00",
+   "size_bytes": 31305719,
+   "md5": "d58055412d025ecd2c3bf445dc182b36"
+  },
+  {
+   "file": "era5_wind_2023-01.nc",
+   "year": [
+    "2023"
+   ],
+   "month": [
+    "01"
+   ],
+   "days": 31,
+   "download_date": "2027-01-01T21:09:14.595050+00:00",
+   "size_bytes": 31465061,
+   "md5": "d8991e23acc8ede77ca3d8130aafc543"
+  },
+  {
+   "file": "era5_wind_2023-02.nc",
+   "year": [
+    "2023"
+   ],
+   "month": [
+    "02"
+   ],
+   "days": 28,
+   "download_date": "2027-01-01T21:09:20.530765+00:00",
+   "size_bytes": 28297244,
+   "md5": "2b296b62e553846d6dca535cb3cc7208"
+  },
+  {
+   "file": "era5_wind_2023-03.nc",
+   "year": [
+    "2023"
+   ],
+   "month": [
+    "03"
+   ],
+   "days": 31,
+   "download_date": "2027-01-01T21:12:18.347536+00:00",
+   "size_bytes": 31511250,
+   "md5": "0ef751591e700ce13c2f03a2e7a4a250"
+  },
+  {
+   "file": "era5_wind_2023-04.nc",
+   "year": [
+    "2023"
+   ],
+   "month": [
+    "04"
+   ],
+   "days": 30,
+   "download_date": "2027-01-01T22:12:16.822885+00:00",
+   "size_bytes": 30596426,
+   "md5": "b0db2383a32d31c6ef68192c06e40525"
+  },
+  {
+   "file": "era5_wind_2023-05.nc",
+   "year": [
+    "2023"
+   ],
+   "month": [
+    "05"
+   ],
+   "days": 31,
+   "download_date": "2027-01-01T22:12:16.798715+00:00",
+   "size_bytes": 30893339,
+   "md5": "320849ec66cbf944416b6a1bc03d172f"
+  },
+  {
+   "file": "era5_wind_2023-06.nc",
+   "year": [
+    "2023"
+   ],
+   "month": [
+    "06"
+   ],
+   "days": 30,
+   "download_date": "2027-01-01T21:12:28.769942+00:00",
+   "size_bytes": 29964290,
+   "md5": "f782945e22ebc0f44c13ef521a46c5d0"
+  }
+ ]
+}
