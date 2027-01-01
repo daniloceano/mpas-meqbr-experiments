@@ -19,6 +19,12 @@ Output  : data/era5/era5_wind_<period>.nc  + data/metadata/era5_<period>_downloa
 
     python scripts/01_extract/download_era5_periods.py [--period 2021] [--force]
 
+Single calendar months (MEQ-07.1), one request and one file per month
+(``era5_wind_AAAA-MM.nc``); existing files are never overwritten:
+
+    python scripts/01_extract/download_era5_periods.py --month 2022-01 2022-02 \
+        [--out-dir <dir>] [--meta-dir <dir>]
+
 Re-runnable: an existing, non-empty output file is kept unless --force is given.
 """
 
@@ -55,10 +61,20 @@ def _md5(path: Path, chunk: int = 1 << 20) -> str:
     return h.hexdigest()
 
 
+def window(period: str) -> tuple[str, str]:
+    """First and last day of a named window or of a calendar month ``AAAA-MM``."""
+    if period in WINDOWS:
+        return WINDOWS[period]
+    import pandas as pd
+
+    month = pd.Period(period, freq="M")
+    return str(month.start_time.date()), str(month.end_time.date())
+
+
 def request_for(period: str) -> dict:
     import pandas as pd
 
-    start, end = WINDOWS[period]
+    start, end = window(period)
     days = pd.date_range(start, end, freq="D")
     return {
         "product_type": ["reanalysis"],
@@ -79,17 +95,23 @@ def main() -> int:
     ap.add_argument("--period", choices=sorted(WINDOWS) + ["all"], default="all")
     ap.add_argument("--force", action="store_true",
                     help="re-download even if the output file already exists")
+    ap.add_argument("--month", nargs="+", metavar="AAAA-MM",
+                    help="download single months instead of the named periods")
+    ap.add_argument("--out-dir", type=Path, help="default: era5_periods_dir from config")
+    ap.add_argument("--meta-dir", type=Path, help="default: data/metadata")
     args = ap.parse_args()
+    if args.month and args.force:
+        ap.error("--force is not allowed with --month: monthly files are never overwritten")
 
     import cdsapi
 
     cfg = load_config()
-    out_dir = cfg.era5_periods_dir
-    meta_dir = REPO_ROOT / "data" / "metadata"
+    out_dir = args.out_dir or cfg.era5_periods_dir
+    meta_dir = args.meta_dir or REPO_ROOT / "data" / "metadata"
     out_dir.mkdir(parents=True, exist_ok=True)
     meta_dir.mkdir(parents=True, exist_ok=True)
 
-    periods = sorted(WINDOWS) if args.period == "all" else [args.period]
+    periods = args.month or (sorted(WINDOWS) if args.period == "all" else [args.period])
     client = cdsapi.Client()
     rc = 0
 
@@ -100,10 +122,14 @@ def main() -> int:
             continue
 
         req = request_for(period)
-        start, end = WINDOWS[period]
+        start, end = window(period)
+        # Download next to the target and rename, so an interrupted request
+        # never leaves a truncated file under the final name.
+        part = out.with_name(out.name + ".part")
         print(f"[{period}] requesting {start} -> {end}, area {AREA} ...", flush=True)
         try:
-            client.retrieve("reanalysis-era5-single-levels", req, str(out))
+            client.retrieve("reanalysis-era5-single-levels", req, str(part))
+            part.replace(out)
         except Exception as exc:                       # noqa: BLE001
             print(f"[{period}] FAILED: {exc}", file=sys.stderr)
             rc = 1
@@ -130,7 +156,8 @@ def main() -> int:
             "download_date": datetime.now(timezone.utc).isoformat(),
             "downloaded_by": "Danilo Couto de Souza",
             "tool": "cdsapi",
-            "files": [str(out.relative_to(REPO_ROOT))],
+            "files": [str(out.relative_to(REPO_ROOT)) if out.is_relative_to(REPO_ROOT)
+                      else str(out)],
             "size_bytes": out.stat().st_size,
             "checksum_md5": _md5(out),
             "purpose": (
@@ -143,7 +170,7 @@ def main() -> int:
         meta_path = meta_dir / f"era5_{period}_download.json"
         meta_path.write_text(json.dumps(meta, indent=2))
         print(f"[{period}] wrote {out} ({out.stat().st_size/1e6:.1f} MB)")
-        print(f"[{period}] provenance -> {meta_path.relative_to(REPO_ROOT)}")
+        print(f"[{period}] provenance -> {meta_path}")
 
     return rc
 

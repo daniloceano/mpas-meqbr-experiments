@@ -152,6 +152,17 @@ The CDS expands year × month × day, so each file contains a few days outside t
 requested window; downstream code trims on the analysis window rather than
 assuming.
 
+**Single months for MEQ-07.1** (authorised and downloaded on 2027-01-01):
+2022-01 to 2022-08 and 2022-12 to 2023-06, 15 files `data/era5/era5_wind_YYYY-MM.nc`
+(28-32 MB each, 460 MB in total), on Swell only, never in git. Same product,
+variables, area and grid as the two files above, one request per calendar month
+(`download_era5_periods.py --month`, driven by
+`scripts/08_site_validation/download_missing_era5.sh`). Together with the 2021
+and 2022 files they cover 2021-11-01 00 to 2023-06-30 23 UTC without gaps
+(14,568 hours). All are final ERA5 (`expver` 0001), no ERA5T. Request, date, size
+and MD5 of each file: `results/provenance/MEQ-07.1/era5_downloads.json`;
+integrity check: `era5_months_check.csv` in the same folder.
+
 ERA5's 100 m wind is used at the LiDAR sites — it is ERA5's own hub-height
 diagnostic, so no shear extrapolation is imposed on either side of the
 comparison. Interpolation to a site is **bilinear**: at 0.25° the nearest grid
@@ -217,7 +228,7 @@ assumes that every source below is already UTC when it is read.
 |---|---|---|---|
 | MPAS histories (all experiments) | UTC | `xtime` is "Model valid time" with no zone; the model clock starts from the ERA5 analysis it was initialised from (EXP03/2021 record `MEQ-02B_execution_record.txt`: `era5_records=165;interval=6h;start=2021-10-21T00Z`; ungrib intermediates `ERA5:2021-10-21_00`), and `config_start_time = '2021-10-21_00:00:00'` / `'2022-09-21_00:00:00'` in `config/namelists/*/namelist.atmosphere`. | confirmed by construction |
 | `config/experiments.yaml` windows | UTC | `analysis_start`, `integration_start` etc. carry no zone label, but match the MPAS history file names and the namelist start times above, and the expected record counts (721 / 745 hourly) assume the model clock. `docs/provenance/MEQ-02D-experimental-configurations.md` states "Todos os horários desta seção são UTC". | confirmed by consistency; the file itself does not say "UTC" |
-| ERA5 periods (`data/era5/era5_wind_<period>.nc`) and site series | UTC | `valid_time:units = "seconds since 1970-01-01"` with no zone (CF default UTC); ERA5 is distributed in UTC by ECMWF. Read without conversion (`src/mpas_meqbr/era5.py:92`). | confirmed |
+| ERA5 periods and single months (`data/era5/era5_wind_<period>.nc`, `era5_wind_YYYY-MM.nc`) and site series | UTC | `valid_time:units = "seconds since 1970-01-01"` with no zone (CF default UTC); ERA5 is distributed in UTC by ECMWF. Read without conversion (`src/mpas_meqbr/era5.py:92`). | confirmed |
 | ERA5 1990-2020 archive | UTC (assumed) | Same product family; files were not opened in this audit. Used for monthly statistics, where an hour-level offset is immaterial, except the local-hour ERA5 layer in `scripts/05_exploration/export_interactive_layers.py`, which applies UTC-3 to UTC input. | not verified |
 | LPI fixed LiDAR (`LPI_processed.csv.gz`) | UTC | Raw workbook column `Timestamp (UTC-03)`; converted by `+3 h` in the sibling repo, `scripts/exploratory/preprocess_lpi_lidar.py:114` (`df["time"] = pd.to_datetime(df["time_local"]) + pd.Timedelta(hours=3)`), documented in its `data/README.md:63-64`. Read here without conversion (`src/mpas_meqbr/obs.py:78-84`). A lag check against ERA5 100 m at the site (Oct 2022) peaks at 0 h shift (r = 0.847; +1 h: 0.846; −1 h: 0.789). | confirmed |
 | P0 floating LiDAR (`P0_LIDAR_matrix.mat`) | UTC | Confirmed by the instrument operator (communication to the researcher, 2026-11-13). Struct `L` has no zone field or attribute (fields `mtime`, `press`, …, `Pt_VE8`); the MAT header only records the export date (2022-10-21). Read without conversion (`src/mpas_meqbr/obs.py:52-56`). Start/end-of-interval stamp convention not verified. | confirmed by the operator — see note |
