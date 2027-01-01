@@ -2,8 +2,8 @@
 """MEQ-07.1 — EXP03 × ERA5 × observations at the sites, by month group and season.
 
 Same QC and ``obs.to_hourly`` as MEQ-04 (DEC-MEQ-004 limitation applies).
-ERA5 is read only from the period files already present (Oct–Dec 2021 and
-Sep–Nov 2022); at profilers it is compared at 100 m only, at ISD stations at
+ERA5 is read from the two period files (2021, 2022) plus the monthly files
+``era5_wind_AAAA-MM.nc`` (they must not overlap in time). At profilers it is compared at 100 m only, at ISD stations at
 10 m. Confidence intervals: moving 24 h blocks that never cross data gaps,
 2000 resamples, same draws for both sources.
 
@@ -178,7 +178,12 @@ def main() -> int:
                                   s.uReconstructMeridional.values[:, k]), times)
 
     era_files = [a.data / "data/era5" / f"era5_wind_{y}.nc" for y in (2021, 2022)]
+    era_files += sorted((a.data / "data/era5").glob("era5_wind_????-??.nc"))
     era = xr.concat([era5._standardise(xr.open_dataset(p)) for p in era_files], dim="time").load()
+    assert not era.indexes["time"].duplicated().any(), "overlapping ERA5 files"
+    era = era.sortby("time")
+    missing = times.difference(era.indexes["time"])
+    assert missing.empty, f"ERA5 lacks {len(missing)} hours, first {missing[:1]}"
 
     def era_at(lat, lon):
         d = era5.at_point(era, lat, lon).set_index("time")
