@@ -1,0 +1,233 @@
+#!/usr/bin/env python
+"""Build the MEQ-07 evaluation page (results/report/meq07_avaliacao.html).
+
+Reads only consolidated tables already in the repository plus the production
+monitor snapshot (branch ``monitor``). It never opens model history or hourly
+observations, so it can be rebuilt at any time, including while the simulation
+or the ERA5 download is running. Panels whose inputs do not exist yet are drawn
+as "pending" and fill themselves in on the next build.
+
+    python scripts/06_report/build_meq07_dashboard.py
+"""
+from __future__ import annotations
+
+import csv
+import io
+import json
+import math
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+import pandas as pd
+from jinja2 import Environment, FileSystemLoader, StrictUndefined
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
+from mpas_meqbr import sci_colormaps  # noqa: E402
+from mpas_meqbr.plotting import EXPERIMENT_COLORS  # noqa: E402
+
+SV = ROOT / "results/site_validation/meq07_1"
+DG = ROOT / "results/site_validation/meq07_dashboard/site_diagnostics.json"
+TPL = ROOT / "docs/templates/meq07_dashboard"
+OUT = ROOT / "results/report/meq07_avaliacao.html"
+BBOX = (-46.5, -33.5, -7.5, 1.0)          # lon0, lon1, lat0, lat1
+
+
+def clean(x):
+    if isinstance(x, float):
+        return None if not math.isfinite(x) else round(x, 4)
+    if isinstance(x, dict):
+        return {k: clean(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [clean(v) for v in x]
+    return x
+
+
+def rows(path, drop=()):
+    if not path.exists():
+        return []
+    d = pd.read_csv(path).drop(columns=list(drop), errors="ignore")
+    return {"cols": list(d.columns), "rows": clean(d.astype(object).where(d.notna(), None).values.tolist())}
+
+
+def monitor():
+    def show(name):
+        for ref in ("origin/monitor", "monitor"):
+            p = subprocess.run(["git", "show", f"{ref}:{name}"], cwd=ROOT, capture_output=True, text=True)
+            if p.returncode == 0:
+                return p.stdout
+        return None
+    s = show("status.json")
+    if s is None:
+        return None
+    s = json.loads(s)
+    keep = ("generated_utc", "sim_now", "sim_days", "rate_24h", "rate_6h", "rate_mean", "lbc_slack_days",
+            "used_prod_tb", "disk_free_tb", "n_restarts", "last_restart", "decisions", "legs")
+    st = {k: s.get(k) for k in keep}
+    st["alerts"] = [{"code": a["code"], "msg": a["msg"]} for a in s.get("alerts", [])]
+    h = list(csv.DictReader(io.StringIO(show("status_history.csv") or "")))
+    st["history"] = [[r["generated_utc"], float(r["rate_24h"]) if r["rate_24h"] else None] for r in h]
+    return st
+
+
+def geography():
+    g = json.loads((ROOT / "results/interactive/geo/geography.json").read_text())["layers"]
+    lon0, lon1, lat0, lat1 = BBOX
+    out = {}
+    for name in ("land", "coastline", "states"):
+        paths = []
+        for f in g[name]["features"]:
+            geo = f["geometry"]
+            c = geo["coordinates"]
+            parts = {"LineString": [c], "MultiLineString": c, "Polygon": c,
+                     "MultiPolygon": [r for p in c for r in p]}[geo["type"]]
+            for p in parts:
+                if any(lon0 - 1 <= x[0] <= lon1 + 1 and lat0 - 1 <= x[1] <= lat1 + 1 for x in p):
+                    # clamp far vertices: keeps polygons closed and the file small
+                    q = [[round(min(max(x[0], lon0 - 2), lon1 + 2), 2),
+                          round(min(max(x[1], lat0 - 2), lat1 + 2), 2)] for x in p]
+                    paths.append([v for i, v in enumerate(q) if i == 0 or v != q[i - 1]])
+        out[name] = paths
+    return out
+
+
+def maps():
+    m = json.loads((ROOT / "results/interactive/meteorological_viewer.json").read_text())
+    res = {}
+    for e in m["entries"]:
+        src = e.get("experiment") or e.get("source")
+        if e.get("kind") != "georaster" or src not in ("EXP03", "ERA5"):
+            continue
+        f = ROOT / "results/report/assets/interactive/layers" / Path(e["source"]).name
+        if f.exists():
+            res[f"{e['variable']}|{e['period']}|{src}"] = dict(
+                src=f"assets/interactive/layers/{f.name}", vmin=e["vmin"], vmax=e["vmax"], unit=e["unit"],
+                label=e["variable_label"], extent=e["extent"], stops=[s["colour"] for s in e["colour_stops"]])
+    return res
+
+
+def climatology():
+    d = pd.read_csv(ROOT / "results/tables/era5_climatology_sites.csv")
+    d = d[d.year <= 2020]                 # keep the simulated months out of their own reference
+    g = d.groupby(["site", "month"]).mean_speed_100
+    q = pd.DataFrame(dict(mean=g.mean(), p10=g.quantile(.1), p90=g.quantile(.9), lo=g.min(), hi=g.max()))
+    years = f"{d.year.min()}–{d.year.max()}"
+    return {"years": years, **{s: clean(q.loc[s].values.tolist()) for s in ("P0", "LPI")}}
+
+
+def availability():
+    d = pd.read_csv(ROOT / "results/obs_availability/availability_monthly.csv")
+    d = d[(d.month >= "2021-11") & (d.month <= "2023-11")]
+    inst = pd.read_csv(ROOT / "results/obs_availability/instruments.csv").set_index("instrument")
+    out = []
+    for name, g in d.groupby("instrument", sort=False):
+        out.append(dict(id=name, label=str(inst.label.get(name, name)), kind=str(inst.kind.get(name, "")),
+                        pct=dict(zip(g.month, clean((100 * g.valid_hours / g.hours_in_month).tolist())))))
+    return out
+
+
+def br(v, d=2, sign=False):
+    if v is None or not math.isfinite(v):
+        return "—"
+    s = f"{v:+.{d}f}" if sign else f"{v:.{d}f}"
+    return s.replace("-", "−").replace(".", ",")
+
+
+MES = "jan fev mar abr mai jun jul ago set out nov dez".split()
+
+
+def span(months):
+    """['2022-09','2022-10','2022-11'] -> 'set–nov/22'; gaps are listed."""
+    idx = [int(m[:4]) * 12 + int(m[5:]) - 1 for m in months]
+    runs = []
+    for i in idx:
+        if runs and i == runs[-1][1] + 1:
+            runs[-1][1] = i
+        else:
+            runs.append([i, i])
+
+    def lab(i, year=True):
+        return MES[i % 12] + (f"/{i // 12 % 100:02d}" if year else "")
+    return " e ".join(lab(a) if a == b else f"{lab(a, a // 12 != b // 12)}–{lab(b)}" for a, b in runs)
+
+
+def era_note(diag):
+    """Visible warning above every three-way comparison while ERA5 months are missing."""
+    if not diag["era5_missing"]:
+        return ""
+    V = diag["validation"]
+    return ('<p class="partial"><b>ERA5 parcial</b> (%d de %d meses). A comparação com o ERA5 usa só: Porto-Ilha, %s; '
+            'P1, %s; P0, %s. Falta a estação chuvosa em Porto-Ilha.</p>' % (
+                len(diag["era5_months"]), len(diag["months"]),
+                *(span(V[k]["months_common"]) for k in ("LPI_LiDAR", "P1_SODAR", "P0_LiDAR"))))
+
+
+def facts(diag):
+    """Every number quoted in the prose, computed from the same tables as the charts."""
+    s = pd.read_csv(SV / "scores.csv")
+    c = pd.read_csv(SV / "diurnal_metrics.csv")
+
+    def sc(inst, group, source, sample="comum_era5", h=100):
+        q = s[(s.instrument == inst) & (s.group == group) & (s.source == source)
+              & (s["sample"] == sample) & (s.height_m == h)]
+        return q.iloc[0]
+
+    def cy(inst, group, source, sample="exp03_todas_horas", h=100):
+        q = c[(c.instrument == inst) & (c.group == group) & (c.source == source)
+              & (c["sample"] == sample) & (c.height_m == h)]
+        return q.iloc[0]
+    V = diag["validation"]
+    L = V["LPI_LiDAR"]
+    sp = L["spectrum"]
+    short = [i for i, p in enumerate(sp["period_h"]) if p <= 4]
+    share = {k: sum(sp["fS"][k][i] for i in short) / sum(sp["fS"]["obs"][i] for i in short) for k in ("EXP03", "ERA5")}
+    F = dict(
+        lpi_x=sc("LPI_LiDAR", "todos", "EXP03"), lpi_e=sc("LPI_LiDAR", "todos", "ERA5"),
+        lpi_ind=sc("LPI_LiDAR", "independentes", "EXP03"),
+        p1_x=sc("P1_SODAR", "fora_nov2021", "EXP03"), p1_e=sc("P1_SODAR", "fora_nov2021", "ERA5"),
+        p0_x=sc("P0_LiDAR", "todos", "EXP03"), p0_e=sc("P0_LiDAR", "todos", "ERA5"),
+        cyc_p1_o=cy("P1_SODAR", "fora_nov2021", "obs"), cyc_p1_x=cy("P1_SODAR", "fora_nov2021", "EXP03"),
+        cyc_lpi_o=cy("LPI_LiDAR", "independentes", "obs"), cyc_lpi_x=cy("LPI_LiDAR", "independentes", "EXP03"),
+        prof={k: V[k]["profile"]["ano"] for k in ("P0_LiDAR", "P1_SODAR", "LPI_LiDAR")},
+        dist=L["dist"]["common"], rival=L.get("rival"), share=share, direction={k: V[k]["direction"] for k in V},
+        n_era=len(diag["era5_months"]), n_months=len(diag["months"]), missing=diag["era5_missing"])
+    st = s[(s.kind != "profiler") & (s["sample"] == "comum_era5") & (s.group == "independentes")
+           & (s.source == "EXP03") & s.skill_vs_era5.notna()]
+    F["st_better"] = int((st.skill_vs_era5_lo > 0).sum())
+    F["st_worse"] = int((st.skill_vs_era5_hi < 0).sum())
+    F["st_total"] = len(st)
+    bias = s[(s.kind != "profiler") & (s["sample"] == "exp03_todas_horas") & (s.group == "todos")
+             & (s.source == "EXP03") & (s.height_m == 10)].bias
+    F["st_lo"], F["st_hi"] = bias.min(), bias.max()
+    F["lpi_months"] = span(L["months_common"])
+    return F
+
+
+def main() -> int:
+    diag = json.loads(DG.read_text())
+    mon = monitor()
+    keep_cols = ("label",)
+    data = dict(
+        scores=rows(SV / "scores.csv"), monthly=rows(SV / "scores_monthly.csv"),
+        cyc=rows(SV / "diurnal_metrics.csv", keep_cols), curves=rows(SV / "diurnal_curves.csv"),
+        diag=diag, monitor=mon, clim=climatology(), avail=availability(), geo=geography(), maps=maps(),
+        bbox=BBOX, colors={k: EXPERIMENT_COLORS[k] for k in ("OBS", "EXP03", "ERA5")},
+        pal={k: [x["colour"] for x in sci_colormaps.stops(k, 24)] for k in ("batlow", "vik", "lipari")})
+    env = Environment(loader=FileSystemLoader(TPL), undefined=StrictUndefined, autoescape=False)
+    env.filters["br"] = br
+    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    html = env.get_template("page.html.j2").render(
+        css=(ROOT / "docs/templates/report_v2/report.css").read_text() + (TPL / "page.css").read_text(),
+        js=(TPL / "page.js").read_text(), F=facts(diag), era_note=era_note(diag), diag=diag, mon=mon, commit=commit,
+        built=datetime.now(timezone.utc).strftime("%d/%m/%Y %H:%M UTC"),
+        refs=json.loads((TPL / "references.json").read_text()),
+        data=json.dumps(clean(data), separators=(",", ":"), ensure_ascii=False, allow_nan=False).replace("</", "<\\/"))
+    OUT.write_text(html)
+    print(OUT.relative_to(ROOT), f"{OUT.stat().st_size / 1e6:.2f} MB; ERA5 {len(diag['era5_months'])}/{len(diag['months'])} months")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

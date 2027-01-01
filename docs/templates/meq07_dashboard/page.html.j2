@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meq-BR · EXP03: avaliação do vento offshore (MEQ-07)</title>
+<style>{{ css }}</style>
+</head>
+<body>
+<header class="masthead"><div class="masthead-inner">
+  <p class="kicker">Meq-BR · MEQ-07 · avaliação em andamento</p>
+  <h1>Em Porto-Ilha, a EXP03 acerta quanto venta. O ERA5 acompanha melhor quando venta.</h1>
+  <p class="lead">A EXP03 é uma simulação MPAS de cerca de 5 km na Margem Equatorial brasileira, forçada pelo ERA5. Esta página acompanha a rodada, compara o vento simulado com LiDAR, SODAR e estações, mede o ganho sobre o ERA5 e traduz o resultado em recurso eólico.</p>
+  <div class="heads">
+    <div><b>{{ F.lpi_x.wpd_rel_bias_pct|br(0,True) }} %</b><span>viés da densidade de potência a 100 m em Porto-Ilha. No ERA5, {{ F.lpi_e.wpd_rel_bias_pct|br(0,True) }} %.</span></div>
+    <div><b>{{ F.lpi_x.r|br }} × {{ F.lpi_e.r|br }}</b><span>correlação horária da EXP03 e do ERA5 no mesmo local. Aqui o ERA5 é melhor.</span></div>
+    <div><b>{{ F.cyc_p1_x.amplitude|br(1) }} × {{ F.cyc_p1_o.amplitude|br(1) }} m/s</b><span>amplitude diurna simulada e medida no P1, fora de nov/2021. O ciclo não é reproduzido.</span></div>
+    <div><b id="head-pct">{% if mon %}{{ mon.decisions[1].pct|br(0) }} %{% else %}—{% endif %}</b><span>da rodada autorizada (até 30/11/2023) já simulada.</span></div>
+  </div>
+  <p class="meta">Gerada em {{ built }} · commit {{ commit }} · ERA5 horário: {{ F.n_era }} de {{ F.n_months }} meses{% if F.missing %} (faltam {{ F.missing|length }}; os trechos marcados como “ERA5 parcial” serão refeitos){% endif %} · resultados preliminares, sem conclusão científica aprovada</p>
+</div></header>
+
+<nav class="chapters" aria-label="Capítulos">
+  <div class="progress"><span id="read-progress"></span></div>
+  <ol id="chapter-nav">
+    <li><a href="#simulacao"><span>1</span>A simulação</a></li>
+    <li><a href="#exploracao"><span>2</span>Exploração</a></li>
+    <li><a href="#validacao"><span>3</span>Validação</a></li>
+    <li><a href="#ciclo"><span>4</span>Ciclo diurno</a></li>
+    <li><a href="#ganho"><span>5</span>Ganho sobre o ERA5</a></li>
+    <li><a href="#recurso"><span>6</span>Recurso eólico</a></li>
+    <li><a href="#sintese"><span>7</span>Síntese</a></li>
+    <li><a href="#metodos"><span>8</span>Métodos e fontes</a></li>
+  </ol>
+  <div class="nav-legend"><p><i class="k obs"></i>Observação</p><p><i class="k x"></i>EXP03</p><p><i class="k e"></i>ERA5</p></div>
+</nav>
+
+<main>
+<section class="chapter" id="simulacao">
+  <p class="chapter-no">1 · Acompanhamento</p>
+  <h2>A simulação está avançando no ritmo esperado?</h2>
+  <p class="lead">A rodada começou em 21/10/2021 (tempo simulado) e para, por regra, em cada ponto de decisão. Os números vêm do monitor automático do Swell, atualizado a cada 6 horas.</p>
+  <div id="sim-bar" class="scroll"></div>
+  <div class="facts" id="sim-facts"></div>
+  <div id="sim-alerts"></div>
+  <div class="grid-2">
+    <figure class="panel"><div class="chart" id="c-legs" style="height:260px"></div><figcaption><b>a.</b> Vazão média de cada mês simulado, em dias simulados por dia real. A barra clara é o mês em execução.</figcaption></figure>
+    <figure class="panel"><div class="chart" id="c-rate" style="height:260px"></div><figcaption><b>b.</b> Vazão nas últimas 24 h ao longo da rodada. Os intervalos são paradas: decisão, desligamento ou espera de dados.</figcaption></figure>
+  </div>
+  <h3>Que dados já existem em cada mês</h3>
+  <div class="scroll" id="c-have"></div>
+  <p class="caption"><b>c.</b> Cobertura por mês (% das horas). A comparação de três vias só é possível onde EXP03, ERA5 e observação coincidem. O LiDAR do P1 cobre só 1 a 8/11/2021, antes do SODAR, e ainda não entrou na análise.</p>
+</section>
+
+<section class="chapter" id="exploracao">
+  <p class="chapter-no">2 · Exploração</p>
+  <h2>Como é o vento que a EXP03 simula?</h2>
+  <p class="lead">Escolha um ponto no mapa. Os gráficos usam todas as horas da EXP03 de nov/2021 a jun/2023, sem observação: mostram o clima do modelo, não a sua qualidade.</p>
+  <div class="network">
+    <div><div id="m-sites" class="svgmap"></div>
+      <p class="caption"><b>a.</b> Pontos extraídos. Círculo: célula oceânica; quadrado: célula terrestre. Cor: velocidade média a 100 m. P0 e P1 usam a mesma célula.</p></div>
+    <div><h3 id="x-name"></h3><div class="facts two" id="x-facts"></div></div>
+  </div>
+  <figure class="panel"><div class="scroll" id="c-heat"></div><figcaption><b>b.</b> Velocidade média a 100 m por mês e hora local (UTC−3). Cores claras: vento forte. Passe o cursor para ler o valor.</figcaption></figure>
+  <div class="grid-2">
+    <figure class="panel"><div class="chart" id="c-month" style="height:290px"></div><figcaption><b>c.</b> Média mensal a 100 m (linha) e faixa entre os percentis 10 e 90 das horas. Tracejado: ERA5, nos meses disponíveis.</figcaption></figure>
+    <figure class="panel"><div id="c-rose"></div><figcaption><b>d.</b> Rosa dos ventos a 100 m: de onde o vento sopra, com a frequência por classe de velocidade.</figcaption></figure>
+  </div>
+  <div class="controls"><div class="seg" id="x-season"></div></div>
+  <div class="grid-2">
+    <figure class="panel"><div class="chart" id="c-prof" style="height:290px"></div><figcaption><b>e.</b> Perfil médio até 250 m: dia (10–16 h) e noite (22–4 h). A separação entre as curvas indica o efeito da camada limite sobre terra.</figcaption></figure>
+    <figure class="panel"><div class="chart" id="c-surf" style="height:290px"></div><figcaption><b>f.</b> Ciclo diurno dos fluxos de calor à superfície e da diferença TSM − T2m (multiplicada por 10). São variáveis só do modelo; não há observação para conferi-las.</figcaption></figure>
+  </div>
+</section>
+
+<section class="chapter" id="validacao">
+  <p class="chapter-no">3 · Validação</p>
+  <h2>O vento simulado concorda com as medições?</h2>
+  <p class="lead">Em Porto-Ilha, sim: viés de {{ F.lpi_x.bias|br(1,True) }} m/s e {{ (100*F.dist.EXP03.overlap)|br(0) }} % de sobreposição entre as distribuições. No P0, a EXP03 fica {{ (-F.p0_x.bias)|br(1) }} m/s abaixo do LiDAR, mas só há nov–dez/2021. Nas estações a 10 m o viés vai de {{ F.st_lo|br(1,True) }} a {{ F.st_hi|br(1,True) }} m/s: menor nos aeroportos e maior nas do INMET, o que sugere efeito da exposição do sensor.</p>{{ era_note }}
+  <div class="controls">
+    <label>Métrica<select id="v-metric"></select></label>
+    <label>Horas usadas<select id="v-sample"><option value="exp03_todas_horas">Todas as da EXP03</option><option value="comum_era5">Comuns com o ERA5</option></select></label>
+  </div>
+  <div class="scorecard-wrap" id="v-table"></div>
+  <p class="caption"><b>a.</b> Cada linha é um instrumento; clique para detalhar abaixo. As estações do ano usam só meses independentes da seleção (sem nov/2021 e out/2022). Nas horas comuns, a célula mostra EXP03 / ERA5 e a cor indica quem tem o menor erro: <span class="sw gain"></span> EXP03, <span class="sw loss"></span> ERA5.</p>
+  <h3 id="v-name"></h3><p class="caption" id="v-info"></p>
+  <div class="grid-2">
+    <figure class="panel"><div class="chart" id="c-hist" style="height:290px"></div><figcaption><b>b.</b> Distribuição das velocidades horárias. Quanto maior a sobreposição com a observação, melhor a estatística de recurso.</figcaption></figure>
+    <figure class="panel"><div class="chart" id="c-mbias" style="height:290px"></div><figcaption><b>c.</b> Viés de cada mês (modelo − observação), nas horas com medição.</figcaption></figure>
+  </div>
+  <div id="v-profwrap"><figure class="panel"><div class="scroll"><div class="chart wide" id="c-vprof" style="height:300px"></div></div><figcaption><b>d.</b> Perfil vertical médio por estação do ano, nas horas com os quatro níveis válidos. α é o expoente de cisalhamento entre 50 e 150 m.</figcaption></figure></div>
+  <h3>O resultado está na faixa da literatura?</h3>
+  <figure class="panel"><div class="chart" id="c-lit" style="height:280px"></div><figcaption><b>e.</b> Viés médio da reanálise e do downscaling em outros estudos e aqui. Vazado: ERA5; cheio: modelo de alta resolução. Alturas, períodos e terrenos diferem: serve como ordem de grandeza, não como classificação. Fontes: NEWA <a href="#ref-newa">[2]</a>, sul da África <a href="#ref-chen">[6]</a>.</figcaption></figure>
+</section>
+
+<section class="chapter" id="ciclo">
+  <p class="chapter-no">4 · Ciclo diurno</p>
+  <h2>O modelo acerta a hora do vento?</h2>
+  <p class="lead">Em Porto-Ilha o ciclo é bem reproduzido ({{ F.cyc_lpi_x.amplitude|br(1) }} m/s contra {{ F.cyc_lpi_o.amplitude|br(1) }} medidos; r = {{ F.cyc_lpi_x.curve_r|br }}). No P1, não: a amplitude sai pela metade e a curva média não acompanha a medida (r = {{ F.cyc_p1_x.curve_r|br }} a 100 m).</p>
+  <div class="controls">
+    <label>Local<select id="d-inst"></select></label>
+    <label>Altura<select id="d-height"></select></label>
+    <label>Período<select id="d-group"></select></label>
+    <label class="inline"><input type="checkbox" id="d-anom"> mostrar sem a média</label>
+  </div>
+  <div class="grid-2">
+    <figure class="panel"><div class="chart" id="c-diur" style="height:320px"></div><figcaption><b>a.</b> Ciclo diurno médio em hora local. <span id="d-note"></span></figcaption></figure>
+    <figure class="panel"><div id="c-hodo"></div><figcaption><b>b.</b> Hodógrafa: trajetória do vento médio ao longo do dia, sem a média diária. Uma elipse aberta é a assinatura da brisa. Pontos maiores: 0, 6, 12 e 18 h locais (numerados só na observação).<span id="h-note"></span></figcaption></figure>
+  </div>
+  <div class="scroll" id="d-table"></div>
+  <p class="caption"><b>c.</b> Amplitude e hora do máximo por estação do ano. “Erro da forma” é o RMSE entre as curvas médias depois de retirada a média de cada uma: menor é melhor.</p>
+
+  <h3>Por que o P1 falha? O perfil vertical dá uma pista</h3>
+  <div class="grid-2">
+    <figure class="panel"><div class="chart" id="c-alpha" style="height:290px"></div><figcaption><b>d.</b> Expoente de cisalhamento α (50–150 m) por hora local no P0 e no P1. Linha cheia: medido; pontilhada: EXP03, na mesma célula.</figcaption></figure>
+    <div class="reason">
+      <p><b>O que se vê.</b> No P1 o SODAR mede α = {{ F.prof.P1_SODAR.alpha_obs|br }}, valor típico de escoamento sobre terra. A EXP03 dá {{ F.prof.P1_SODAR.alpha_EXP03|br }}, típico de mar. No P0, a poucos quilômetros, medida e modelo quase coincidem ({{ F.prof.P0_LiDAR.alpha_obs|br(3) }} e {{ F.prof.P0_LiDAR.alpha_EXP03|br(3) }}).</p>
+      <p><b>Interpretação provável.</b> O SODAR sente o solo, e a célula usada na comparação é oceânica. Parte do erro no P1 seria de representatividade da célula, não da física do modelo.</p>
+      <p><b>O que ainda não dá para afirmar.</b> Falta repetir a comparação com a célula terrestre mais próxima e conferir o cisalhamento com o LiDAR que operou no P1 em 1–8/11/2021. O fuso do SODAR também é inferido. Até lá, isto é uma hipótese.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ganho">
+  <p class="chapter-no">5 · Ganho sobre o ERA5</p>
+  <h2>Vale a pena simular a 5 km, se o ERA5 já existe?</h2>
+  <p class="lead">Depende do uso. A EXP03 ganha em média, distribuição e variabilidade. O ERA5 ganha na sincronia hora a hora, e um ERA5 corrigido por um único fator supera a EXP03 no RMSE em Porto-Ilha. O mesmo padrão aparece na avaliação do NOW-23 com LiDAR offshore nos EUA <a href="#ref-qiu">[1]</a>.</p>{{ era_note }}
+  <div class="steps">
+    <div><h3>Passo 1. O viés cai, o resto cresce</h3><figure class="panel"><div class="chart" id="c-mse" style="height:420px"></div><figcaption><b>a.</b> Erro quadrático a 100 m, separado em viés² e variação. Em Porto-Ilha e no P0 o saldo é favorável à EXP03; no P1 as duas parcelas se compensam.</figcaption></figure></div>
+    <div><h3>Passo 2. Sem o viés, o ganho some nos perfiladores</h3><figure class="panel"><div class="chart" id="c-skill" style="height:420px"></div><figcaption><b>b.</b> Skill da EXP03 sobre o ERA5 (1 − razão dos erros quadráticos), com IC de 95 %. Cheio: erro total; vazado: sem o viés médio. À direita de zero, a EXP03 é melhor.</figcaption></figure></div>
+  </div>
+  <div class="controls"><label>Local<select id="g-inst"></select></label></div>
+  <div class="grid-2">
+    <figure class="panel"><div class="chart" id="c-scale" style="height:300px"></div><figcaption><b>c.</b> Passo 3. Erro sem viés em função da janela de média. Médias longas perdoam o atraso de horas; se as curvas se aproximam, o problema é de sincronia.</figcaption></figure>
+    <figure class="panel"><div class="chart" id="c-spec" style="height:300px"></div><figcaption><b>d.</b> Passo 4. Espectro do vento: quanto varia em cada período. Em Porto-Ilha, abaixo de 4 h o ERA5 tem {{ (100*F.share.ERA5)|br(0) }} % da energia medida e a EXP03, {{ (100*F.share.EXP03)|br(0) }} %.</figcaption></figure>
+  </div>
+  <h3>Passo 5. O rival honesto: corrigir o ERA5</h3>
+  <figure class="panel"><div class="scroll" id="c-rival"></div><figcaption><b>e.</b> RMSE antes e depois de multiplicar cada fonte pela razão média obs/modelo calculada nos <i>outros</i> meses. É a pergunta prática: com medição no local, ainda compensa o modelo? Sem medição, só a coluna “original” se aplica. A mesma comparação na Itália favoreceu o ERA5 calibrado <a href="#ref-cav">[3]</a>.</figcaption></figure>
+  <h3>Mês a mês</h3>
+  <figure class="panel"><div class="chart" id="c-mskill" style="height:280px"></div><figcaption><b>f.</b> RMSE mensal da EXP03 e do ERA5 nas horas comuns, no local escolhido acima.</figcaption></figure>
+</section>
+
+<section class="chapter" id="recurso">
+  <p class="chapter-no">6 · Recurso eólico</p>
+  <h2>Quanta energia isso representa?</h2>
+  <p class="lead">A potência cresce com o cubo da velocidade, então um viés pequeno de vento vira um erro grande de energia. Nas horas comuns em Porto-Ilha, a densidade de potência medida é {{ F.dist.obs.wpd|br(0) }} W/m²; a EXP03 dá {{ F.dist.EXP03.wpd|br(0) }} e o ERA5, {{ F.dist.ERA5.wpd|br(0) }}.</p>{{ era_note }}
+  <div class="grid-2">
+    <figure class="panel"><div class="chart" id="c-wpd" style="height:300px"></div><figcaption><b>a.</b> Densidade de potência a 100 m nas horas comuns às três fontes (ρ = 1,225 kg/m³).</figcaption></figure>
+    <figure class="panel"><div class="chart" id="c-cf" style="height:300px"></div><figcaption><b>b.</b> Fator de capacidade mensal em Porto-Ilha com uma curva idealizada de 15 MW, aplicada ao vento de 100 m. Sem esteiras, perdas ou indisponibilidade: use só para comparar fontes.</figcaption></figure>
+  </div>
+  <h3>Recurso simulado nos pontos, nov/2021 a jun/2023</h3>
+  <div class="scroll" id="r-table"></div>
+  <p class="caption"><b>c.</b> EXP03, todas as horas. Os 20 meses repetem nov–jun, portanto a média não é anual balanceada. Valores sem correção de viés; nas células terrestres, não validados a 100 m.</p>
+  <h3>Distribuição espacial</h3>
+  <div class="controls"><label>Campo<select id="p-var"></select></label><label>Mês<select id="p-per"><option value="2022">Out/2022</option><option value="2021">Nov/2021</option></select></label></div>
+  <div class="grid-2"><div><h4>EXP03</h4><div class="svgmap" id="m-x"></div></div><div><h4>ERA5</h4><div class="svgmap" id="m-e"></div></div></div>
+  <div class="colorbar" id="p-bar"></div>
+  <p class="caption"><b>d.</b> Únicos mapas existentes: os dois meses da seleção (MEQ-03), na mesma escala de cor. Áreas pontilhadas na EXP03: malha mais grossa, fora da região refinada.</p>
+  <div class="pending"><b>Reservado: mapas climatológicos da produção</b><p>Velocidade, densidade de potência, fator de capacidade, constância e amplitude diurna por estação do ano, e a diferença EXP03 − ERA5. A simulação já passou de 30/06/2023; falta autorizar os compostos do domínio inteiro.</p></div>
+  <h3>Os meses simulados foram típicos?</h3>
+  <div class="controls"><div class="seg" id="l-site"></div></div>
+  <figure class="panel"><div class="chart" id="c-clim" style="height:290px"></div><figcaption><b>e.</b> Faixa: percentis 10–90 das médias mensais do ERA5 em 1990–2020. Tracejado: ERA5 nos meses simulados. A comparação com a faixa vale para o ERA5; a EXP03 aparece só como referência. Nov/2021 no P0 foi o novembro mais fraco da série.</figcaption></figure>
+  <div class="pending"><b>Reservado: incerteza de longo prazo</b><p>Correção para o clima de 30 anos (MCP) e variabilidade interanual. Exige pelo menos 12 meses balanceados por estação e a decisão sobre estender a rodada até jan/2025.</p></div>
+</section>
+
+<section class="chapter" id="sintese">
+  <p class="chapter-no">7 · Síntese</p>
+  <h2>O que já dá para afirmar, e o que falta</h2>
+  <div class="scroll"><table class="claims"><thead><tr><th>Afirmação</th><th>Evidência</th><th>Situação</th><th>O que mudaria a resposta</th></tr></thead><tbody>
+    <tr><td>Em Porto-Ilha a EXP03 estima a energia muito melhor que o ERA5 sem correção.</td><td>Viés de WPD {{ F.lpi_x.wpd_rel_bias_pct|br(0,True) }} % contra {{ F.lpi_e.wpd_rel_bias_pct|br(0,True) }} %; sobreposição {{ F.dist.EXP03.overlap|br }} contra {{ F.dist.ERA5.overlap|br }}</td><td>{% if F.missing %}<span class="ev part">Parcial: {{ F.lpi_months }}</span>{% else %}<span class="ev ok">Sustentada</span>{% endif %}</td><td>{% if F.missing %}Os meses de ERA5 que faltam, sobretudo na estação chuvosa{% else %}Um segundo ponto offshore com mais de um ano de medição{% endif %}</td></tr>
+    <tr><td>A EXP03 reproduz a variabilidade que o ERA5 suaviza.</td><td>Energia abaixo de 4 h: {{ (100*F.share.EXP03)|br(0) }} % contra {{ (100*F.share.ERA5)|br(0) }} % da medida</td><td><span class="ev part">Um só local</span></td><td>Repetir em outras estações do ano e com a ANM-1</td></tr>
+    <tr><td>O ERA5 acompanha melhor o vento hora a hora.</td><td>r em Porto-Ilha: {{ F.lpi_e.r|br }} contra {{ F.lpi_x.r|br }}; no P1: {{ F.p1_e.r|br }} contra {{ F.p1_x.r|br }}</td><td>{% if F.missing %}<span class="ev part">Parcial</span>{% else %}<span class="ev ok">Sustentada</span>{% endif %}</td><td>Assimilação ou correção de fase; não a resolução sozinha</td></tr>
+    <tr><td>A EXP03 erra o ciclo diurno no P1.</td><td>Amplitude {{ F.cyc_p1_x.amplitude|br(1) }} contra {{ F.cyc_p1_o.amplitude|br(1) }} m/s; r da curva {{ F.cyc_p1_x.curve_r|br }}</td><td><span class="ev part">Causa em aberto</span></td><td>Célula terrestre vizinha; fuso do SODAR confirmado</td></tr>
+    <tr><td>A EXP03 não supera o ERA5 de modo geral nas estações a 10 m.</td><td>Melhor em {{ F.st_better }}, pior em {{ F.st_worse }}, de {{ F.st_total }} estações (meses independentes)</td><td>{% if F.missing %}<span class="ev part">Parcial</span>{% else %}<span class="ev ok">Sustentada</span>{% endif %}</td><td>Filtro de exposição e rugosidade por estação</td></tr>
+    <tr><td>A EXP03 serve para mapear o recurso de toda a margem.</td><td>Um LiDAR offshore longo e um curto</td><td><span class="ev pend">Em aberto</span></td><td>Mapas da produção, ANM-1 com altura e fuso, mais pontos</td></tr>
+  </tbody></table></div>
+  <h3>Próximos passos, em ordem de valor</h3>
+  <ol class="next">
+    <li><b>Comparar o P1 com a célula terrestre mais próxima.</b> Resolve a maior dúvida do capítulo 4. Exige reler os arquivos da produção nos sítios (cerca de 2 h no Swell).</li>
+    <li><b>Usar o LiDAR do P1 para testar o cisalhamento.</b> Operou de 1/10 a 8/11/2021, sem horas em comum com o SODAR; os 8 dias dentro da EXP03 mostram se o perfil terrestre também aparece em outro instrumento.</li>
+    <li><b>Conferir a referência de norte da direção no P0.</b> EXP03 e ERA5 diferem do LiDAR em {{ F.direction.P0_LiDAR.EXP03.bias|br(0) }}° e {{ F.direction.P0_LiDAR.ERA5.bias|br(0) }}°. Um desvio comum às duas fontes sugere norte magnético, a confirmar com o operador.</li>
+    <li><b>Autorizar os mapas climatológicos da produção.</b> É o que falta para a demonstração de recurso.</li>
+    <li><b>Obter altura e fuso da ANM-1.</b> Libera um segundo ponto offshore com mais de um ano.</li>
+  </ol>
+</section>
+
+<section class="chapter" id="metodos">
+  <p class="chapter-no">8 · Métodos e fontes</p>
+  <h2>Como os números foram feitos</h2>
+  <table class="kv"><tbody>
+    <tr><th>Modelo</th><td>MPAS-Atmosphere, configuração EXP03 (TSM diária OISST corrigida na costa, malha Oval de ~5 km). Saída horária de 2021-11-01 a 2023-06-30 UTC.</td></tr>
+    <tr><th>Célula</th><td>Oceânica mais próxima nos perfiladores; terrestre mais próxima nas estações. ERA5 por interpolação bilinear.</td></tr>
+    <tr><th>Observação</th><td>Médias horárias centradas, com pelo menos 4 de 6 amostras de 10 min. O controle de qualidade difere entre instrumentos (DEC-MEQ-004).</td></tr>
+    <tr><th>Incerteza</th><td>Reamostragem em blocos de 24 h que não cruzam lacunas, 2000 repetições. As figuras de escala, espectro e energia não têm intervalo de confiança.</td></tr>
+    <tr><th>Escala</th><td>Médias em blocos sem sobreposição, com pelo menos 80 % das horas válidas.</td></tr>
+    <tr><th>Espectro</th><td>Welch com janela de Hann em trechos de 240 h com menos de 5 % de falhas, nas mesmas horas para todas as fontes. Frequência × densidade espectral.</td></tr>
+    <tr><th>Correção do rival</th><td>Fator multiplicativo único, calculado sem o mês avaliado. Aplicado igualmente à EXP03 e ao ERA5.</td></tr>
+    <tr><th>Turbina</th><td>Curva idealizada com os parâmetros da IEA 15 MW: 3, 10,59 e 25 m/s, cúbica até a nominal.</td></tr>
+    <tr><th>Limites</th><td>P0 só em nov–dez/2021. SODAR do P1 com fuso inferido. ANM-1 sem altura nem fuso, mantida à parte. Séries observadas não são publicadas; a página contém só estatísticas.</td></tr>
+  </tbody></table>
+  <h3>Literatura que orientou a página</h3>
+  <ol class="refs">{% for r in refs %}<li id="ref-{{ r.id }}">{{ r.t }} <a href="https://doi.org/{{ r.doi }}">doi:{{ r.doi }}</a><br><span>{{ r.use }}</span></li>{% endfor %}</ol>
+  <p class="caption">A organização também se apoia em ferramentas públicas: Global Wind Atlas (rosa, distribuição e densidade de potência por ponto), ESMValTool e PCMDI Metrics Package (quadro de métricas que leva ao diagnóstico de origem).</p>
+  <h3>Reprodução</h3>
+  <p class="caption">Estatísticas: <code>scripts/08_site_validation/</code> (Swell). Página: <code>scripts/06_report/build_meq07_dashboard.py</code>. Tabelas: <code>results/site_validation/</code>. Seleção da configuração e mapas detalhados: <a href="index.html">relatório principal</a>.</p>
+  <p class="caption">Como citar: Couto de Souza, D. (2027). <i>Meq-BR · EXP03: avaliação do vento offshore (MEQ-07)</i>. Página de resultados preliminares, IAG-USP, commit {{ commit }}.</p>
+</section>
+</main>
+<div id="tip" role="status"></div>
+<script src="assets/vendor/plotly-basic.min.js"></script>
+<script>window.MEQ07 = {{ data }};</script>
+<script>{{ js }}</script>
+</body></html>
