@@ -1,5 +1,5 @@
 {
- "date_utc": "2027-01-02T12:57:06+00:00",
+ "date_utc": "2027-01-02T13:07:19+00:00",
  "production": {
   "run": "EXP03, mesh meqbr_05km_oval_meq02a, MEQ-06.10 (block 2 running)",
   "files_read": 15144,
@@ -53,7 +53,11 @@
   "scripts/09_resource_maps/export_local_geometry.py": "89dc027373dbabb2771104fae702d335",
   "scripts/09_resource_maps/fetch_results.sh": "3f78dcd6f83793bb9e7dfda8b988a3e5",
   "scripts/09_resource_maps/mask_audit.py": "19889eddd590c76ea0e92edd11cb3de3",
-  "scripts/09_resource_maps/p1_representativity.py": "a4e432f5fe44586f37ef5bde5ec88cb4"
+  "scripts/09_resource_maps/p1_representativity.py": "a4e432f5fe44586f37ef5bde5ec88cb4",
+  "scripts/10_mask_test/corrected_static.py": "5c474261a64faa50bff1a389629a5342",
+  "scripts/10_mask_test/prepare.sh": "b07cccef022dd8b7b6df843573dadc2b",
+  "scripts/10_mask_test/check_inputs.py": "0140bdaa814cb1a89c7a1e2e01375bb3",
+  "scripts/10_mask_test/run_test.sh": "4b37efa45ce5f78f1398749754832643"
  },
  "outputs_md5": {
   "results/resource_maps/meq07_2/cell_cycles.csv": "31a6de7db108673809396bfb23b5d29d",
@@ -71,6 +75,16 @@
   "results/resource_maps/meq07_2/months.csv": "023028db598160c2bdfdd1f5afae9d61",
   "results/resource_maps/meq07_2/point_values.csv": "26441ef050ccca44bef72bf8de290fb0",
   "results/resource_maps/meq07_2/sea_band_statistics.csv": "f1999bca216cb846ee61bbe909b9ed59",
-  "results/resource_maps/meq07_2/site_surface.csv": "500cd9fef42e4e92da97299e5ed88bf2"
+  "results/resource_maps/meq07_2/site_surface.csv": "500cd9fef42e4e92da97299e5ed88bf2",
+  "results/resource_maps/meq07_2/mask_test_inputs_check.csv": "5a75ae4ac6c4408c9f44f1ec9ccbae68"
+ },
+ "mask_test": {
+  "folder": "/p1-swell/danilocs/meq07_2_mask_test",
+  "simulation": "not started",
+  "inputs_md5": {
+   "static/meqbr_05km_oval_meq02a.static.nc": "88d2ee34893aaa7ebb9b22794ee908bf",
+   "init/meqbr_05km_oval_meq02a.init.nc": "b96e9c315c43fc2f18c7df68e4e4b70c",
+   "sfc/meqbr_05km_oval_meq02a.sfc_update.nc": "8ad522f5f55a8dce862498a93484f267"
+  }
  }
 }

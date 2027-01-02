@@ -25,7 +25,8 @@ log() { echo "[$(ts)] $*"; }
 bad=0; guard() { if [ "$1" -eq 0 ]; then log "ok      $2"; else log "REFUSE  $2"; bad=1; fi; }
 
 [ -n "${MEQ_MASK_TEST_AUTHORIZED:-}" ]; guard $? "authorisation in MEQ_MASK_TEST_AUTHORIZED"
-! pgrep -x atmosphere_model > /dev/null; guard $? "no atmosphere_model running"
+! ps -eo comm= | grep -q '^atmosphere_mode'; guard $? "no atmosphere_model running"      # the kernel cuts names at 15 characters
+! pgrep -f 'bash .*production\.sh' > /dev/null; guard $? "no production driver running"   # between two legs there is no model process
 awk '{exit !($1 < 12)}' /proc/loadavg; guard $? "load below 12 (now $(cut -d' ' -f1 /proc/loadavg))"
 [ "$(df -BG --output=avail "$T" | tail -1 | tr -dc 0-9)" -gt 500 ]; guard $? "more than 500 GB free"
 ( cd "$T" && md5sum --status -c inputs.md5 2>/dev/null ); guard $? "init, sfc_update and static match inputs.md5"

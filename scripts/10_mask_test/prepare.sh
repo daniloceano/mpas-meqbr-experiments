@@ -3,7 +3,7 @@
 # One process, nice 19, on one core that the production leaves free. Writes only to
 # $T; reads the production inputs. Never overwrites: a stage whose output exists is skipped.
 #
-#   ./prepare.sh            # geog donor merge init sfc control
+#   ./prepare.sh            # geog donor merge init sfc control check
 #   ./prepare.sh init sfc   # selected stages
 #
 # control = init.nc rebuilt here from the ORIGINAL static.nc. Compared with the production
@@ -48,7 +48,7 @@ case_dir() {  # name case static
 }
 
 mkdir -p "$T"/static
-for s in ${@:-geog donor merge init sfc control}; do case $s in
+for s in ${@:-geog donor merge init sfc control check}; do case $s in
   geog)  [ -d "$T/geog" ] && { log "skip geog"; continue; }
          $LOW "$PY" "$HERE/corrected_static.py" geog --static "$E/$M.static.nc" --geog "$MPAS/met_data/WPS_GEOG" --out "$T/geog" ;;
   donor) w=$T/static_donor; [ -e "$w/$M.static.nc" ] && { log "skip donor"; continue; }
@@ -66,5 +66,7 @@ for s in ${@:-geog donor merge init sfc control}; do case $s in
          case_dir sfc 8 "$T/static/$M.static.nc"; run_init "$T/sfc" ;;
   control) [ -e "$T/control/$M.init.nc" ] && { log "skip control"; continue; }
          case_dir control 7 "$(readlink -f "$E/$M.static.nc")"; run_init "$T/control" ;;
+  check) $LOW "$PY" "$HERE/check_inputs.py" --test-dir "$T" --production "$P" --mesh "$M" --out "$T/inputs_check.csv"
+         ( cd "$T" && md5sum static/$M.static.nc init/$M.init.nc sfc/$M.sfc_update.nc > inputs.md5 ) ;;
   *) echo "unknown stage $s" >&2; exit 2 ;;
 esac; log "stage $s ok"; done

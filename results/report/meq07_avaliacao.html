@@ -289,7 +289,7 @@ table.claims td:first-child { font-weight: 700; width: 30%; }
     <div><b>0,9 × 1,8 m/s</b><span>amplitude diurna simulada e medida no P1, fora de nov/2021. Sai pela metade.</span></div>
     <div><b id="head-pct">91 %</b><span>da rodada autorizada (até 30/11/2023) já simulada.</span></div>
   </div>
-  <p class="meta">Gerada em 02/01/2027 13:03 UTC · commit da70f79 · ERA5 horário: 20 de 20 meses · resultados preliminares, sem conclusão científica aprovada</p>
+  <p class="meta">Gerada em 02/01/2027 13:07 UTC · commit 029f1e0 · ERA5 horário: 20 de 20 meses · resultados preliminares, sem conclusão científica aprovada</p>
 </div></header>
 
 <nav class="chapters" aria-label="Capítulos">
@@ -469,8 +469,8 @@ table.claims td:first-child { font-weight: 700; width: 30%; }
   </tbody></table></div>
   <h3>Próximos passos, em ordem de valor</h3>
   <ol class="next">
-    <li><b>Confirmar o fuso do P0 e do P1 com o operador.</b> Os dados indicam UTC−3; a informação recebida em 13/11/2026 dizia UTC. Afeta também o peso do P0 na escolha da EXP03 (<code>results/tables/p0_clock_original/</code> guarda a versão anterior).</li>
-    <li><b>Autorizar a rodada de teste com a máscara terra–mar corrigida.</b> Nov/2021, cerca de 1,8 dia de máquina, depois do ponto de decisão de 30/11/2023. Diz se a máscara é parte do erro na costa.</li>
+    <li><b>Confirmar o fuso do P0 e do P1 com o operador.</b> Mensagem pronta em <code>docs/mensagem_operador_fuso_P0_P1.md</code>. Os dados indicam UTC−3; a informação recebida em 13/11/2026 dizia UTC. Afeta também o peso do P0 na escolha da EXP03 (<code>results/tables/p0_clock_original/</code> guarda a versão anterior).</li>
+    <li><b>Autorizar a rodada de teste com a máscara terra–mar corrigida.</b> Arquivos e roteiro prontos (<code>scripts/10_mask_test/</code>). Nov/2021, cerca de 1,8 dia de máquina, depois do ponto de decisão de 30/11/2023. Diz se a máscara é parte do erro na costa.</li>
     <li><b>Conferir a referência de norte da direção no P0.</b> EXP03 e ERA5 diferem do LiDAR em −25° e −18°. Um desvio comum às duas fontes sugere norte magnético, a confirmar com o operador.</li>
     <li><b>Obter altura e fuso da ANM-1.</b> Libera um segundo ponto offshore com mais de um ano.</li>
   </ol>
@@ -496,7 +496,7 @@ table.claims td:first-child { font-weight: 700; width: 30%; }
   <p class="caption">A organização também se apoia em ferramentas públicas: Global Wind Atlas (rosa, distribuição e densidade de potência por ponto), ESMValTool e PCMDI Metrics Package (quadro de métricas que leva ao diagnóstico de origem).</p>
   <h3>Reprodução</h3>
   <p class="caption">Estatísticas: <code>scripts/08_site_validation/</code> (Swell). Página: <code>scripts/06_report/build_meq07_dashboard.py</code>. Tabelas: <code>results/site_validation/</code>. Seleção da configuração e mapas detalhados: <a href="index.html">relatório principal</a>.</p>
-  <p class="caption">Como citar: Couto de Souza, D. (2027). <i>Meq-BR · EXP03: avaliação do vento offshore (MEQ-07)</i>. Página de resultados preliminares, IAG-USP, commit da70f79.</p>
+  <p class="caption">Como citar: Couto de Souza, D. (2027). <i>Meq-BR · EXP03: avaliação do vento offshore (MEQ-07)</i>. Página de resultados preliminares, IAG-USP, commit 029f1e0.</p>
 </section>
 </main>
 <div id="tip" role="status"></div>

@@ -197,8 +197,8 @@
   </tbody></table></div>
   <h3>Próximos passos, em ordem de valor</h3>
   <ol class="next">
-    <li><b>Confirmar o fuso do P0 e do P1 com o operador.</b> Os dados indicam UTC−3; a informação recebida em 13/11/2026 dizia UTC. Afeta também o peso do P0 na escolha da EXP03 (<code>results/tables/p0_clock_original/</code> guarda a versão anterior).</li>
-    <li><b>Autorizar a rodada de teste com a máscara terra–mar corrigida.</b> Nov/2021, cerca de 1,8 dia de máquina, depois do ponto de decisão de 30/11/2023. Diz se a máscara é parte do erro na costa.</li>
+    <li><b>Confirmar o fuso do P0 e do P1 com o operador.</b> Mensagem pronta em <code>docs/mensagem_operador_fuso_P0_P1.md</code>. Os dados indicam UTC−3; a informação recebida em 13/11/2026 dizia UTC. Afeta também o peso do P0 na escolha da EXP03 (<code>results/tables/p0_clock_original/</code> guarda a versão anterior).</li>
+    <li><b>Autorizar a rodada de teste com a máscara terra–mar corrigida.</b> Arquivos e roteiro prontos (<code>scripts/10_mask_test/</code>). Nov/2021, cerca de 1,8 dia de máquina, depois do ponto de decisão de 30/11/2023. Diz se a máscara é parte do erro na costa.</li>
     <li><b>Conferir a referência de norte da direção no P0.</b> EXP03 e ERA5 diferem do LiDAR em {{ F.direction.P0_LiDAR.EXP03.bias|br(0) }}° e {{ F.direction.P0_LiDAR.ERA5.bias|br(0) }}°. Um desvio comum às duas fontes sugere norte magnético, a confirmar com o operador.</li>
     <li><b>Obter altura e fuso da ANM-1.</b> Libera um segundo ponto offshore com mais de um ano.</li>
   </ol>
