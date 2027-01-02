@@ -197,7 +197,7 @@
   <section id="rede-observacional" class="chapter">
     <p class="chapter-no">Capítulo 3</p>
     <h2>Rede observacional</h2>
-    <p class="lead">Dois eixos independentes: LiDARs offshore (P0, LPI) em altura
+    <p class="lead">Dois eixos independentes: LiDARs na costa (P0) e no mar (LPI) em altura
       de rotor e estações automáticas INMET a 10 m. Clique em um ponto para ver
       as séries pareadas com ERA5 e os sete experimentos.</p>
     <div class="tabs" id="net-tabs" role="tablist">
@@ -272,7 +272,7 @@
         <button type="button" data-m="skill_vs_era5">Skill vs ERA5</button>
       </div>
       <div class="seg" id="sc-network" role="radiogroup" aria-label="Rede">
-        <button type="button" data-n="LiDAR" class="active">LiDAR offshore</button>
+        <button type="button" data-n="LiDAR" class="active">LiDAR</button>
         <button type="button" data-n="INMET">INMET 10 m</button>
       </div>
     </div>
@@ -285,7 +285,8 @@
         <h3 id="forest-title">Intervalos de confiança</h3>
         <div class="chart" id="chart-forest" style="height:300px"></div>
         <p class="caption">Ponto = estimativa; barra = IC95% por bootstrap em blocos
-          de 24 h (2000 reamostragens). Intervalos sobrepostos não demonstram
+          de 24 h (2000 reamostragens); no INMET, que tem muitas falhas curtas, por
+          sorteio de dias UTC inteiros. Intervalos sobrepostos não demonstram
           diferença — os testes pareados ao lado é que decidem.</p>
       </div>
       <div>
@@ -312,7 +313,7 @@
     <p class="caption"><b>a</b> Velocidade média por altura (observação em preto).
       <b>b</b> RMSE por altura com IC95%. <b>c</b> Amplitude do ciclo diurno
       médio por altura; o erro de fase não é mostrado porque o ciclo
-      observado em P0 tem dois picos (08 e 22 h local).
+      observado em P0 tem dois picos (por volta de 11 h e de 1 a 4 h local).
       P0/250 m é descritivo e não entra na seleção.</p>
 
     <h3>Resumo por rede</h3>
@@ -334,8 +335,8 @@
     <div class="meq04-synthesis" id="meq04-synthesis">
       <div>
         <h4>Ganho medido</h4>
-        <p>A EXP03 reduz o erro quadrático médio do ERA5 a 100 m em ~39% em P0
-          (nov/2021; IC95% 25–59%) e ~43% no LPI (out/2022; IC95% 32–55%). O ganho
+        <p>A EXP03 reduz o erro quadrático médio do ERA5 a 100 m em ~41% em P0
+          (nov/2021; IC95% 25–61%) e ~43% no LPI (out/2022; IC95% 32–55%). O ganho
           vem principalmente da correção da subestimação sistemática do ERA5
           (|viés| −1,0 m/s em P0 e −1,5 m/s no LPI) e, no LPI, também de uma
           amplitude de variação mais realista. A correlação horária do MPAS é menor
@@ -353,7 +354,7 @@
         <h4>Limitações</h4>
         <p>Um mês e um LiDAR por sítio (nov/2021 foi o novembro mais fraco em 31
           anos); viés negativo residual; agregação horária das observações difere
-          da documentada, efeito não medido (DEC-MEQ-004); SODAR excluído
+          da documentada, com efeito de até 0,04 m/s no RMSE (DEC-MEQ-004); SODAR excluído
           (DEC-MEQ-003); contrastes exploratórios sem ajuste de multiplicidade; só
           100 m. Não demonstra superioridade climatológica ou universal.</p>
       </div>
@@ -572,7 +573,8 @@
       </ul>
       <p>A mudança de EXP01 × EXP02 de 8/8 sem diferença para 6/1/1 vem da troca
         para o bootstrap que respeita lacunas (b8515c6, publicado em 37d2f56): mesmo
-        n e mesmas estimativas pontuais; só os intervalos de confiança mudaram.</p>
+        n e mesmas estimativas pontuais; só os intervalos de confiança mudaram. Com o relógio do P0 corrigido
+        (02/01/2027), o placar passa a 7 sem diferença e 1 favorável ao EXP01 (LPI, 200 m).</p>
     </details>
 
     <div class="conclusion">
@@ -581,8 +583,10 @@
         <li><b>SST diária (EXP01) é a mudança mais robusta:</b> menor erro que o CTL
           em 8 de 8 comparações, com viés de densidade de potência reduzido em P0 e LPI.</li>
         <li><b>EXP03 (Oval) é a referência observacional mais forte no agregado</b> e
-          adiciona habilidade sobre o ERA5 nos dois sítios (+0,39 em P0, +0,43 em LPI),
-          mas seu ganho não é atribuível à extensão do núcleo refinado.</li>
+          adiciona habilidade sobre o ERA5 nos dois sítios (+0,41 em P0, +0,43 em LPI),
+          mas seu ganho não é atribuível à extensão do núcleo refinado. O apoio entre
+          experimentos vem do LPI: em P0 a EXP03 não se distingue de EXP01, EXP02 e
+          EXP04, e só supera o CTL a 150 e 200 m.</li>
         <li><b>O ramo de física não traz ganho:</b> EXP04 não se distingue de EXP01;
           EXP05 degrada em P0; EXP06 não se distingue de EXP05 nos oito contrastes.</li>
         <li><b>O tratamento de fronteira (EXP02) atua</b>, mas longe dos instrumentos.</li>
@@ -594,6 +598,20 @@
         novembro de 2021 foi atípico em P0 e os contrastes pareados não têm ajuste
         global de multiplicidade.</p>
     </div>
+    <details class="drawer">
+      <summary>O que mudou em 02/01/2027</summary>
+      <ul>
+        <li><b>Relógio do P0.</b> O arquivo está em UTC−3 e era lido como UTC. Todas as
+          comparações com o P0 foram refeitas. A informação recebida do operador em
+          13/11/2026 dizia UTC; falta confirmar com ele.</li>
+        <li><b>Posição do P0.</b> O LiDAR fica em terra, a cerca de 1,5 km da praia. A
+          célula do modelo usada na comparação é mar só na malha.</li>
+        <li><b>Intervalos do INMET.</b> Os publicados antes eram estreitos demais: um
+          erro de unidade de tempo reduzia o bloco de 24 h a 1 h. As estimativas não mudam.</li>
+        <li>As tabelas que embasaram a DEC-MEQ-001 estão em
+          <code>results/tables/p0_clock_original/</code>. A decisão não foi alterada.</li>
+      </ul>
+    </details>
     <details class="drawer">
       <summary>O que ainda não é possível concluir</summary>
       <ul>

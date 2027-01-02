@@ -219,11 +219,11 @@ def validate_report(report_dir: Path) -> dict:
                        if row["source"] in LEGACY_EXPERIMENTS]
     rmse_winner = min(mpas_regression, key=lambda row: row["rmse"])
     assert rmse_winner["source"] == "EXP02"
-    assert abs(float(rmse_winner["rmse"]) - 1.875137722760282) < 1e-12
+    assert abs(float(rmse_winner["rmse"]) - 1.8058674270013584) < 1e-12
     visible_without_winner = [row for row in mpas_regression
                               if row["source"] != "EXP02"]
-    assert min(visible_without_winner, key=lambda row: row["rmse"])["source"] == "EXP03"
-    # The scientific winner remains EXP02; EXP03 is only the best visible card.
+    assert min(visible_without_winner, key=lambda row: row["rmse"])["source"] == "EXP01"
+    # The scientific winner remains EXP02; EXP01 is only the best visible card.
     assert min(mpas_regression, key=lambda row: row["rmse"])["source"] == "EXP02"
     # Synthetic edge cases: ties, missing values and distinct metric directions.
     synthetic = [
@@ -253,15 +253,17 @@ def validate_report(report_dir: Path) -> dict:
         gain_loss_checks[source] = dict(counts)
 
     lidar_100m_checks = {}
+    # Values with the P0 clock in UTC-3 (MEQ-07.2, 2027-01-02); the earlier ones come
+    # from results/tables/p0_clock_original/validation_point_metrics.csv.
     expected_legacy_lidar_100m = {
-        "CTL": (-1.0998710769131232, 2.243655841897017,
-                0.5666795634591967, 0.17934137420982305),
-        "EXP01": (-0.7497034378720098, 2.0453162744981945,
-                  0.5837790732296919, 0.3188172872931303),
-        "EXP02": (-0.6906099989170389, 1.970932961688233,
-                  0.6038525946755653, 0.3669892068107167),
-        "EXP03": (-0.6331600752682179, 1.9035545340734696,
-                  0.6138644525013789, 0.4101478739203668),
+        "CTL": (-1.0902151481385427, 2.1700816812302683,
+                0.6267045841051624, 0.22514232644440657),
+        "EXP01": (-0.739327317922551, 1.9645579986045316,
+                  0.6440006223344872, 0.36595679493708344),
+        "EXP02": (-0.6744224234987901, 1.9341988868833653,
+                  0.6290021413430678, 0.3859465270440482),
+        "EXP03": (-0.6185151810799715, 1.885317173535205,
+                  0.6254388300950132, 0.41787983802584183),
     }
     for source in sorted(EXPERIMENTS):
         source_rows = [row for row in lidar_rows

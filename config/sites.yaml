@@ -2,7 +2,7 @@
 #
 # Two primary axes answer different questions (see validation_protocol.md):
 #
-#   primary - LiDAR profilers at hub height: offshore resource skill.
+#   primary - LiDAR profilers at hub height: resource skill (LPI offshore, P0 on the coast).
 #   surface - automatic INMET stations at 10 m: coastal surface circulation.
 #             Airport/synoptic stations are supplementary only.
 #
@@ -10,11 +10,11 @@
 
 primary:
   P0:
-    label: "P0 (floating LiDAR)"
+    label: "P0 (ground-based LiDAR, coast)"
     lat: -2.694107
     lon: -42.554807
-    instrument: "floating LiDAR"
-    environment: offshore
+    instrument: "ground-based LiDAR (Windcube V2)"
+    environment: "coastal land, 1.5 km from the beach (Pimenta et al. 2023, doi:10.3390/en16145555)"
     period: "2021"                 # only overlaps the 2021 simulation window
     coverage: {start: "2021-11-09", end: "2021-12-13"}
     source_file: "data/obs/P0_LIDAR_matrix.mat"
@@ -37,6 +37,9 @@ primary:
       The met sensor (temp/press/humid) dies after ~140 records and reports
       exact zeros afterwards; the wind channels are unaffected. Only wind is
       used here.
+      Labelled "floating LiDAR, offshore" until 2027-01-02. The instrument stood
+      on land and its nearest mesh cell is sea only because of the soil-map rule
+      of init_atmosphere (MEQ-07.2, results/resource_maps/meq07_2/README.md).
 
   LPI:
     label: "LPI (Porto-Ilha, fixed LiDAR)"

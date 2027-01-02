@@ -87,7 +87,7 @@ colours and vendored Plotly. See `docs/meq07_dashboard.md`.
 
 The report carries two primary validation axes:
 
-1. offshore hub-height wind from P0/LPI LiDAR;
+1. hub-height wind from the P0 (coast, on land) and LPI (offshore) LiDARs;
 2. coastal surface wind from automatic INMET stations at 10 m.
 
 These axes are not pooled. Airport/synoptic stations may be generated with
@@ -107,3 +107,18 @@ Figures and animations are copied into the bundle with relative links.
 `report_manifest.json` records the analysis commit, dirty-worktree flag,
 generation time, input tables, source media and byte sizes. Copy the whole
 `results/report/` directory when sharing; `index.html` alone is not enough.
+
+## Rebuilding outside Swell
+
+`figures/` is not versioned. On another machine, copy each missing source named in
+`results/report/report_manifest.json` from its bundled copy in `results/report/`
+(the animations come from Swell), then run the builder and the validator. The
+builder leaves `assets/interactive/meq07_2/` alone: those maps belong to
+`meq07_avaliacao.html`, which has its own builder.
+
+## Corrections to published numbers
+
+2027-01-02 (MEQ-07.2): P0 clock (UTC-3) and INMET confidence intervals. The earlier
+tables are in
+[`results/tables/p0_clock_original/`](../results/tables/p0_clock_original/README.md).
+The validator's regression constants were updated to the corrected values.

@@ -1,0 +1,9 @@
+source,clock,hours,tide_max_file_h,tide_amp_hPa,solar_h_if_utc,solar_h_if_local,t_max_file_h,t_min_file_h
+P0_LiDAR,desconhecido,10,8.68,0.52,5.84,8.84,12.00,6.00
+P1_LiDAR,desconhecido,1254,9.28,1.45,6.44,9.44,12.00,5.00
+ISD PARNAIBA (INMET A),UTC conhecido,8114,0.37,1.26,9.58,0.58,15.00,8.00
+ISD SAO LUIS (INMET A),UTC conhecido,16546,1.17,1.22,10.23,1.23,16.00,9.00
+ISD FORTALEZA (INMET A),UTC conhecido,16039,0.72,1.21,10.15,1.15,16.00,9.00
+ISD JAGUARUANA (INMET A),UTC conhecido,12223,0.03,1.29,9.51,0.51,16.00,8.00
+ISD APODI (INMET A),UTC conhecido,6984,1.00,1.67,10.48,1.48,17.00,8.00
+"EXP03, célula do P0",UTC conhecido,489,0.53,1.45,9.69,0.69,,

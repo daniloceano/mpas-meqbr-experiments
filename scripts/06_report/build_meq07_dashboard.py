@@ -31,6 +31,8 @@ from mpas_meqbr.plotting import EXPERIMENT_COLORS  # noqa: E402
 SV = ROOT / "results/site_validation/meq07_1"
 DG = ROOT / "results/site_validation/meq07_dashboard/site_diagnostics.json"
 TPL = ROOT / "docs/templates/meq07_dashboard"
+RM = ROOT / "results/resource_maps/meq07_2"
+LAYERS = "assets/interactive/meq07_2"
 OUT = ROOT / "results/report/meq07_avaliacao.html"
 BBOX = (-46.5, -33.5, -7.5, 1.0)          # lon0, lon1, lat0, lat1
 
@@ -55,6 +57,10 @@ def scores():
     ci = [c for c in s.columns if c.endswith(("_lo", "_hi"))]
     s.loc[k, ci] = b.loc[pd.MultiIndex.from_frame(s.loc[k, key]), ci].values
     return s
+
+
+def rows_of(d):
+    return clean(d.round(4).astype(object).where(d.notna(), None).to_dict("records"))
 
 
 def rows(path, drop=()):
@@ -106,18 +112,31 @@ def geography():
 
 
 def maps():
-    m = json.loads((ROOT / "results/interactive/meteorological_viewer.json").read_text())
+    """MEQ-07.2 production maps (annual and seasonal, balanced by calendar month)."""
+    m = json.loads((RM / "layers.json").read_text())
     res = {}
     for e in m["entries"]:
-        src = e.get("experiment") or e.get("source")
-        if e.get("kind") != "georaster" or src not in ("EXP03", "ERA5"):
-            continue
-        f = ROOT / "results/report/assets/interactive/layers" / Path(e["source"]).name
-        if f.exists():
-            res[f"{e['variable']}|{e['period']}|{src}"] = dict(
-                src=f"assets/interactive/layers/{f.name}", vmin=e["vmin"], vmax=e["vmax"], unit=e["unit"],
-                label=e["variable_label"], extent=e["extent"], stops=[s["colour"] for s in e["colour_stops"]])
+        if not (ROOT / "results/report" / LAYERS / e["file"]).exists():
+            raise SystemExit(f"layer {e['file']} missing: run scripts/09_resource_maps/fetch_results.sh")
+        res[f"{e['variable']}|{e['period']}|{e['source']}"] = dict(
+            src=f"{LAYERS}/{e['file']}", **{k: e[k] for k in ("vmin", "vmax", "unit", "label", "extent", "stops")})
     return res
+
+
+def representativity():
+    """Cell-by-cell scores around P0/P1 and the local geometry of the mesh."""
+    c = pd.read_csv(RM / "cell_scores.csv")
+    c = c[c.instrument.isin(["P1_SODAR", "P0_LiDAR"]) & (c.height_m == 100)]
+    y = pd.read_csv(RM / "cell_cycles.csv")
+    y = y[y.instrument.isin(["P1_SODAR", "P0_LiDAR"]) & (y.height_m == 100)]
+    cyc = {f"{i}|{g}|{s}|{k}": clean(d.sort_values("local_hour").speed.round(3).tolist())
+           for (i, g, s, k), d in y.groupby(["instrument", "group", "source", "cell"])}
+    h = pd.read_csv(RM / "cell_shear.csv")
+    shear = {f"{i}|{s}|{k}": clean(d.sort_values("local_hour").alpha.round(3).tolist())
+             for (i, s, k), d in h.groupby(["instrument", "source", "cell"])}
+    k = pd.read_csv(RM / "clock_lags.csv")
+    k = {i: clean(k[k.pair == f"pressão {i} × EXP03"][["lag_h", "r"]].round(3).values.T.tolist()) for i in ("P0_LiDAR", "P1_LiDAR")}
+    return dict(clock=k, scores=rows_of(c), cycles=cyc, shear=shear, geometry=json.loads((RM / "local_geometry.json").read_text()))
 
 
 def climatology():
@@ -144,6 +163,8 @@ def br(v, d=2, sign=False):
     if v is None or not math.isfinite(v):
         return "—"
     s = f"{v:+.{d}f}" if sign else f"{v:.{d}f}"
+    if float(s) == 0:
+        s = s.lstrip("+-")
     return s.replace("-", "−").replace(".", ",")
 
 
@@ -210,6 +231,28 @@ def facts(diag):
         prof={k: V[k]["profile"]["ano"] for k in ("P0_LiDAR", "P1_SODAR", "LPI_LiDAR")},
         dist=L["dist"]["common"], rival=L.get("rival"), share=share, direction={k: V[k]["direction"] for k in V},
         n_era=len(diag["era5_months"]), n_months=len(diag["months"]), missing=diag["era5_missing"])
+    k = pd.read_csv(RM / "cell_scores.csv")
+    k = k[k.height_m == 100].sort_values("distance_km")
+    h = pd.read_csv(RM / "cell_shear.csv")
+
+    def cell(inst, group, kind):
+        q = k[(k.instrument == inst) & (k.group == group)]
+        return (q[q.reference] if kind == "usada" else q[q.source == "ERA5"] if kind == "ERA5" else q[q.kind == kind]).iloc[0]
+
+    def night(inst, c, hours=(20, 21, 22, 23, 0, 1, 2, 3, 4, 5)):
+        return h[(h.instrument == inst) & (h.cell == c) & h.local_hour.isin(hours)].alpha.mean()
+    u, l = cell("P1_SODAR", "independentes", "usada"), cell("P1_SODAR", "independentes", "terra")
+    F["k1"] = dict(u=u, l=l, e=cell("P1_SODAR", "independentes", "ERA5"), djf=cell("P1_SODAR", "DJF", "terra"),
+                   lid_u=cell("P1_LiDAR", "todos", "usada"), lid_l=cell("P1_LiDAR", "todos", "terra"), p0_l=cell("P0_LiDAR", "independentes", "terra"),
+                   a_obs=night("P1_SODAR", -1), a_u=night("P1_SODAR", u.cell), a_l=night("P1_SODAR", l.cell))
+    b = pd.read_csv(RM / "sea_band_statistics.csv")
+    F["band"] = {(p, c): q.iloc[0] for (p, c), q in b[b.sector.str.startswith("Toda")].groupby(["period", "band_km"])}
+    q = b[(b.period == "ano") & (b.band_km == "20–50")].sort_values("wpd_exp03")
+    F["sec"] = dict(hi=q.iloc[-1], lo=q.iloc[0])
+    F["coast"] = pd.read_csv(RM / "mask_effect_coast.csv").groupby(["km_to_sea", "group"]).first().loc["0–8"]
+    F["mask"] = pd.read_csv(RM / "mask_summary.csv").set_index("item").value
+    t = pd.read_csv(RM / "cells_turned_into_sea.csv")
+    F["fict_box"] = int((t.lon.between(*BBOX[:2]) & t.lat.between(*BBOX[2:])).sum())
     st = s[(s.kind != "profiler") & (s["sample"] == "comum_era5") & (s.group == "independentes")
            & (s.source == "EXP03") & s.skill_vs_era5.notna()]
     F["st_better"] = int((st.skill_vs_era5_lo > 0).sum())
@@ -231,7 +274,8 @@ def main() -> int:
     data = dict(
         scores=rows(scores()), monthly=rows(SV / "scores_monthly.csv"),
         cyc=rows(SV / "diurnal_metrics.csv", keep_cols), curves=rows(SV / "diurnal_curves.csv"),
-        diag=diag, monitor=mon, clim=climatology(), avail=availability(), geo=geography(), maps=maps(),
+        diag=diag, monitor=mon, clim=climatology(), avail=availability(), geo=geography(), maps=maps(), rep=representativity(),
+        bands=rows_of(pd.read_csv(RM / "sea_band_statistics.csv")),
         bbox=BBOX, colors={k: EXPERIMENT_COLORS[k] for k in ("OBS", "EXP03", "ERA5")},
         pal={k: [x["colour"] for x in sci_colormaps.stops(k, 24)] for k in ("batlow", "vik", "lipari")})
     env = Environment(loader=FileSystemLoader(TPL), undefined=StrictUndefined, autoescape=False)

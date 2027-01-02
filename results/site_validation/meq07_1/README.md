@@ -2,6 +2,8 @@
 
 Leitura da produção da EXP03 (MEQ-06.10) só nas células dos sítios, 2021-11-01 00 a 2023-06-30 23 UTC (14.568 arquivos `history`). Nenhum mapa ou composto de domínio.
 
+> **Versão de 02/01/2027: relógio do P0 e do P1 corrigido.** Os arquivos dos dois sítios estão em UTC−3 e eram lidos como UTC (MEQ-07.2, `docs/data_sources.md`, seção 7). Todas as linhas de P0 e P1 foram recalculadas; Porto-Ilha e estações não mudam. Com o relógio antigo (`MEQ_EOSOLAR_TO_UTC_H=0`) o código devolve as tabelas da versão anterior (commit `80249a5`).
+
 ## Reprodução
 
 ```
@@ -18,23 +20,23 @@ Proveniência (arquivos lidos, células, MD5 das entradas e saídas): `results/p
 
 ## Método
 
-- Célula: oceânica mais próxima para perfiladores; terrestre mais próxima para estações (critério da MEQ-03). P0 e P1 caem na mesma célula.
+- Célula: oceânica mais próxima para perfiladores; terrestre mais próxima para estações (critério da MEQ-03). P0 e P1 caem na mesma célula, que a malha trata como mar mas é terra na base de 1 km (MEQ-07.2).
 - QC e média horária da MEQ-04 (`obs.to_hourly`). Bootstrap em blocos de 24 h.
 - Grupos: seleção = nov/2021 e out/2022; independentes = demais meses; estações do ano só com meses independentes.
 - Skill = 1 − MSE(EXP03)/MSE(ERA5), nas mesmas horas. "RMSE sem viés" remove o viés médio de cada fonte.
 - Ciclo diurno em hora local (UTC−3). Amplitude = máximo − mínimo da curva média horária.
 - Regressão: ao incluir os 15 meses do ERA5, as linhas `exp03_todas_horas` e as do grupo de seleção ficaram idênticas às da primeira entrega (`7a9e479`).
-- Verificação: nov/2021 no P0 reproduz a rodada de 90 processos (mesmo n, viés, RMSE e r em 50–200 m; `check_nov2021_vs_60x90.csv`).
+- Verificação: nov/2021 no P0 reproduz a rodada de 90 processos (mesmo n, viés, RMSE e r em 50–200 m; `check_nov2021_vs_60x90.csv`, feita com o relógio antigo nos dois lados).
 
 ## Síntese (preliminar, sem conclusão científica aprovada)
 
 ERA5 horário completo nos 20 meses desde 01/01/2027. Skill positivo = EXP03 com erro quadrático menor que o do ERA5.
 
 - **Porto-Ilha, 100 m.** O viés da densidade de potência da EXP03 é menor que o do ERA5 em todas as estações do ano (−25, −9, +2 e −7 % contra −48, −48, −39 e −46 % em DJF, MAM, JJA e SON). O ganho em RMSE é detectável em DJF e SON; em MAM e JJA é pequeno (0,10 e 0,11) e não se distingue de zero quando o bootstrap usa todos os dias. Sem o viés médio, o ERA5 acompanha melhor o vento hora a hora em DJF e MAM, e não há diferença detectável em JJA e SON.
-- **P1, 100 m.** Não há ganho em RMSE detectável em nenhuma estação do ano. O ERA5 é melhor em MAM e JJA; em DJF e SON não há diferença detectável. Sem o viés médio, o ERA5 é melhor nas quatro.
-- **P0, 100 m.** Fora da seleção só há dez/2021 (302 h), sem diferença detectável.
+- **P1, 100 m.** A EXP03 tem ganho em RMSE só em DJF (0,14), e ele vem do viés. O ERA5 é melhor em MAM e JJA e no conjunto dos meses; em SON não há diferença detectável. Sem o viés médio, o ERA5 é melhor nas quatro.
+- **P0, 100 m.** Fora da seleção só há dez/2021 (306 h), sem diferença detectável.
 - **Estações, 10 m (meses independentes).** EXP03 melhor em 3, ERA5 melhor em 6 e sem diferença detectável em 2, de 11.
-- **Ciclo diurno.** A EXP03 é melhor em Porto-Ilha no conjunto dos meses e em DJF, JJA e SON (em MAM o ERA5 tem forma um pouco melhor) e em São Luís (INMET). O ERA5 é melhor nas duas estações de Fortaleza, em Jaguaruana e em Apodi. São próximos em P0, Parnaíba (INMET), São Luís (aeroporto) e Sobral. No P1 nenhum dos dois reproduz o ciclo.
+- **Ciclo diurno.** A EXP03 é melhor em Porto-Ilha no conjunto dos meses e em DJF, JJA e SON (em MAM o ERA5 tem forma um pouco melhor) e em São Luís (INMET). O ERA5 é melhor nas duas estações de Fortaleza, em Jaguaruana e em Apodi. São próximos em Parnaíba (INMET), São Luís (aeroporto) e Sobral. No P0 e no P1 a EXP03 tem a melhor forma, mas não reproduz bem o ciclo do P1: acerta a hora em MAM, tem menos da metade da amplitude em DJF e põe o máximo cerca de 7 h antes em JJA.
 
 Meses em cada estação do ano: Porto-Ilha começa em jun/2022 (DJF = dez/22–fev/23; MAM = mar–mai/23; JJA = jun–ago/22 e jun/23; SON = set e nov/22). O P1 termina em out/2022 (DJF = dez/21–fev/22; MAM = mar–mai/22; JJA = jun–ago/22; SON = só set/22). Nov/2021 e out/2022 ficam no grupo de seleção. Os dois sítios não são comparáveis entre si mês a mês: cobrem anos diferentes.
 
@@ -46,21 +48,21 @@ Onde há dois valores, a ordem é EXP03 / ERA5. Velocidades em m/s.
 
 | Sítio | Grupo | Meses | n | Média obs | Média EXP03 / ERA5 | Viés | RMSE | RMSE sem viés | r | σmod/σobs | Viés WPD (%) | p90 obs / EXP03 / ERA5 | Skill [IC 95 %] |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| P0 LiDAR | seleção | nov/21 | 506 | 9,45 | 8,54 / 7,55 | −0,91 / −1,89 | 1,93 / 2,49 | 1,70 / 1,62 | 0,47 / 0,53 | 0,62 / 0,57 | −30 / −51 | 11,7 / 10,1 / 9,0 | 0,40 [0,32; 0,51] |
-| P0 LiDAR | independentes | dez/21 | 302 | 9,97 | 8,11 / 7,98 | −1,86 / −1,99 | 2,51 / 2,57 | 1,69 / 1,63 | 0,49 / 0,52 | 0,69 / 0,60 | −48 / −51 | 12,4 / 9,7 / 9,6 | 0,04 [−0,14; 0,19] |
-| P0 LiDAR | DJF | dez/21 | 302 | 9,97 | 8,11 / 7,98 | −1,86 / −1,99 | 2,51 / 2,57 | 1,69 / 1,63 | 0,49 / 0,52 | 0,69 / 0,60 | −48 / −51 | 12,4 / 9,7 / 9,6 | 0,04 [−0,14; 0,19] |
+| P0 LiDAR | seleção | nov/21 | 503 | 9,43 | 8,55 / 7,55 | −0,89 / −1,88 | 1,89 / 2,48 | 1,67 / 1,62 | 0,50 / 0,54 | 0,62 / 0,57 | −30 / −51 | 11,7 / 10,1 / 9,0 | 0,42 [0,32; 0,53] |
+| P0 LiDAR | independentes | dez/21 | 306 | 9,98 | 8,11 / 7,97 | −1,87 / −2,01 | 2,46 / 2,61 | 1,60 / 1,66 | 0,54 / 0,48 | 0,69 / 0,60 | −48 / −51 | 12,4 / 9,7 / 9,5 | 0,11 [−0,11; 0,24] |
+| P0 LiDAR | DJF | dez/21 | 306 | 9,98 | 8,11 / 7,97 | −1,87 / −2,01 | 2,46 / 2,61 | 1,60 / 1,66 | 0,54 / 0,48 | 0,69 / 0,60 | −48 / −51 | 12,4 / 9,7 / 9,5 | 0,11 [−0,11; 0,24] |
 | Porto-Ilha | seleção | out/22 | 740 | 11,64 | 11,41 / 9,74 | −0,24 / −1,90 | 1,75 / 2,47 | 1,74 / 1,57 | 0,80 / 0,85 | 0,95 / 0,68 | −7 / −44 | 15,5 / 15,5 / 12,4 | 0,49 [0,42; 0,58] |
 | Porto-Ilha | independentes | jun–set/22, nov–dez/22, jan–jun/23 | 7715 | 8,76 | 8,54 / 7,36 | −0,23 / −1,40 | 1,95 / 2,23 | 1,94 / 1,74 | 0,76 / 0,80 | 0,93 / 0,72 | −9 / −45 | 12,6 / 12,1 / 10,0 | 0,23 [0,17; 0,30] |
 | Porto-Ilha | DJF | dez/22, jan–fev/23 | 1765 | 9,31 | 8,52 / 7,58 | −0,79 / −1,73 | 1,84 / 2,21 | 1,67 / 1,37 | 0,74 / 0,83 | 0,86 / 0,71 | −25 / −48 | 12,5 / 11,3 / 9,9 | 0,30 [0,18; 0,38] |
 | Porto-Ilha | MAM | mar–mai/23 | 2159 | 7,24 | 7,13 / 5,93 | −0,12 / −1,31 | 1,94 / 2,04 | 1,94 / 1,57 | 0,71 / 0,81 | 0,90 / 0,75 | −9 / −48 | 10,7 / 10,2 / 8,5 | 0,10 [0,00; 0,24] |
 | Porto-Ilha | JJA | jun–ago/22, jun/23 | 2395 | 8,75 | 8,85 / 7,76 | +0,10 / −0,99 | 2,23 / 2,36 | 2,22 / 2,15 | 0,68 / 0,65 | 0,97 / 0,61 | +2 / −39 | 12,6 / 12,7 / 10,0 | 0,11 [−0,03; 0,22] |
 | Porto-Ilha | SON | set/22, nov/22 | 1396 | 10,44 | 10,20 / 8,62 | −0,24 / −1,82 | 1,57 / 2,31 | 1,56 / 1,42 | 0,82 / 0,85 | 0,96 / 0,70 | −7 / −46 | 14,2 / 14,0 / 11,3 | 0,54 [0,41; 0,62] |
-| P1 SODAR | seleção | nov/21, out/22 | 678 | 9,17 | 9,43 / 7,69 | +0,26 / −1,48 | 1,83 / 2,02 | 1,81 / 1,38 | 0,49 / 0,61 | 1,08 / 0,73 | +11 / −42 | 11,2 / 11,9 / 9,4 | 0,18 [−0,09; 0,32] |
-| P1 SODAR | independentes | dez/21, jan–set/22 | 6152 | 7,10 | 7,22 / 6,09 | +0,12 / −1,01 | 2,20 / 1,98 | 2,20 / 1,70 | 0,60 / 0,72 | 1,01 / 0,78 | +6 / −40 | 10,3 / 10,5 / 8,6 | −0,24 [−0,39; −0,15] |
-| P1 SODAR | DJF | dez/21, jan–fev/22 | 2059 | 7,93 | 7,00 / 6,52 | −0,93 / −1,40 | 2,09 / 2,13 | 1,87 / 1,61 | 0,57 / 0,70 | 0,75 / 0,78 | −35 / −45 | 10,7 / 9,1 / 8,6 | 0,04 [−0,04; 0,14] |
-| P1 SODAR | MAM | mar–mai/22 | 1677 | 5,52 | 5,61 / 4,95 | +0,09 / −0,57 | 2,20 / 1,94 | 2,20 / 1,85 | 0,38 / 0,49 | 0,94 / 0,75 | +1 / −35 | 8,0 / 8,1 / 6,8 | −0,29 [−0,64; −0,27] |
-| P1 SODAR | JJA | jun–ago/22 | 1696 | 6,46 | 7,46 / 5,69 | +0,99 / −0,78 | 2,33 / 1,82 | 2,11 / 1,64 | 0,49 / 0,58 | 1,14 / 0,82 | +53 / −34 | 9,1 / 10,2 / 7,9 | −0,64 [−1,09; −0,43] |
-| P1 SODAR | SON | set/22 | 720 | 9,90 | 11,07 / 8,45 | +1,17 / −1,45 | 2,18 / 1,95 | 1,84 / 1,31 | 0,31 / 0,50 | 1,27 / 0,90 | +42 / −37 | 11,6 / 13,0 / 9,9 | −0,25 [−0,79; 0,24] |
+| P1 SODAR | seleção | nov/21, out/22 | 679 | 9,18 | 9,45 / 7,71 | +0,27 / −1,47 | 1,82 / 2,07 | 1,80 / 1,46 | 0,50 / 0,55 | 1,09 / 0,73 | +11 / −42 | 11,2 / 11,9 / 9,5 | 0,23 [−0,04; 0,40] |
+| P1 SODAR | independentes | dez/21, jan–set/22 | 6159 | 7,10 | 7,23 / 6,09 | +0,14 / −1,01 | 2,09 / 1,93 | 2,08 / 1,65 | 0,64 / 0,74 | 1,00 / 0,77 | +6 / −40 | 10,3 / 10,5 / 8,6 | −0,17 [−0,30; −0,06] |
+| P1 SODAR | DJF | dez/21, jan–fev/22 | 2059 | 7,93 | 7,01 / 6,53 | −0,92 / −1,40 | 1,97 / 2,12 | 1,74 / 1,60 | 0,63 / 0,70 | 0,75 / 0,78 | −34 / −45 | 10,7 / 9,1 / 8,6 | 0,14 [0,03; 0,21] |
+| P1 SODAR | MAM | mar–mai/22 | 1679 | 5,53 | 5,63 / 4,95 | +0,10 / −0,58 | 2,09 / 1,83 | 2,09 / 1,73 | 0,45 / 0,57 | 0,93 / 0,73 | 0 / −36 | 8,1 / 8,1 / 6,7 | −0,31 [−0,48; −0,11] |
+| P1 SODAR | JJA | jun–ago/22 | 1701 | 6,45 | 7,46 / 5,68 | +1,01 / −0,77 | 2,22 / 1,77 | 1,98 / 1,59 | 0,55 / 0,61 | 1,13 / 0,82 | +54 / −34 | 9,0 / 10,2 / 7,9 | −0,58 [−1,07; −0,38] |
+| P1 SODAR | SON | set/22 | 720 | 9,90 | 11,07 / 8,45 | +1,17 / −1,44 | 2,08 / 1,96 | 1,72 / 1,32 | 0,41 / 0,50 | 1,25 / 0,89 | +42 / −37 | 11,6 / 13,0 / 9,9 | −0,13 [−0,69; 0,31] |
 
 <!-- fim:perfiladores_comum -->
 
@@ -72,21 +74,21 @@ Os intervalos desta análise usam a rotina da MEQ-04, mantida sem alteração: e
 
 | Sítio | Grupo | Skill, IC da MEQ-04 | Skill, IC por dias inteiros | Leitura | Skill sem viés, IC por dias inteiros | Leitura sem viés |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| P0 LiDAR | seleção | 0,40 [0,32; 0,51] | 0,40 [0,30; 0,49] | EXP03 melhor | −0,11 [−0,31; 0,05] | sem diferença detectável |
-| P0 LiDAR | independentes | 0,04 [−0,14; 0,19] | 0,04 [−0,13; 0,18] | sem diferença detectável | −0,08 [−0,50; 0,16] | sem diferença detectável |
-| P0 LiDAR | DJF | 0,04 [−0,14; 0,19] | 0,04 [−0,13; 0,18] | sem diferença detectável | −0,08 [−0,50; 0,16] | sem diferença detectável |
+| P0 LiDAR | seleção | 0,42 [0,32; 0,53] | 0,42 [0,26; 0,52] | EXP03 melhor | −0,07 [−0,30; 0,10] | sem diferença detectável |
+| P0 LiDAR | independentes | 0,11 [−0,11; 0,24] | 0,11 [−0,06; 0,26] | sem diferença detectável | 0,07 [−0,28; 0,30] | sem diferença detectável |
+| P0 LiDAR | DJF | 0,11 [−0,11; 0,24] | 0,11 [−0,06; 0,26] | sem diferença detectável | 0,07 [−0,28; 0,30] | sem diferença detectável |
 | Porto-Ilha | seleção | 0,49 [0,42; 0,58] | 0,49 [0,42; 0,56] | EXP03 melhor | −0,23 [−0,48; −0,03] | ERA5 melhor |
 | Porto-Ilha | independentes | 0,23 [0,17; 0,30] | 0,23 [0,17; 0,29] | EXP03 melhor | −0,24 [−0,36; −0,14] | ERA5 melhor |
 | Porto-Ilha | DJF | 0,30 [0,18; 0,38] | 0,30 [0,20; 0,40] | EXP03 melhor | −0,48 [−0,76; −0,24] | ERA5 melhor |
 | Porto-Ilha | MAM | 0,10 [0,00; 0,24] | 0,10 [−0,04; 0,23] | sem diferença detectável | −0,52 [−0,71; −0,34] | ERA5 melhor |
 | Porto-Ilha | JJA | 0,11 [−0,03; 0,22] | 0,11 [−0,02; 0,23] | sem diferença detectável | −0,07 [−0,24; 0,07] | sem diferença detectável |
 | Porto-Ilha | SON | 0,54 [0,41; 0,62] | 0,54 [0,43; 0,63] | EXP03 melhor | −0,20 [−0,54; 0,06] | sem diferença detectável |
-| P1 SODAR | seleção | 0,18 [−0,09; 0,32] | 0,18 [−0,05; 0,36] | sem diferença detectável | −0,72 [−1,08; −0,42] | ERA5 melhor |
-| P1 SODAR | independentes | −0,24 [−0,39; −0,15] | −0,24 [−0,36; −0,13] | ERA5 melhor | −0,67 [−0,81; −0,53] | ERA5 melhor |
-| P1 SODAR | DJF | 0,04 [−0,04; 0,14] | 0,04 [−0,05; 0,13] | sem diferença detectável | −0,36 [−0,50; −0,23] | ERA5 melhor |
-| P1 SODAR | MAM | −0,29 [−0,64; −0,27] | −0,29 [−0,48; −0,13] | ERA5 melhor | −0,41 [−0,60; −0,24] | ERA5 melhor |
-| P1 SODAR | JJA | −0,64 [−1,09; −0,43] | −0,64 [−0,97; −0,39] | ERA5 melhor | −0,64 [−0,87; −0,45] | ERA5 melhor |
-| P1 SODAR | SON | −0,25 [−0,79; 0,24] | −0,25 [−0,84; 0,23] | sem diferença detectável | −0,98 [−1,42; −0,57] | ERA5 melhor |
+| P1 SODAR | seleção | 0,23 [−0,04; 0,40] | 0,23 [−0,02; 0,42] | sem diferença detectável | −0,52 [−0,88; −0,22] | ERA5 melhor |
+| P1 SODAR | independentes | −0,17 [−0,30; −0,06] | −0,17 [−0,29; −0,06] | ERA5 melhor | −0,60 [−0,75; −0,47] | ERA5 melhor |
+| P1 SODAR | DJF | 0,14 [0,03; 0,21] | 0,14 [0,05; 0,22] | EXP03 melhor | −0,19 [−0,36; −0,05] | ERA5 melhor |
+| P1 SODAR | MAM | −0,31 [−0,48; −0,11] | −0,31 [−0,50; −0,14] | ERA5 melhor | −0,45 [−0,65; −0,28] | ERA5 melhor |
+| P1 SODAR | JJA | −0,58 [−1,07; −0,38] | −0,58 [−0,95; −0,31] | ERA5 melhor | −0,55 [−0,78; −0,36] | ERA5 melhor |
+| P1 SODAR | SON | −0,13 [−0,69; 0,31] | −0,13 [−0,73; 0,31] | sem diferença detectável | −0,70 [−1,22; −0,24] | ERA5 melhor |
 
 <!-- fim:sensibilidade_ic -->
 
@@ -111,18 +113,18 @@ Ordem EXP03 / ERA5, nas mesmas horas. Intervalos pela rotina da MEQ-04.
 | Porto-Ilha | 2023-04 | 685 | 6,31 | +0,32 / −1,05 | 2,08 / 1,87 | 2,05 / 1,54 | 0,62 / 0,76 | 0,99 / 0,80 | +12 / −44 | 9,6 / 9,6 / 7,9 | −0,24 [−0,55; −0,01] |
 | Porto-Ilha | 2023-05 | 744 | 7,83 | −0,07 / −1,22 | 1,64 / 1,91 | 1,63 / 1,47 | 0,68 / 0,71 | 0,96 / 0,70 | −4 / −43 | 10,6 / 10,3 / 8,4 | 0,27 [0,06; 0,42] |
 | Porto-Ilha | 2023-06 | 720 | 8,23 | +0,46 / −0,90 | 2,09 / 2,14 | 2,04 / 1,94 | 0,66 / 0,67 | 0,88 / 0,61 | +9 / −38 | 11,8 / 11,9 / 9,4 | 0,04 [−0,27; 0,28] |
-| P1 SODAR | 2021-11 | 477 | 8,94 | −0,34 / −1,55 | 1,68 / 2,11 | 1,65 / 1,43 | 0,38 / 0,54 | 0,69 / 0,62 | −15 / −46 | 10,9 / 10,1 / 8,8 | 0,37 [0,16; 0,46] |
-| P1 SODAR | 2021-12 | 738 | 9,26 | −1,09 / −1,51 | 2,02 / 2,08 | 1,70 / 1,43 | 0,49 / 0,65 | 0,73 / 0,71 | −34 / −43 | 11,5 / 9,8 / 9,4 | 0,05 [−0,07; 0,16] |
-| P1 SODAR | 2022-01 | 729 | 6,79 | −0,66 / −1,27 | 2,14 / 2,14 | 2,03 / 1,73 | 0,41 / 0,60 | 0,76 / 0,80 | −31 / −47 | 9,3 / 8,1 / 7,5 | 0,01 [−0,08; 0,22] |
-| P1 SODAR | 2022-02 | 592 | 7,68 | −1,06 / −1,44 | 2,12 / 2,19 | 1,83 / 1,65 | 0,39 / 0,53 | 0,64 / 0,66 | −40 / −49 | 9,8 / 8,2 / 7,7 | 0,06 [−0,18; 0,20] |
-| P1 SODAR | 2022-03 | 499 | 5,50 | −0,30 / −0,67 | 2,22 / 1,90 | 2,20 / 1,78 | 0,36 / 0,53 | 0,86 / 0,65 | −20 / −42 | 8,2 / 7,1 / 6,4 | −0,36 [−0,88; −0,19] |
-| P1 SODAR | 2022-04 | 517 | 5,75 | −0,30 / −0,71 | 2,13 / 1,98 | 2,10 / 1,84 | 0,36 / 0,42 | 0,94 / 0,73 | −14 / −38 | 8,2 / 7,9 / 6,7 | −0,16 [−0,49; −0,01] |
-| P1 SODAR | 2022-05 | 661 | 5,35 | +0,68 / −0,39 | 2,25 / 1,94 | 2,15 / 1,90 | 0,46 / 0,52 | 0,96 / 0,82 | +30 / −27 | 7,9 / 8,5 / 7,1 | −0,34 [−1,08; −0,29] |
-| P1 SODAR | 2022-06 | 702 | 5,99 | +0,41 / −0,93 | 1,93 / 1,77 | 1,88 / 1,51 | 0,47 / 0,58 | 1,04 / 0,78 | +20 / −42 | 8,1 / 8,6 / 6,7 | −0,18 [−0,46; 0,09] |
-| P1 SODAR | 2022-07 | 615 | 6,06 | +1,43 / −0,44 | 2,56 / 1,78 | 2,12 / 1,73 | 0,36 / 0,47 | 1,06 / 0,81 | +77 / −24 | 8,5 / 10,0 / 7,6 | −1,06 [−2,03; −0,79] |
-| P1 SODAR | 2022-08 | 379 | 7,99 | +1,38 / −1,04 | 2,60 / 1,95 | 2,20 / 1,65 | 0,21 / 0,37 | 1,23 / 0,87 | +63 / −35 | 9,9 / 11,9 / 8,5 | −0,77 [−1,48; −0,16] |
-| P1 SODAR | 2022-09 | 720 | 9,90 | +1,17 / −1,45 | 2,18 / 1,95 | 1,84 / 1,31 | 0,31 / 0,50 | 1,27 / 0,90 | +42 / −37 | 11,6 / 13,0 / 9,9 | −0,25 [−0,79; 0,24] |
-| P1 SODAR | 2022-10 | 201 | 9,73 | +1,68 / −1,31 | 2,14 / 1,80 | 1,32 / 1,24 | 0,69 / 0,67 | 1,04 / 0,83 | +59 / −35 | 12,0 / 14,2 / 10,2 | −0,41 [−1,12; 0,02] |
+| P1 SODAR | 2021-11 | 475 | 8,94 | −0,34 / −1,55 | 1,62 / 2,18 | 1,58 / 1,54 | 0,44 / 0,45 | 0,68 / 0,61 | −15 / −46 | 11,0 / 10,1 / 8,8 | 0,45 [0,23; 0,54] |
+| P1 SODAR | 2021-12 | 739 | 9,27 | −1,10 / −1,51 | 1,95 / 2,12 | 1,61 / 1,48 | 0,54 / 0,61 | 0,74 / 0,72 | −34 / −43 | 11,5 / 9,8 / 9,4 | 0,15 [0,02; 0,26] |
+| P1 SODAR | 2022-01 | 728 | 6,79 | −0,62 / −1,26 | 1,98 / 2,07 | 1,88 / 1,64 | 0,50 / 0,64 | 0,76 / 0,80 | −30 / −46 | 9,3 / 8,1 / 7,5 | 0,08 [−0,11; 0,24] |
+| P1 SODAR | 2022-02 | 592 | 7,67 | −1,04 / −1,43 | 1,97 / 2,19 | 1,67 / 1,67 | 0,51 / 0,52 | 0,64 / 0,66 | −39 / −49 | 9,8 / 8,2 / 7,7 | 0,20 [−0,03; 0,29] |
+| P1 SODAR | 2022-03 | 502 | 5,54 | −0,31 / −0,70 | 1,94 / 1,76 | 1,92 / 1,61 | 0,51 / 0,62 | 0,87 / 0,63 | −20 / −43 | 8,1 / 7,1 / 6,4 | −0,22 [−0,62; 0,08] |
+| P1 SODAR | 2022-04 | 515 | 5,77 | −0,28 / −0,72 | 1,96 / 1,90 | 1,94 / 1,75 | 0,45 / 0,47 | 0,93 / 0,72 | −15 / −39 | 8,2 / 7,9 / 6,7 | −0,07 [−0,28; 0,12] |
+| P1 SODAR | 2022-05 | 662 | 5,33 | +0,70 / −0,38 | 2,28 / 1,82 | 2,17 / 1,78 | 0,46 / 0,60 | 0,94 / 0,79 | +27 / −29 | 7,9 / 8,6 / 7,0 | −0,57 [−1,14; −0,25] |
+| P1 SODAR | 2022-06 | 705 | 5,97 | +0,43 / −0,90 | 1,77 / 1,70 | 1,72 / 1,44 | 0,56 / 0,62 | 1,04 / 0,78 | +22 / −41 | 8,0 / 8,5 / 6,7 | −0,08 [−0,40; 0,17] |
+| P1 SODAR | 2022-07 | 617 | 6,06 | +1,44 / −0,45 | 2,55 / 1,71 | 2,10 / 1,65 | 0,36 / 0,51 | 1,05 / 0,81 | +78 / −25 | 8,6 / 10,0 / 7,6 | −1,22 [−2,32; −0,84] |
+| P1 SODAR | 2022-08 | 379 | 7,98 | +1,37 / −1,03 | 2,41 / 1,98 | 1,98 / 1,69 | 0,37 / 0,35 | 1,21 / 0,87 | +62 / −34 | 9,9 / 11,7 / 8,5 | −0,48 [−1,22; 0,07] |
+| P1 SODAR | 2022-09 | 720 | 9,90 | +1,17 / −1,44 | 2,08 / 1,96 | 1,72 / 1,32 | 0,41 / 0,50 | 1,25 / 0,89 | +42 / −37 | 11,6 / 13,0 / 9,9 | −0,13 [−0,69; 0,31] |
+| P1 SODAR | 2022-10 | 204 | 9,74 | +1,68 / −1,28 | 2,22 / 1,79 | 1,45 / 1,25 | 0,62 / 0,66 | 1,06 / 0,86 | +59 / −34 | 12,0 / 14,2 / 10,3 | −0,54 [−1,05; 0,04] |
 
 <!-- fim:mensal -->
 
@@ -132,21 +134,21 @@ Ordem EXP03 / ERA5, nas mesmas horas. Intervalos pela rotina da MEQ-04.
 
 | Sítio | Grupo | Meses | n | Média obs | Média EXP03 | Viés | RMSE | RMSE sem viés | r | σmod/σobs | Viés WPD (%) | p90 obs / EXP03 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| P0 LiDAR | seleção | nov/21 | 506 | 9,45 | 8,54 | −0,91 | 1,93 | 1,70 | 0,47 | 0,62 | −30 | 11,7 / 10,1 |
-| P0 LiDAR | independentes | dez/21 | 302 | 9,97 | 8,11 | −1,86 | 2,51 | 1,69 | 0,49 | 0,69 | −48 | 12,4 / 9,7 |
-| P0 LiDAR | DJF | dez/21 | 302 | 9,97 | 8,11 | −1,86 | 2,51 | 1,69 | 0,49 | 0,69 | −48 | 12,4 / 9,7 |
+| P0 LiDAR | seleção | nov/21 | 503 | 9,43 | 8,55 | −0,89 | 1,89 | 1,67 | 0,50 | 0,62 | −30 | 11,7 / 10,1 |
+| P0 LiDAR | independentes | dez/21 | 306 | 9,98 | 8,11 | −1,87 | 2,46 | 1,60 | 0,54 | 0,69 | −48 | 12,4 / 9,7 |
+| P0 LiDAR | DJF | dez/21 | 306 | 9,98 | 8,11 | −1,87 | 2,46 | 1,60 | 0,54 | 0,69 | −48 | 12,4 / 9,7 |
 | Porto-Ilha | seleção | out/22 | 740 | 11,64 | 11,41 | −0,24 | 1,75 | 1,74 | 0,80 | 0,95 | −7 | 15,5 / 15,5 |
 | Porto-Ilha | independentes | jun–set/22, nov–dez/22, jan–jun/23 | 7715 | 8,76 | 8,54 | −0,23 | 1,95 | 1,94 | 0,76 | 0,93 | −9 | 12,6 / 12,1 |
 | Porto-Ilha | DJF | dez/22, jan–fev/23 | 1765 | 9,31 | 8,52 | −0,79 | 1,84 | 1,67 | 0,74 | 0,86 | −25 | 12,5 / 11,3 |
 | Porto-Ilha | MAM | mar–mai/23 | 2159 | 7,24 | 7,13 | −0,12 | 1,94 | 1,94 | 0,71 | 0,90 | −9 | 10,7 / 10,2 |
 | Porto-Ilha | JJA | jun–ago/22, jun/23 | 2395 | 8,75 | 8,85 | +0,10 | 2,23 | 2,22 | 0,68 | 0,97 | +2 | 12,6 / 12,7 |
 | Porto-Ilha | SON | set/22, nov/22 | 1396 | 10,44 | 10,20 | −0,24 | 1,57 | 1,56 | 0,82 | 0,96 | −7 | 14,2 / 14,0 |
-| P1 SODAR | seleção | nov/21, out/22 | 678 | 9,17 | 9,43 | +0,26 | 1,83 | 1,81 | 0,49 | 1,08 | +11 | 11,2 / 11,9 |
-| P1 SODAR | independentes | dez/21, jan–set/22 | 6152 | 7,10 | 7,22 | +0,12 | 2,20 | 2,20 | 0,60 | 1,01 | +6 | 10,3 / 10,5 |
-| P1 SODAR | DJF | dez/21, jan–fev/22 | 2059 | 7,93 | 7,00 | −0,93 | 2,09 | 1,87 | 0,57 | 0,75 | −35 | 10,7 / 9,1 |
-| P1 SODAR | MAM | mar–mai/22 | 1677 | 5,52 | 5,61 | +0,09 | 2,20 | 2,20 | 0,38 | 0,94 | +1 | 8,0 / 8,1 |
-| P1 SODAR | JJA | jun–ago/22 | 1696 | 6,46 | 7,46 | +0,99 | 2,33 | 2,11 | 0,49 | 1,14 | +53 | 9,1 / 10,2 |
-| P1 SODAR | SON | set/22 | 720 | 9,90 | 11,07 | +1,17 | 2,18 | 1,84 | 0,31 | 1,27 | +42 | 11,6 / 13,0 |
+| P1 SODAR | seleção | nov/21, out/22 | 679 | 9,18 | 9,45 | +0,27 | 1,82 | 1,80 | 0,50 | 1,09 | +11 | 11,2 / 11,9 |
+| P1 SODAR | independentes | dez/21, jan–set/22 | 6159 | 7,10 | 7,23 | +0,14 | 2,09 | 2,08 | 0,64 | 1,00 | +6 | 10,3 / 10,5 |
+| P1 SODAR | DJF | dez/21, jan–fev/22 | 2059 | 7,93 | 7,01 | −0,92 | 1,97 | 1,74 | 0,63 | 0,75 | −34 | 10,7 / 9,1 |
+| P1 SODAR | MAM | mar–mai/22 | 1679 | 5,53 | 5,63 | +0,10 | 2,09 | 2,09 | 0,45 | 0,93 | 0 | 8,1 / 8,1 |
+| P1 SODAR | JJA | jun–ago/22 | 1701 | 6,45 | 7,46 | +1,01 | 2,22 | 1,98 | 0,55 | 1,13 | +54 | 9,0 / 10,2 |
+| P1 SODAR | SON | set/22 | 720 | 9,90 | 11,07 | +1,17 | 2,08 | 1,72 | 0,41 | 1,25 | +42 | 11,6 / 13,0 |
 
 <!-- fim:perfiladores_todas -->
 
@@ -233,18 +235,18 @@ Hora local (UTC−3), mesmas horas para as três fontes. A última coluna compar
 
 | Sítio | Grupo | n | Amplitude obs / EXP03 / ERA5 (m/s) | Hora do máximo obs / EXP03 / ERA5 | r da curva EXP03 / ERA5 | RMSE da curva sem a média EXP03 / ERA5 (m/s) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| P0 LiDAR | independentes | 302 | 2,22 / 1,28 / 1,34 | 21 / 22 / 21 | 0,54 / 0,54 | 0,57 / 0,57 |
-| P0 LiDAR | DJF | 302 | 2,22 / 1,28 / 1,34 | 21 / 22 / 21 | 0,54 / 0,54 | 0,57 / 0,57 |
+| P0 LiDAR | independentes | 306 | 2,22 / 1,28 / 1,39 | 0 / 22 / 21 | 0,79 / 0,40 | 0,43 / 0,61 |
+| P0 LiDAR | DJF | 306 | 2,22 / 1,28 / 1,39 | 0 / 22 / 21 | 0,79 / 0,40 | 0,43 / 0,61 |
 | Porto-Ilha | independentes | 7715 | 4,44 / 4,49 / 3,05 | 22 / 20 / 21 | 0,95 / 0,93 | 0,44 / 0,67 |
 | Porto-Ilha | DJF | 1765 | 5,08 / 3,80 / 3,46 | 20 / 21 / 20 | 0,96 / 0,97 | 0,53 / 0,59 |
 | Porto-Ilha | MAM | 2159 | 3,35 / 3,43 / 2,29 | 23 / 21 / 21 | 0,86 / 0,90 | 0,53 / 0,47 |
 | Porto-Ilha | JJA | 2395 | 4,92 / 6,38 / 3,08 | 22 / 20 / 21 | 0,92 / 0,83 | 0,80 / 0,99 |
 | Porto-Ilha | SON | 1396 | 5,83 / 5,52 / 4,69 | 21 / 20 / 20 | 0,98 / 0,95 | 0,42 / 0,74 |
-| P1 SODAR | independentes | 6152 | 1,84 / 0,90 / 0,87 | 11 / 15 / 22 | −0,07 / −0,23 | 0,61 / 0,64 |
-| P1 SODAR | DJF | 2059 | 2,69 / 1,13 / 1,30 | 10 / 22 / 21 | 0,11 / 0,56 | 0,82 / 0,64 |
-| P1 SODAR | MAM | 1677 | 2,54 / 2,21 / 0,82 | 12 / 16 / 21 | 0,38 / 0,07 | 0,82 / 0,79 |
-| P1 SODAR | JJA | 1696 | 1,65 / 1,85 / 1,41 | 11 / 7 / 23 | −0,28 / −0,45 | 0,67 / 0,73 |
-| P1 SODAR | SON | 720 | 1,94 / 2,52 / 2,36 | 8 / 6 / 8 | 0,53 / 0,54 | 0,65 / 0,62 |
+| P1 SODAR | independentes | 6159 | 1,88 / 0,89 / 0,85 | 14 / 15 / 21 | 0,47 / −0,24 | 0,48 / 0,65 |
+| P1 SODAR | DJF | 2059 | 2,74 / 1,17 / 1,24 | 13 / 22 / 21 | 0,69 / 0,46 | 0,58 / 0,69 |
+| P1 SODAR | MAM | 1679 | 2,59 / 2,14 / 0,89 | 15 / 15 / 20 | 0,91 / 0,73 | 0,32 / 0,62 |
+| P1 SODAR | JJA | 1701 | 1,63 / 1,80 / 1,37 | 14 / 7 / 6 | −0,01 / −0,64 | 0,60 / 0,78 |
+| P1 SODAR | SON | 720 | 2,03 / 2,52 / 2,36 | 11 / 6 / 8 | 0,14 / 0,05 | 0,87 / 0,87 |
 
 <!-- fim:diurno_perfiladores -->
 
@@ -299,43 +301,47 @@ Mossoró, Calcanhar e Parnaíba (aeroporto) não têm cobertura horária suficie
 
 ## Ciclo diurno no P1 (todas as horas)
 
+<!-- tabela:ciclo_p1 -->
+
 | Grupo | Altura (m) | Amplitude obs / EXP03 (m/s) | Erro de amplitude [IC 95 %] | Hora do máximo obs / EXP03 (local) | Erro de fase (h) [IC 95 %] | r da curva |
-|---|---:|---|---|---|---|---:|
-| nov/2021 | 50 | 4,55 / 0,80 | -3,74 [-4,34; -2,45] | 9 / 22 | -11 [-11; 7] | -0,42 |
-| nov/2021 | 100 | 3,62 / 0,87 | -2,75 [-3,42; -1,38] | 9 / 22 | -11 [-11; 7] | -0,30 |
-| nov/2021 | 150 | 2,67 / 0,89 | -1,78 [-2,42; -0,71] | 9 / 22 | -11 [-11; 6] | -0,10 |
-| nov/2021 | 200 | 2,02 / 1,08 | -0,94 [-1,82; -0,31] | 9 / 22 | -11 [-12; 6] | -0,07 |
-| fora de nov/2021 | 50 | 2,91 / 0,85 | -2,06 [-2,33; -1,75] | 11 / 15 | 4 [3; 6] | -0,19 |
-| fora de nov/2021 | 100 | 1,78 / 0,85 | -0,93 [-1,19; -0,57] | 11 / 15 | 4 [-3; 10] | -0,15 |
-| fora de nov/2021 | 150 | 1,50 / 0,98 | -0,52 [-0,79; -0,20] | 19 / 16 | -3 [-4; 5] | 0,17 |
-| fora de nov/2021 | 200 | 1,95 / 1,33 | -0,62 [-0,99; -0,19] | 19 / 16 | -3 [-4; -1] | 0,54 |
-| independentes | 50 | 2,96 / 0,91 | -2,06 [-2,33; -1,71] | 11 / 15 | 4 [3; 6] | -0,13 |
-| independentes | 100 | 1,84 / 0,90 | -0,94 [-1,19; -0,59] | 11 / 15 | 4 [3; 7] | -0,07 |
-| independentes | 150 | 1,54 / 1,03 | -0,51 [-0,79; -0,19] | 19 / 16 | -3 [-4; 5] | 0,23 |
-| independentes | 200 | 2,02 / 1,32 | -0,71 [-1,08; -0,26] | 19 / 16 | -3 [-4; -1] | 0,54 |
-| DJF | 50 | 3,84 / 1,10 | -2,74 [-3,27; -2,12] | 10 / 15 | 5 [-12; 10] | -0,12 |
-| DJF | 100 | 2,69 / 1,13 | -1,56 [-2,11; -1,03] | 10 / 22 | -12 [-12; 10] | 0,11 |
-| DJF | 150 | 2,18 / 1,19 | -0,99 [-1,41; -0,56] | 19 / 22 | 3 [-11; 9] | 0,38 |
-| DJF | 200 | 1,99 / 1,48 | -0,51 [-1,07; -0,09] | 18 / 17 | -1 [-2; 6] | 0,55 |
-| MAM | 50 | 3,22 / 2,14 | -1,08 [-1,58; -0,62] | 12 / 17 | 5 [3; 7] | 0,13 |
-| MAM | 100 | 2,54 / 2,21 | -0,33 [-0,84; 0,21] | 12 / 16 | 4 [-2; 6] | 0,38 |
-| MAM | 150 | 2,04 / 2,39 | 0,35 [-0,41; 0,90] | 13 / 16 | 3 [-2; 5] | 0,61 |
-| MAM | 200 | 1,89 / 2,29 | 0,40 [-0,32; 1,06] | 13 / 16 | 3 [-5; 5] | 0,75 |
-| JJA | 50 | 2,75 / 1,72 | -1,03 [-1,79; -0,13] | 11 / 8 | -3 [-5; -3] | 0,13 |
-| JJA | 100 | 1,65 / 1,85 | 0,20 [-0,65; 1,12] | 11 / 7 | -4 [-5; -3] | -0,28 |
-| JJA | 150 | 1,45 / 1,96 | 0,50 [-0,22; 1,26] | 3 / 8 | 5 [-12; 11] | -0,55 |
-| JJA | 200 | 2,70 / 2,43 | -0,27 [-1,15; 0,39] | 19 / 7 | -12 [-12; 11] | -0,00 |
-| SON (set/2022) | 50 | 2,64 / 2,39 | -0,25 [-1,10; 0,69] | 8 / 6 | -2 [-4; 0] | 0,54 |
-| SON (set/2022) | 100 | 1,94 / 2,52 | 0,58 [-0,30; 1,39] | 8 / 6 | -2 [-4; 10] | 0,53 |
-| SON (set/2022) | 150 | 1,83 / 2,78 | 0,95 [0,34; 1,55] | 0 / 6 | 6 [0; 11] | 0,37 |
-| SON (set/2022) | 200 | 2,02 / 2,93 | 0,91 [0,22; 1,67] | 0 / 6 | 6 [4; 10] | 0,13 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| nov/2021 | 50 | 4,48 / 0,83 | −3,66 [−4,26; −2,56] | 12 / 22 | 10 [−12; 11] | 0,13 |
+| nov/2021 | 100 | 3,51 / 0,87 | −2,65 [−3,27; −1,53] | 12 / 22 | 10 [−12; 11] | 0,12 |
+| nov/2021 | 150 | 2,58 / 0,85 | −1,72 [−2,29; −0,82] | 12 / 22 | 10 [−12; 11] | 0,24 |
+| nov/2021 | 200 | 2,15 / 1,00 | −1,14 [−1,66; −0,43] | 12 / 23 | 11 [−12; 11] | 0,36 |
+| fora de nov/2021 | 50 | 2,89 / 0,83 | −2,06 [−2,32; −1,76] | 14 / 15 | 1 [0; 3] | 0,32 |
+| fora de nov/2021 | 100 | 1,81 / 0,85 | −0,96 [−1,24; −0,64] | 14 / 15 | 1 [−7; 9] | 0,38 |
+| fora de nov/2021 | 150 | 1,52 / 0,97 | −0,56 [−0,84; −0,17] | 22 / 22 | 0 [−7; 8] | 0,65 |
+| fora de nov/2021 | 200 | 1,85 / 1,40 | −0,45 [−0,78; −0,07] | 23 / 21 | −2 [−4; 7] | 0,80 |
+| independentes | 50 | 2,95 / 0,87 | −2,07 [−2,32; −1,74] | 14 / 15 | 1 [0; 2] | 0,39 |
+| independentes | 100 | 1,88 / 0,89 | −0,99 [−1,26; −0,67] | 14 / 15 | 1 [−1; 8] | 0,47 |
+| independentes | 150 | 1,56 / 0,94 | −0,62 [−0,87; −0,24] | 22 / 22 | 0 [−7; 8] | 0,69 |
+| independentes | 200 | 1,88 / 1,32 | −0,55 [−0,87; −0,18] | 23 / 21 | −2 [−4; 7] | 0,80 |
+| DJF | 50 | 3,84 / 1,12 | −2,71 [−3,24; −2,11] | 13 / 22 | 9 [−12; 11] | 0,55 |
+| DJF | 100 | 2,74 / 1,17 | −1,57 [−2,12; −1,07] | 13 / 22 | 9 [−12; 11] | 0,69 |
+| DJF | 150 | 2,20 / 1,25 | −0,95 [−1,42; −0,51] | 22 / 22 | 0 [−12; 10] | 0,82 |
+| DJF | 200 | 1,99 / 1,34 | −0,64 [−1,17; −0,15] | 21 / 19 | −2 [−5; 3] | 0,88 |
+| MAM | 50 | 3,21 / 2,11 | −1,10 [−1,62; −0,63] | 15 / 15 | 0 [−1; 3] | 0,82 |
+| MAM | 100 | 2,59 / 2,14 | −0,45 [−0,93; 0,12] | 15 / 15 | 0 [−5; 2] | 0,91 |
+| MAM | 150 | 2,03 / 2,14 | 0,11 [−0,50; 0,62] | 16 / 15 | −1 [−5; 1] | 0,91 |
+| MAM | 200 | 1,87 / 2,14 | 0,27 [−0,43; 0,80] | 16 / 15 | −1 [−9; 2] | 0,76 |
+| JJA | 50 | 2,73 / 1,67 | −1,07 [−1,79; −0,14] | 14 / 7 | −7 [−8; −6] | −0,05 |
+| JJA | 100 | 1,63 / 1,80 | 0,17 [−0,70; 1,05] | 14 / 7 | −7 [−8; −6] | −0,01 |
+| JJA | 150 | 1,59 / 2,05 | 0,46 [−0,25; 1,29] | 6 / 6 | 0 [0; 10] | 0,45 |
+| JJA | 200 | 2,74 / 2,80 | 0,05 [−0,90; 1,08] | 23 / 6 | 7 [0; 9] | 0,64 |
+| SON (set/2022) | 50 | 2,74 / 2,39 | −0,35 [−1,18; 0,66] | 11 / 6 | −5 [−7; −2] | −0,15 |
+| SON (set/2022) | 100 | 2,03 / 2,52 | 0,49 [−0,39; 1,39] | 11 / 6 | −5 [−7; 7] | 0,14 |
+| SON (set/2022) | 150 | 1,86 / 2,59 | 0,73 [0,17; 1,47] | 3 / 6 | 3 [−3; 8] | 0,52 |
+| SON (set/2022) | 200 | 2,16 / 2,82 | 0,66 [0,11; 1,94] | 3 / 6 | 3 [0; 7] | 0,67 |
+
+<!-- fim:ciclo_p1 -->
 
 Quando o ciclo é fraco ou bimodal, a hora do máximo é instável: veja a curva inteira em `diurnal_curves.csv`.
 
 ## Limites
 
 - P0: só há dados em nov–dez/2021; "independentes" é apenas dez/2021.
-- P1: o SODAR termina em out/2022 e SON tem um só mês. O fuso UTC é inferido (alinhamento com o P0, resolução de cerca de 1 h) e a convenção de carimbo não foi verificada. O LiDAR do P1 não foi usado.
+- P1: o SODAR termina em out/2022 e SON tem um só mês. O fuso UTC−3 foi estabelecido pelos dados, não por documento do operador, e a convenção de carimbo não foi verificada. O LiDAR do P1 entra só na MEQ-07.2 (1 a 8/11/2021).
 - Porto-Ilha e P1 têm no máximo um ano em cada estação do ano: as diferenças sazonais misturam estação e ano.
 - O ERA5 é a forçante da EXP03: a comparação mede o que o aninhamento acrescenta, não duas fontes independentes.
 - Sobral registra média de 0,28 m/s, baixa demais para um anemômetro exposto; o resultado dessa estação não deve ser interpretado antes de conferir o sensor.

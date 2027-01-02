@@ -7,8 +7,8 @@ LiDAR,P0,LiDAR P0 · 100 m,2021,2021-11-05,0,24,scripts/02_validation/export_obs
 LiDAR,P0,LiDAR P0 · 100 m,2021,2021-11-06,0,24,scripts/02_validation/export_observation_availability.py
 LiDAR,P0,LiDAR P0 · 100 m,2021,2021-11-07,0,24,scripts/02_validation/export_observation_availability.py
 LiDAR,P0,LiDAR P0 · 100 m,2021,2021-11-08,0,24,scripts/02_validation/export_observation_availability.py
-LiDAR,P0,LiDAR P0 · 100 m,2021,2021-11-09,10,24,scripts/02_validation/export_observation_availability.py
-LiDAR,P0,LiDAR P0 · 100 m,2021,2021-11-10,19,24,scripts/02_validation/export_observation_availability.py
+LiDAR,P0,LiDAR P0 · 100 m,2021,2021-11-09,6,24,scripts/02_validation/export_observation_availability.py
+LiDAR,P0,LiDAR P0 · 100 m,2021,2021-11-10,20,24,scripts/02_validation/export_observation_availability.py
 LiDAR,P0,LiDAR P0 · 100 m,2021,2021-11-11,24,24,scripts/02_validation/export_observation_availability.py
 LiDAR,P0,LiDAR P0 · 100 m,2021,2021-11-12,21,24,scripts/02_validation/export_observation_availability.py
 LiDAR,P0,LiDAR P0 · 100 m,2021,2021-11-13,24,24,scripts/02_validation/export_observation_availability.py

@@ -121,7 +121,7 @@ def read_sodar_tidy(path: Path) -> pd.DataFrame:
     for i, lev in enumerate(levels):
         t = (pd.Timestamp("1970-01-01") + pd.to_timedelta(
             np.asarray(sd["mtime"], float)[i] - obs.MATLAB_EPOCH_OFFSET, unit="D"))
-        t = pd.DatetimeIndex(t).round("min")
+        t = pd.DatetimeIndex(t).round("min") + pd.Timedelta(hours=obs.EOSOLAR_TO_UTC_H)
         s = pd.Series(np.asarray(sd["speed"], float)[i], index=t)
         s = s[~s.index.duplicated(keep="first")]
         s = s[np.isfinite(s) & (s >= 0) & (s <= 40)]
@@ -243,7 +243,7 @@ def main():
         insts.append(kw)
 
     print("P0 ...")
-    add(key="P0_LIDAR", label="P0 · LiDAR flutuante", kind="profiler", sym="P0",
+    add(key="P0_LIDAR", label="P0 · LiDAR na costa", kind="profiler", sym="P0",
         lat=sites["primary"]["P0"]["lat"], lon=sites["primary"]["P0"]["lon"],
         source=str(a.p0.name), md5=md5(a.p0), native="10 min", heights="40–260 m (20 níveis)",
         ref="100 m", qc="obs.read_p0_lidar: avail ≥ 80 %, 0–40 m/s; obs.to_hourly ≥ 4/6",
@@ -933,7 +933,7 @@ footer code { font-size: 11px; }
       var mk = L.marker([it.lat, it.lon], { icon: icon(it.symbol), title: it.label }).bindTooltip(it.label, { direction: 'top', offset: [0, -8] }).bindPopup(popup(it));
       mk.addTo(map); markers.push({ mk: mk, it: it });
     });
-    $('map-legend').innerHTML = [['P0', 'P0 — LiDAR flutuante'], ['P1L', 'P1 — LiDAR (EOSOLAR)'], ['SODAR', 'P1 — SODAR (não usado na seleção MEQ-03; incluído na validação final)'], ['LPI', 'LPI — LiDAR fixo'], ['ANM', 'ANM-1/PPE1A — plataforma offshore (anemômetro)'], ['INMET', 'Estação automática INMET (10 m)'], ['SYNOP', 'Aeroporto/sinótica (suplementar)']]
+    $('map-legend').innerHTML = [['P0', 'P0 — LiDAR na costa'], ['P1L', 'P1 — LiDAR (EOSOLAR)'], ['SODAR', 'P1 — SODAR (não usado na seleção MEQ-03; incluído na validação final)'], ['LPI', 'LPI — LiDAR fixo'], ['ANM', 'ANM-1/PPE1A — plataforma offshore (anemômetro)'], ['INMET', 'Estação automática INMET (10 m)'], ['SYNOP', 'Aeroporto/sinótica (suplementar)']]
       .map(function (p) { return '<span>' + icon(p[0]).options.html + ' ' + p[1] + '</span>'; }).join('') + '<span><svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" stroke="#1a1a1a" stroke-dasharray="5 4"/></svg> malha EXP03</span>';
   })();
 

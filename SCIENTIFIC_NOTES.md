@@ -148,7 +148,7 @@ Variables used: `uReconstructZonal/Meridional`, `theta`, `pressure`, `relhum`,
 
 | | **P0** | **LPI** |
 |---|---|---|
-| Instrument | floating LiDAR | fixed LiDAR (Porto-Ilha terminal) |
+| Instrument | ground-based LiDAR on the coast, 1.5 km inland ("floating" until 2027-01-02) | fixed LiDAR (Porto-Ilha terminal) |
 | Position | 2.694 °S, 42.555 °W | 4.879 °S, 37.148 °W |
 | Coverage | 2021-11-09 → 2021-12-13 | 2022-06-23 → 2025-06-06 |
 | Overlaps | `2021` window only | `2022` window only |
@@ -235,6 +235,59 @@ In brief:
 ---
 
 ## Results and Interpretation
+
+### 2027-01-02 — MEQ-07.2: P0/P1 clock and surface, P1 cell test, production maps — **[PRELIMINARY]**
+
+Full record: [`results/resource_maps/meq07_2/README.md`](results/resource_maps/meq07_2/README.md).
+
+**The P0 and P1 files are in UTC−3, not UTC.** The LiDAR barometers follow the
+model surface pressure only when 3 h are added (r = 0.93 at P1 over 52 days, 0.96
+at P0 over one day; 0.39 and 0.43 without the shift). The semidiurnal pressure
+maximum then falls at 9.4 h solar time, next to the 9.5–10.5 h of five
+stations of known clock (6.4 h if the file were UTC). The P1 SODAR has no barometer; it is in
+step with P0, and its nocturnal shear collapses just after sunrise only if read in
+UTC−3, in all five quarters. Every earlier comparison with P0 or P1 paired each
+observation with the model state 3 h before it.
+
+*Consequence for MEQ-03.* LPI is unchanged. At P0, `EXP01`–`EXP04` come within
+0.06 m s⁻¹ of RMSE at 100 m (1.85–1.91), `EXP03` being the highest of the four by
+a margin that is not detectable. `EXP03` no longer beats `CTL` detectably at 50
+and 100 m (it does at 150 and 200 m). The support for `EXP03` now rests on LPI;
+P0 neither supports nor contradicts it against `EXP01`, `EXP02` and `EXP04`.
+
+*Tables.* `results/tables/` now holds the corrected values; those behind
+`DEC-MEQ-001` are archived in `results/tables/p0_clock_original/`. The decision is
+unchanged.
+
+**INMET intervals published before this date were too narrow**, by a factor of about
+2 (1.5–2.6): the gap test read microsecond time stamps as nanoseconds, so the 24 h
+blocks became 1 h blocks. Estimates are unchanged, and so is every verdict against
+ERA5 except one (`EXP02`, station 81715099999, 2021: gain no longer detectable).
+LiDAR intervals were not affected.
+
+**P0 and P1 stand on land** (1.5 and about 5.5 km from the beach) and were
+compared with a cell that is sea only in the model. MPAS preprocessing turns a cell
+into water when its dominant *soil* class is water, whatever the land use: 1,558
+cells of the `EXP03` mesh, 655 of them without a single water pixel at 1 km.
+
+**At P1 the cell matters, and the clock error hid it.** With the nearest land cell
+the 100 m RMSE falls from 2.09 to 1.97 m s⁻¹ (skill 0.11 [0.08, 0.13]), the
+correlation of the mean diurnal curve rises from 0.47 to 0.80, and the deficit
+against ERA5 is no longer detectable (−0.04 [−0.14, 0.04]). What remains is
+physical: half the observed diurnal amplitude (1.0 against 1.9 m s⁻¹) and a third
+of the nocturnal shear exponent (0.09 against 0.30). That pattern is compatible
+with too little nocturnal stability near the ground **[UNCERTAIN]**: there is no
+temperature profile to test it. At P0 the nearest land cell is 5.7 km away and is
+slightly worse.
+
+**Maps, 2021-11 to 2023-06.** All calendar months are covered and weighted equally
+(November–June from two years, July–October from 2022 only). Over the sea at 100 m,
+`EXP03` WPD exceeds ERA5 by 47 % within 20 km of land and by 20 % at 20–50 km; the
+difference vanishes at 100–200 km (−1 %), but only because −25 % and −20 % in DJF
+and MAM offset +8 % and +9 % in JJA and SON. The only validated 100 m measurement
+over the sea, LPI, is 5 km from land and supports the coastal excess (WPD bias −9 %
+in `EXP03`, −45 % in ERA5). Nothing tests the field beyond 20 km. The maps are not
+bias corrected, and 20 months are not a climatology.
 
 ### 2026-11-11 — MEQ-03 selection re-opened with the EOSOLAR P1 SODAR — **[decision record; no new result]**
 
@@ -534,6 +587,10 @@ different exposure gives a number with the wrong sign.
 
 #### 5. The diurnal cycle: right phase inland, five hours late offshore
 
+> **Note, 2027-01-02:** three of the five hours are an error in the P0 clock
+> (UTC-3 file read as UTC). With the clock corrected, `CTL` peaks 2 h late at
+> 50-150 m, not 5 h. See the 2027-01-02 entry.
+
 `figures/validation/diurnal_2021_P0.png`, `figures/validation/stations_diurnal.png`.
 
 At the land stations the modelled diurnal **peak is within ±1 h** of observed in
@@ -630,6 +687,10 @@ a property of this comparison, not of the site.
 
 ## Caveats and Limitations
 
+0. **Entries dated before 2027-01-02 use P0 with a 3 h clock error** and call it
+   an offshore, floating LiDAR. Both are wrong (entry of 2027-01-02). Biases and
+   WPD are almost unaffected; RMSE, correlation and every diurnal statement at P0
+   are. LPI results stand.
 1. **`EXP01_BADSST` and `EXP02_BADSST` are compromised at the sites** (Result 1) and must not
    be quoted as evidence about SST updating or boundary treatment. They are
    superseded by `EXP01` and `EXP02` and are retained only as
@@ -639,7 +700,8 @@ a property of this comparison, not of the site.
    forcing is identical, and wall-clock cost is not comparable across experiments.
 3. **One month per site**, and one of them (P0, Nov 2021) sits at the 0th
    percentile of its 31-year distribution (Result 7).
-4. **Two sites, one coast, both offshore.** Nothing constrains inland behaviour
+4. **Two sites, one coast, both offshore** (corrected 2027-01-02: only LPI is; P0
+   stands on land, 1.5 km from the beach)**.** Nothing constrains inland behaviour
    or complex terrain. The 10 m land stations are supporting evidence for the
    coastal circulation only.
 5. **LPI's absolute scores are cell-sensitive** (Result 9).
@@ -701,7 +763,8 @@ later resolved.
    separating: the sea-surface roughness formulation (`znt` over water), the YSU
    mixing depth, and the ERA5 lateral forcing itself, which carries the same sign.
    `ust`, `znt` and `zol` are already extracted at the sites for exactly this.
-6. **Explain the 5-hour offshore diurnal phase error at P0**, which does not
+6. **[mostly explained 2027-01-02: 3 h of it was the P0 clock; 2 h remain in
+   `CTL`]** **Explain the 5-hour offshore diurnal phase error at P0**, which does not
    appear at LPI or at the land stations. A site-specific error of that size in a
    sea-breeze regime is a strong lead.
 7. **Add a second, typical month at P0** — the current evaluation there is on the

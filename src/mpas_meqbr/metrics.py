@@ -269,7 +269,9 @@ def _contiguous_block_indices(times, block: int) -> list[np.ndarray]:
         return []
     if not t.is_monotonic_increasing or t.has_duplicates:
         raise ValueError("bootstrap times must be sorted and unique")
-    breaks = np.flatnonzero(np.diff(t.asi8) != pd.Timedelta(hours=1).value) + 1
+    # Compare timedeltas, not integers: pandas 3 reads CSV times in microseconds, and the
+    # integer test then saw a gap at every hour (24 h blocks silently became 1 h blocks).
+    breaks = np.flatnonzero(np.diff(t.values) != np.timedelta64(1, "h")) + 1
     segments = np.split(np.arange(len(t)), breaks)
     candidates = []
     for segment in segments:
@@ -279,6 +281,17 @@ def _contiguous_block_indices(times, block: int) -> list[np.ndarray]:
             candidates.extend(segment[start:start + block]
                               for start in range(len(segment) - block + 1))
     return [candidate for candidate in candidates if len(candidate)]
+
+
+def _day_indices(times) -> list[np.ndarray]:
+    """One candidate per UTC day, holding every valid hour of that day.
+
+    For series with many short gaps, drawing uninterrupted blocks under-represents
+    the hours next to them, and an interval may exclude its own estimate. Whole days
+    weigh every hour equally.
+    """
+    codes = pd.factorize(pd.DatetimeIndex(times).floor("D"))[0]
+    return [np.flatnonzero(codes == c) for c in range(codes.max() + 1)]
 
 
 def _gap_aware_resample_indices(times, block: int, rng,
@@ -332,8 +345,12 @@ def block_bootstrap_ci(obs, model, statistic, *, block_hours: int = 24,
 def gap_aware_block_bootstrap_ci(times, obs, model, statistic, *,
                                  block_hours: int = 24, n_boot: int = 1000,
                                  alpha: float = 0.05,
-                                 seed: int = 20260902) -> dict:
+                                 seed: int = 20260902,
+                                 resample: str = "blocks") -> dict:
     """Paired confidence interval with 24 h blocks that respect data gaps.
+
+    *resample* ``"blocks"`` draws uninterrupted blocks; ``"days"`` draws whole UTC
+    days (see :func:`_day_indices`), for series with many gaps.
 
     Invalid pairs are removed together with their timestamps, then blocks are
     sampled only within uninterrupted hourly segments.  This is the report
@@ -353,7 +370,8 @@ def gap_aware_block_bootstrap_ci(times, obs, model, statistic, *,
         return {"value": value, "lo": np.nan, "hi": np.nan,
                 "n_boot": 0, "n": n}
     rng = np.random.default_rng(seed)
-    candidates = _contiguous_block_indices(t, block_hours)
+    candidates = (_day_indices(t) if resample == "days"
+                  else _contiguous_block_indices(t, block_hours))
     vals = []
     for _ in range(n_boot):
         idx = _gap_aware_resample_indices(t, block_hours, rng, candidates)
@@ -373,7 +391,8 @@ def gap_aware_block_bootstrap_ci(times, obs, model, statistic, *,
 def gap_aware_paired_skill_test(times, obs, reference, model, *,
                                 block_hours: int = 24, n_boot: int = 1000,
                                 alpha: float = 0.05,
-                                seed: int = 20260902) -> dict:
+                                seed: int = 20260902,
+                                resample: str = "blocks") -> dict:
     """Gap-aware paired comparison of a model against a reference forecast."""
     t = pd.DatetimeIndex(pd.to_datetime(times))
     o = np.asarray(obs, dtype=float)
@@ -392,7 +411,8 @@ def gap_aware_paired_skill_test(times, obs, reference, model, *,
     d = (r - o) ** 2 - (m - o) ** 2
     mse_reference = float(np.mean((r - o) ** 2))
     rng = np.random.default_rng(seed)
-    candidates = _contiguous_block_indices(t, block_hours)
+    candidates = (_day_indices(t) if resample == "days"
+                  else _contiguous_block_indices(t, block_hours))
     boot = np.array([
         d[_gap_aware_resample_indices(t, block_hours, rng, candidates)].mean()
         for _ in range(n_boot)

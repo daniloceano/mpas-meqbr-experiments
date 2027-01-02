@@ -56,7 +56,10 @@ irreducible and is stated as a caveat rather than hidden.
 > hour: even hours average 7 ten-minute samples and odd hours 5, instead of the 6
 > of `[t-30 min, t+30 min)` stated above; `window_minutes` in
 > `config/sites.yaml` is not used. Windows remain centred on the hour; the effect
-> on the metrics was not measured. Recorded as a limitation, not corrected.
+> on the metrics was measured on 2027-01-02 (MEQ-07.2), in a separate copy: RMSE
+> changes by at most 0.04 m/s and r by at most 0.012; at LPI, 100 m, `EXP03` goes
+> from 1.861 to 1.872 m/s and remains the lowest. Recorded as a limitation, not
+> corrected.
 
 **P0/LPI temporal audit (2026-09-03).** Both source files are on a 10-minute
 time grid and both pass through the same `to_hourly` function described above.
@@ -72,12 +75,13 @@ resolved by assuming a different aggregation.
 timestamps. MPAS, ERA5, LPI (converted from UTC-3 upstream) and the ISD/INMET
 stations are UTC; the evidence for each is in
 [`data_sources.md`, section 7](data_sources.md#7-time-reference-by-source).
-**P0 is the exception that could not be closed:** its file carries no time-zone
-metadata and is read as UTC without conversion. A lag check against ERA5 100 m
-peaks at +2 h rather than 0 h (weak, broad peak; LPI recovers 0 h with the same
-check), so a UTC-3 offset in P0 is possible but not demonstrated **[UNCERTAIN]**.
-Until the operator confirms the time base, P0 hourly pairs and the P0
-diurnal-phase metric carry this caveat. Local-time (UTC-3) shifts in the code
+**The P0 and P1 files are in UTC-3** and are converted on reading since
+2027-01-02 (MEQ-07.2): the LiDAR barometers match the model surface pressure only
+with +3 h. Tables made before that date, including those behind `DEC-MEQ-001`,
+paired P0 3 h off. `results/tables/` now holds the recomputed versions; the
+originals are archived, unchanged, in
+[`results/tables/p0_clock_original/`](../results/tables/p0_clock_original/README.md)
+with the before/after comparison. Local-time (UTC-3) shifts in the code
 apply only to diurnal composites, after pairing.
 
 **Heights.** Model layer centres are matched to LiDAR channels within 1 m, and
@@ -154,7 +158,13 @@ Two devices are used instead:
 
 - **Moving-block bootstrap** with 24-hour blocks, long enough to span the diurnal
   cycle and most of the synoptic persistence. Used for confidence intervals on
-  any single metric.
+  any single metric. Blocks never bridge an observational gap. INMET stations have
+  many short gaps, so there whole UTC days are drawn instead
+  (`resample="days"`): contiguous blocks under-represent the hours next to gaps
+  and gave intervals that excluded their own estimate. INMET intervals published
+  before 2027-01-02 were about 2 times too narrow: pandas 3 reads CSV times in
+  microseconds and the gap test assumed nanoseconds, so 24 h blocks became 1 h
+  blocks. LiDAR intervals were not affected.
 - **Paired difference of squared errors** for comparing two experiments. Because
   both saw the same weather at the same site, the shared variability cancels and
   only the difference in error is resampled — far more sensitive than comparing

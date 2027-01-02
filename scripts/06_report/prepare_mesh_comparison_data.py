@@ -89,7 +89,7 @@ IDENTITY_CHECKS = {
 }
 
 SITES = {
-    "P0": {"lat": -2.694107, "lon": -42.554807, "label": "P0 — LiDAR flutuante"},
+    "P0": {"lat": -2.694107, "lon": -42.554807, "label": "P0 — LiDAR na costa"},
     "LPI": {
         "lat": -4.8789425,
         "lon": -37.1478801,

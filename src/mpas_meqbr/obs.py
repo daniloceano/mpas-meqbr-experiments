@@ -23,12 +23,19 @@ spatial part is irreducible and belongs in the caveats.
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 MATLAB_EPOCH_OFFSET = 719529   # datenum of 1970-01-01
+
+# The EOSOLAR files (P0 LiDAR, P1 LiDAR, P1 SODAR) are stamped in local time,
+# UTC-3, and carry no zone. Established by the pressure tide and by the lag to the
+# model pressure (MEQ-07.2, scripts/09_resource_maps/clock_audit.py). They were
+# read as UTC until 2027-01-02; MEQ_EOSOLAR_TO_UTC_H=0 reproduces those results.
+EOSOLAR_TO_UTC_H = float(os.environ.get("MEQ_EOSOLAR_TO_UTC_H", "3"))
 
 
 # --------------------------------------------------------------------------
@@ -37,7 +44,7 @@ MATLAB_EPOCH_OFFSET = 719529   # datenum of 1970-01-01
 
 def read_p0_lidar(path, *, avail_min_percent: float = 80.0,
                   speed_range=(0.0, 40.0)) -> pd.DataFrame:
-    """P0 floating LiDAR (MATLAB struct) -> tidy frame ``[time, height, speed, direction]``.
+    """P0 LiDAR (ground-based, coast) (MATLAB struct) -> tidy frame ``[time, height, speed, direction]``.
 
     QC: per-height ``avail`` (the completeness of that 10-min averaging bin) must
     be at least *avail_min_percent*, and speeds must be inside *speed_range*.
@@ -54,6 +61,7 @@ def read_p0_lidar(path, *, avail_min_percent: float = 80.0,
     time = (pd.Timestamp("1970-01-01")
             + pd.to_timedelta(np.asarray(L["mtime"], float) - MATLAB_EPOCH_OFFSET, unit="D"))
     time = pd.DatetimeIndex(time).round("min")     # kill datenum round-off
+    time = time + pd.Timedelta(hours=EOSOLAR_TO_UTC_H)   # file clock is UTC-3
     heights = np.asarray(L["heights"])[0].astype(float)
 
     speed = np.asarray(L["wspeed"], float)

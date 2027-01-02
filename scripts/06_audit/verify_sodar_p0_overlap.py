@@ -112,7 +112,7 @@ def hourly(s: pd.Series, method: str, min_samples: int = 4) -> pd.Series:
 
 
 def describe(name: str, t: pd.DatetimeIndex) -> None:
-    d = pd.Series(np.diff(t.asi8) / 60e9)
+    d = pd.Series(np.diff(t.as_unit("ns").asi8) / 60e9)
     print(f"  {name:9s} {t.min()} -> {t.max()}  n={len(t)}  "
           f"interval mode={d.mode().iloc[0]:.0f} min ({(d == 10).sum()} of {len(d)} at 10 min)  "
           f"duplicated stamps={int(t.duplicated().sum())}")
@@ -161,7 +161,7 @@ def main() -> int:
 
     idx = J.index
     span = pd.date_range(idx.min(), idx.max(), freq="h")
-    breaks = np.where(np.diff(idx.asi8) / 3.6e12 > 1)[0]
+    breaks = np.where(np.diff(idx.as_unit("ns").asi8) / 3.6e12 > 1)[0]
     starts, ends = np.r_[0, breaks + 1], np.r_[breaks, len(idx) - 1]
     seg_len = ends - starts + 1
     gaps = [int((idx[k + 1] - idx[k]) / pd.Timedelta("1h")) - 1 for k in breaks]

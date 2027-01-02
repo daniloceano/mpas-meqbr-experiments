@@ -149,6 +149,21 @@ def sensitivity():
                   "Skill sem viés, IC por dias inteiros", "Leitura sem viés"], rows)
 
 
+def p1_cycle():
+    """P1 diurnal cycle by height, every EXP03 hour, with intervals of the amplitude and phase errors."""
+    names = {"nov2021": "nov/2021", "fora_nov2021": "fora de nov/2021", "independentes": "independentes", "DJF": "DJF",
+             "MAM": "MAM", "JJA": "JJA", "SON": "SON (set/2022)"}
+    d = m[(m.instrument == "P1_SODAR") & (m["sample"] == "exp03_todas_horas")].set_index(["group", "height_m", "source"])
+    rows = []
+    for g, n in names.items():
+        for h in (50, 100, 150, 200):
+            o, x = d.loc[(g, h, "obs")], d.loc[(g, h, "EXP03")]
+            rows.append([n, str(h), f"{f(o.amplitude)} / {f(x.amplitude)}", f"{f(x.amp_error)} [{f(x.amp_error_lo)}; {f(x.amp_error_hi)}]",
+                         f"{int(o.peak_hour)} / {int(x.peak_hour)}", f"{f(x.phase_error_h, 0)} [{f(x.phase_error_lo, 0)}; {f(x.phase_error_hi, 0)}]", f(x.curve_r)])
+    return table(["Grupo", "Altura (m)", "Amplitude obs / EXP03 (m/s)", "Erro de amplitude [IC 95 %]",
+                  "Hora do máximo obs / EXP03 (local)", "Erro de fase (h) [IC 95 %]", "r da curva"], rows)
+
+
 common = s[(s["sample"] == "comum_era5") & s.group.isin(GROUPS)]
 prof = common[(common.kind == "profiler") & (common.height_m == 100)]
 stat = common[common.kind != "profiler"]
@@ -160,6 +175,7 @@ TABLES = {
     "sensibilidade_ic": sensitivity,
     "estacoes_comum": lambda: scores(stat, lambda r: label[r.instrument], False),
     "diurno_perfiladores": lambda: diurnal(True, ["independentes", "DJF", "MAM", "JJA", "SON"]),
+    "ciclo_p1": p1_cycle,
     "diurno_estacoes": lambda: diurnal(False, ["independentes", "DJF", "MAM", "JJA", "SON"]),
 }
 if "--print" in sys.argv:
