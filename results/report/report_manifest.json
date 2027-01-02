@@ -1,9 +1,9 @@
 {
-  "generated_utc": "2026-11-18T13:57:40+00:00",
-  "analysis_commit": "2ab5ee9",
-  "analysis_branch": "report/meq-04-5-decomposition-selector",
+  "generated_utc": "2027-01-02T13:03:07+00:00",
+  "analysis_commit": "da70f79",
+  "analysis_branch": "meq-07.2-p1-maps",
   "working_tree_dirty": false,
-  "execution_environment": "Swell working tree /p1-swell/danilocs/mpas-meqbr-experiments",
+  "execution_environment": "Mac, worktree local; figuras e series derivadas no Swell",
   "exp03_completion_record": {
     "path": "unknown",
     "sha256": "unknown"
@@ -40,28 +40,28 @@
     },
     {
       "path": "results/tables/inmet_added_value.csv",
-      "bytes": 17110,
-      "sha256": "4b83a976a6c343f62135b635a08c88cecd91b45289ffd3c1117d933adc181678"
+      "bytes": 17098,
+      "sha256": "2b3e4b3abf9bc3329c77b9bd52519ffdb1a42aa0cf326a4932ff66b77e583ec5"
     },
     {
       "path": "results/tables/validation_network_summary.csv",
-      "bytes": 1966,
-      "sha256": "af72bf40f048e493b7cde7fab79924b73bb00150c688eca78002523c91319427"
+      "bytes": 1964,
+      "sha256": "571868bbd3450a56303244ba2e05fe1a47715e922a86c1fdcb622403f01653e2"
     },
     {
       "path": "results/tables/experiment_ranking.csv",
-      "bytes": 11762,
-      "sha256": "d9fcf9e3dcec96209b33602bd5a6650358af2fe1fb53419246bf4d913a573547"
+      "bytes": 11761,
+      "sha256": "3ce5a93cf091533ad1dc844bac7ed6d1b34a1145cda35ce5168bb39d56ace4e0"
     },
     {
       "path": "results/tables/pairwise_tests_current.csv",
-      "bytes": 24874,
-      "sha256": "c36037471b6a462a4d6a817b68cc8c65578417a56c77ee5f7f160652cc51425a"
+      "bytes": 24894,
+      "sha256": "1bdcfec5a3a5c3c53043163a596e9228322b402d25178dd8880526eb6be00c7b"
     },
     {
       "path": "results/tables/exp04_06_priority_tests.csv",
-      "bytes": 19680,
-      "sha256": "a39539a15f3260f041d95d40a43c512de1f2a8a80f7db489f71906fe51013ec3"
+      "bytes": 19672,
+      "sha256": "c5b4684249e31e98506c248bcec9d1ffbc26511a7af1076b8d8dc50d113c98f6"
     },
     {
       "path": "results/tables/exp06_sst_spatial_summary.csv",
@@ -70,8 +70,8 @@
     },
     {
       "path": "results/tables/era5_added_value.csv",
-      "bytes": 2914,
-      "sha256": "b0bc7e776245120ad9be3845e77ef40efa0f321f2971ce1b880d6a4a15153921"
+      "bytes": 2913,
+      "sha256": "a693c31059a250038d0bf5422ae5a991a0d417c9e2c3de000ba4a1f2b9d17a02"
     },
     {
       "path": "results/tables/resource_comparison.csv",
@@ -131,9 +131,9 @@
     {
       "source": "figures/validation/distribution_2021_P0_100m.png",
       "bundled_as": "assets/observed_data/distribution_2021_P0_100m.png",
-      "bytes": 214386,
+      "bytes": 213214,
       "title": "Distribuição observada em P0 a 100 m",
-      "sha256": "a7b449f946e99b0a2ecac4a7bc83dfe9e72528454a9635875212f898e705a729",
+      "sha256": "59b2e9552535a1740add53ef8a7339ae2da19c497f0f9884ed1cb3b03afe2aab",
       "optional": false
     },
     {
@@ -147,9 +147,9 @@
     {
       "source": "figures/validation/windrose_2021_P0_100m.png",
       "bundled_as": "assets/observed_data/windrose_2021_P0_100m.png",
-      "bytes": 534671,
+      "bytes": 535210,
       "title": "Regime direcional em P0",
-      "sha256": "59005c7e0f9e0adea9e41790d9c3329a8056a31d160f7839b2a8ca7001e6d52b",
+      "sha256": "4a8bcb458855bc35fc7ccb1e385c27594e34e43611b7fc7a9814c830eb276069",
       "optional": false
     },
     {
@@ -179,9 +179,9 @@
     {
       "source": "figures/validation/profile_2021_P0.png",
       "bundled_as": "assets/lidar_validation/profile_2021_P0.png",
-      "bytes": 249048,
+      "bytes": 240121,
       "title": "Perfil vertical médio em P0",
-      "sha256": "bee6869f75b3e4ef4ca2a994f2327617d3c6136790db4c36fa3c1d8533464480",
+      "sha256": "0b6658ef610752469778713840f02160210cb1fef8bb1c8aa3658dbb82681e38",
       "optional": false
     },
     {
@@ -195,9 +195,9 @@
     {
       "source": "figures/validation/diurnal_2021_P0.png",
       "bundled_as": "assets/lidar_validation/diurnal_2021_P0.png",
-      "bytes": 317937,
+      "bytes": 331874,
       "title": "Ciclo diurno do vento em P0",
-      "sha256": "8aff0bedd76e47c1d3ad1a62d330b5a8c0ec4bf3265ad484b6aa9e75285b0974",
+      "sha256": "e8c79000496b1909f642dba040f5b3fbeaa7a5c62596034f3df9d959fab2c936",
       "optional": false
     },
     {
@@ -211,9 +211,9 @@
     {
       "source": "figures/validation/timeseries_2021_P0_100m.png",
       "bundled_as": "assets/lidar_validation/timeseries_2021_P0_100m.png",
-      "bytes": 551908,
+      "bytes": 555340,
       "title": "Evolução horária em P0 a 100 m",
-      "sha256": "2e0dbace81338a23ecf42729c6cb03c383f0f815d08ad6ccd4faca948725b424",
+      "sha256": "f7fee49f29d8e1db9fdec63cfbd5d0ddc3eed9e8f34890bba67432ed5c4252df",
       "optional": false
     },
     {
@@ -227,9 +227,9 @@
     {
       "source": "figures/validation/scatter_2021_P0_100m.png",
       "bundled_as": "assets/lidar_validation/scatter_2021_P0_100m.png",
-      "bytes": 584542,
+      "bytes": 572910,
       "title": "Dispersão modelo–observação em P0",
-      "sha256": "33ee5a52c5b72c1d68a9cf00bd82c02f418cb7097edd0ddddc46de55d183361f",
+      "sha256": "be845194c1c9a9c44a111e905939e5ba2c12ba9f9caec9cb51fd00a50469971d",
       "optional": false
     },
     {
@@ -243,9 +243,9 @@
     {
       "source": "figures/validation/taylor_2021_P0.png",
       "bundled_as": "assets/lidar_validation/taylor_2021_P0.png",
-      "bytes": 190479,
+      "bytes": 192102,
       "title": "Síntese estatística em P0",
-      "sha256": "f2fe727df3f43de50791f47f505b4bc2f8c0a26074ad79e78ea20ff40b090abc",
+      "sha256": "011e7fd231fccd40570a7838f1264148561c4856c8229339640ba632c3f9283e",
       "optional": false
     },
     {
@@ -259,9 +259,9 @@
     {
       "source": "figures/validation/cell_sensitivity.png",
       "bundled_as": "assets/lidar_validation/cell_sensitivity.png",
-      "bytes": 203836,
+      "bytes": 192109,
       "title": "Sensibilidade à célula escolhida",
-      "sha256": "c77fd42a4c43de02cde87d8b31e24f9fedec92fa35c9b0a5eee69a8eacdf46af",
+      "sha256": "5bc803eebbd87de10be090b623e90adc83991dc64c241620083cadb70189fa51",
       "optional": false
     },
     {
@@ -275,9 +275,9 @@
     {
       "source": "figures/era5/added_value.png",
       "bundled_as": "assets/added_value/added_value.png",
-      "bytes": 106793,
+      "bytes": 95624,
       "title": "Ganho ou perda de habilidade frente ao ERA5",
-      "sha256": "6866c382f4c1532359a65d20264e1025ea2349f1e80d36eaef04813a77976bb8",
+      "sha256": "73ec0b3ec7a0ab9f5f8cb69e4517cbc65da663d4dd9e65faf3ae1310c5a351cd",
       "optional": false
     },
     {
@@ -315,17 +315,17 @@
     {
       "source": "figures/selection/ranking.png",
       "bundled_as": "assets/mechanisms/ranking.png",
-      "bytes": 144763,
+      "bytes": 132117,
       "title": "Síntese comparativa dos experimentos",
-      "sha256": "c9f0aedd43cd0e9913ee2fcef37663ba3f119390440593f84ec0534ca2eafa07",
+      "sha256": "3ffcf43b5c4ab758645341082d8acfb104156761fb46320f3837cb2af7db13ec",
       "optional": false
     },
     {
       "source": "figures/selection/exp04_06_priority_contrasts.png",
       "bundled_as": "assets/mechanisms/exp04_06_priority_contrasts.png",
-      "bytes": 220715,
+      "bytes": 205969,
       "title": "Contrastes prioritários EXP04–EXP06",
-      "sha256": "0e4fd93889c94f7d3fa9ab2cc42e9c99b7c7900b9b09d19bb3aa046c65f46bc4",
+      "sha256": "77b0ac091d1b73006f64626c73577ce6c4a59d81440cf8ed4547115d0c52d152",
       "optional": false
     },
     {
@@ -1979,9 +1979,9 @@
     {
       "source": "results/interactive/series/LiDAR_P0_2021.js",
       "bundled_as": "assets/series/LiDAR_P0_2021.js",
-      "bytes": 108635,
+      "bytes": 107784,
       "title": "Série horária LiDAR_P0_2021",
-      "sha256": "d1d2440b36b195786a56ec29789c018fec239fa51e32354d0a313ed2f02caac5",
+      "sha256": "f955b89bb97df3e60e9b09fb11e93a75c991b92aa7a94470d72659da989fd13a",
       "optional": false
     },
     {
@@ -2068,8 +2068,8 @@
   "interactive_data": [
     {
       "path": "results/interactive/validation_panel.json",
-      "bytes": 76549,
-      "sha256": "ff33183fa8c88e915e78566b4f91c890e5dc052a117b53f93717218b2fd790c7"
+      "bytes": 76964,
+      "sha256": "f1209e41ee565935799caf42e3729e81351e17e417377cbd0179fd830e1cbb27"
     },
     {
       "path": "results/interactive/meteorological_viewer.json",
@@ -2080,38 +2080,38 @@
   "v2_table_files": [
     {
       "path": "results/tables/validation_point_metrics.csv",
-      "bytes": 37533,
-      "sha256": "cd10b9f72447fdf669123011e941b1ea52d7621321b81ecfa521f5e265c812c8"
+      "bytes": 37988,
+      "sha256": "1d0a1f54193edbdd19517bd43cc5ab8ad1d845d35c2512683bcc79d50f2dfead"
     },
     {
       "path": "results/tables/validation_network_summary.csv",
-      "bytes": 1966,
-      "sha256": "af72bf40f048e493b7cde7fab79924b73bb00150c688eca78002523c91319427"
+      "bytes": 1964,
+      "sha256": "571868bbd3450a56303244ba2e05fe1a47715e922a86c1fdcb622403f01653e2"
     },
     {
       "path": "results/tables/site_metrics.csv",
-      "bytes": 46528,
-      "sha256": "d1c37c33d76eb395701fcb0174a5f929888520e92ee8fe818aca269d61155e74"
+      "bytes": 46474,
+      "sha256": "f5add5d9630d049d682c8a68f700185267ffe611fdbb7a8e36b7774f5af82246"
     },
     {
       "path": "results/tables/experiment_ranking_current.csv",
-      "bytes": 11762,
-      "sha256": "d9fcf9e3dcec96209b33602bd5a6650358af2fe1fb53419246bf4d913a573547"
+      "bytes": 11761,
+      "sha256": "3ce5a93cf091533ad1dc844bac7ed6d1b34a1145cda35ce5168bb39d56ace4e0"
     },
     {
       "path": "results/tables/pairwise_tests_current.csv",
-      "bytes": 24874,
-      "sha256": "c36037471b6a462a4d6a817b68cc8c65578417a56c77ee5f7f160652cc51425a"
+      "bytes": 24894,
+      "sha256": "1bdcfec5a3a5c3c53043163a596e9228322b402d25178dd8880526eb6be00c7b"
     },
     {
       "path": "results/tables/era5_added_value_current.csv",
-      "bytes": 2914,
-      "sha256": "b0bc7e776245120ad9be3845e77ef40efa0f321f2971ce1b880d6a4a15153921"
+      "bytes": 2913,
+      "sha256": "a693c31059a250038d0bf5422ae5a991a0d417c9e2c3de000ba4a1f2b9d17a02"
     },
     {
       "path": "results/tables/inmet_added_value.csv",
-      "bytes": 17110,
-      "sha256": "4b83a976a6c343f62135b635a08c88cecd91b45289ffd3c1117d933adc181678"
+      "bytes": 17098,
+      "sha256": "2b3e4b3abf9bc3329c77b9bd52519ffdb1a42aa0cf326a4932ff66b77e583ec5"
     },
     {
       "path": "results/tables/inmet_summary.csv",
@@ -2140,13 +2140,13 @@
     },
     {
       "path": "results/tables/exp04_06_priority_tests.csv",
-      "bytes": 19680,
-      "sha256": "a39539a15f3260f041d95d40a43c512de1f2a8a80f7db489f71906fe51013ec3"
+      "bytes": 19672,
+      "sha256": "c5b4684249e31e98506c248bcec9d1ffbc26511a7af1076b8d8dc50d113c98f6"
     },
     {
       "path": "results/tables/exp04_06_contrast_summary.csv",
-      "bytes": 400,
-      "sha256": "0125477317e7480c0519000f04f09dd8bd35fc3ede3bed605463f2ee1e79d584"
+      "bytes": 404,
+      "sha256": "162aa7c1e7abd3a7bcbd2335e443115beb4ba2c6d6f0012b8a2790009f9c7ff5"
     },
     {
       "path": "results/tables/exp06_sst_spatial_summary.csv",
@@ -2170,8 +2170,8 @@
     },
     {
       "path": "results/tables/cell_sensitivity.csv",
-      "bytes": 6311,
-      "sha256": "bf4c2d60c6a63ccf4a354f326d3582221d970ea325fa0ff5c8d6f3454f956092"
+      "bytes": 6315,
+      "sha256": "628d511c0d3288f3ea8ce03098f637925525795be745e75aeb45246fdce6b867"
     },
     {
       "path": "results/tables/runtime_metrics.csv",
@@ -2190,18 +2190,18 @@
     },
     {
       "path": "results/tables/meq04_3_paired_components.csv",
-      "bytes": 27207,
-      "sha256": "873a58de9daae28a301b8643c0c55404f790f32663f43e23b3ea8a09f0a3dd75"
+      "bytes": 27156,
+      "sha256": "1fbd563b16536c9e38faf5437d7739efae11855928b7b62a3237c6d2785e4945"
     },
     {
       "path": "results/tables/meq04_3_error_decomposition.csv",
-      "bytes": 5136,
-      "sha256": "95dc8b6690d7b6ae55c7c0c5eaf8080149dfcaa48377c685ebe60156ae2906f2"
+      "bytes": 5117,
+      "sha256": "2907d911e4759aec88a9d050cdebb66eb5849bc1ab9565b1db58ef78b4ba40b8"
     },
     {
       "path": "results/tables/observation_availability.csv",
-      "bytes": 30388,
-      "sha256": "24900d4eb99a673db68d9fb570f16699c9aa667cb88463502c7e095fdacd69cf"
+      "bytes": 30387,
+      "sha256": "ce5db73184817706466858651b74fdaa5fc9995ce9c40892bf25faadd34f1672"
     },
     {
       "path": "results/tables/meq05_parallel_benchmark.csv",
@@ -2211,8 +2211,8 @@
   ],
   "index": {
     "path": "results/report/index.html",
-    "bytes": 1815472,
-    "sha256": "872f9cc410eb2a009df7135f16f8f0d2c8988e371f51ce844c26c0b1fd4ab8b7"
+    "bytes": 1817978,
+    "sha256": "a00dd4a4ac7c4e070cae905e3e4591dd38c5eca152b85a973358b54b3d785706"
   },
   "builder": "scripts/06_report/build_technical_report.py",
   "editorial_schema_version": 2
