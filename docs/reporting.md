@@ -76,6 +76,13 @@ Leaflet are vendored in `docs/templates/vendor/` and copied to
 `assets/vendor/`. Point series are small `.js` files under `assets/series/`,
 loaded on demand with `<script>` so the page works from `file://`.
 
+## MEQ-07 evaluation page
+
+`results/report/meq07_avaliacao.html` is a separate page with its own template
+(`docs/templates/meq07_dashboard/`) and builder
+(`scripts/06_report/build_meq07_dashboard.py`). It reuses this report's styles,
+colours and vendored Plotly. See `docs/meq07_dashboard.md`.
+
 ## Evidence model
 
 The report carries two primary validation axes:
