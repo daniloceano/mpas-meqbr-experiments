@@ -163,6 +163,8 @@ def br(v, d=2, sign=False):
     if v is None or not math.isfinite(v):
         return "—"
     s = f"{v:+.{d}f}" if sign else f"{v:.{d}f}"
+    if float(s) == 0:
+        s = s.lstrip("+-")
     return s.replace("-", "−").replace(".", ",")
 
 
@@ -229,6 +231,20 @@ def facts(diag):
         prof={k: V[k]["profile"]["ano"] for k in ("P0_LiDAR", "P1_SODAR", "LPI_LiDAR")},
         dist=L["dist"]["common"], rival=L.get("rival"), share=share, direction={k: V[k]["direction"] for k in V},
         n_era=len(diag["era5_months"]), n_months=len(diag["months"]), missing=diag["era5_missing"])
+    k = pd.read_csv(RM / "cell_scores.csv")
+    k = k[k.height_m == 100].sort_values("distance_km")
+    h = pd.read_csv(RM / "cell_shear.csv")
+
+    def cell(inst, group, kind):
+        q = k[(k.instrument == inst) & (k.group == group)]
+        return (q[q.reference] if kind == "usada" else q[q.source == "ERA5"] if kind == "ERA5" else q[q.kind == kind]).iloc[0]
+
+    def night(inst, c, hours=(20, 21, 22, 23, 0, 1, 2, 3, 4, 5)):
+        return h[(h.instrument == inst) & (h.cell == c) & h.local_hour.isin(hours)].alpha.mean()
+    u, l = cell("P1_SODAR", "independentes", "usada"), cell("P1_SODAR", "independentes", "terra")
+    F["k1"] = dict(u=u, l=l, e=cell("P1_SODAR", "independentes", "ERA5"), djf=cell("P1_SODAR", "DJF", "terra"),
+                   lid_u=cell("P1_LiDAR", "todos", "usada"), lid_l=cell("P1_LiDAR", "todos", "terra"), p0_l=cell("P0_LiDAR", "independentes", "terra"),
+                   a_obs=night("P1_SODAR", -1), a_u=night("P1_SODAR", u.cell), a_l=night("P1_SODAR", l.cell))
     F["mask"] = pd.read_csv(RM / "mask_summary.csv").set_index("item").value
     t = pd.read_csv(RM / "cells_turned_into_sea.csv")
     F["fict_box"] = int((t.lon.between(*BBOX[:2]) & t.lat.between(*BBOX[2:])).sum())
