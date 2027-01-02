@@ -534,6 +534,10 @@ different exposure gives a number with the wrong sign.
 
 #### 5. The diurnal cycle: right phase inland, five hours late offshore
 
+> **Note, 2027-01-02:** three of the five hours are an error in the P0 clock
+> (UTC-3 file read as UTC). With the clock corrected, `CTL` peaks 2 h late at
+> 50-150 m, not 5 h. See the 2027-01-02 entry.
+
 `figures/validation/diurnal_2021_P0.png`, `figures/validation/stations_diurnal.png`.
 
 At the land stations the modelled diurnal **peak is within ±1 h** of observed in
@@ -639,7 +643,8 @@ a property of this comparison, not of the site.
    forcing is identical, and wall-clock cost is not comparable across experiments.
 3. **One month per site**, and one of them (P0, Nov 2021) sits at the 0th
    percentile of its 31-year distribution (Result 7).
-4. **Two sites, one coast, both offshore.** Nothing constrains inland behaviour
+4. **Two sites, one coast, both offshore** (corrected 2027-01-02: only LPI is; P0
+   stands on land, 1.5 km from the beach)**.** Nothing constrains inland behaviour
    or complex terrain. The 10 m land stations are supporting evidence for the
    coastal circulation only.
 5. **LPI's absolute scores are cell-sensitive** (Result 9).
@@ -701,7 +706,8 @@ later resolved.
    separating: the sea-surface roughness formulation (`znt` over water), the YSU
    mixing depth, and the ERA5 lateral forcing itself, which carries the same sign.
    `ust`, `znt` and `zol` are already extracted at the sites for exactly this.
-6. **Explain the 5-hour offshore diurnal phase error at P0**, which does not
+6. **[mostly explained 2027-01-02: 3 h of it was the P0 clock; 2 h remain in
+   `CTL`]** **Explain the 5-hour offshore diurnal phase error at P0**, which does not
    appear at LPI or at the land stations. A site-specific error of that size in a
    sea-breeze regime is a strong lead.
 7. **Add a second, typical month at P0** — the current evaluation there is on the

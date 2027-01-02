@@ -134,7 +134,9 @@ def representativity():
     h = pd.read_csv(RM / "cell_shear.csv")
     shear = {f"{i}|{s}|{k}": clean(d.sort_values("local_hour").alpha.round(3).tolist())
              for (i, s, k), d in h.groupby(["instrument", "source", "cell"])}
-    return dict(scores=rows_of(c), cycles=cyc, shear=shear, geometry=json.loads((RM / "local_geometry.json").read_text()))
+    k = pd.read_csv(RM / "clock_lags.csv")
+    k = {i: clean(k[k.pair == f"pressão {i} × EXP03"][["lag_h", "r"]].round(3).values.T.tolist()) for i in ("P0_LiDAR", "P1_LiDAR")}
+    return dict(clock=k, scores=rows_of(c), cycles=cyc, shear=shear, geometry=json.loads((RM / "local_geometry.json").read_text()))
 
 
 def climatology():

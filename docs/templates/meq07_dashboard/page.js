@@ -312,6 +312,9 @@
     [['P0', -2.694107, -42.554807, 9, -8], ['P1', -2.724877, -42.575182, 9, 16]].forEach(function (q) { s += '<circle cx="' + X(q[2]) + '" cy="' + Y(q[1]) + '" r="5" fill="#1a1a1a" stroke="#fff" stroke-width="2" pointer-events="none"/><text x="' + (+X(q[2]) + q[3]) + '" y="' + (+Y(q[1]) + q[4]) + '" font-size="14" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">' + q[0] + '</text>'; });
     var km = 10 / 111.1 / (b[1] - b[0]) * W; s += '<path d="M14 ' + (H - 14) + 'h' + km.toFixed(1) + '" stroke="#1a1a1a" stroke-width="2"/><text x="14" y="' + (H - 20) + '" font-size="12" stroke="#fff" stroke-width="3" paint-order="stroke">10 km</text>';
     $('m-local').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H.toFixed(0) + '" font-family="Arial" role="img" aria-label="Células da malha em volta do P0 e do P1, por tipo de superfície">' + s + '</svg>';
+    plot('c-clock', [['P1_LiDAR', 'P1 (52 dias)', '#1a1a1a', 'solid'], ['P0_LiDAR', 'P0 (1 dia)', '#883007', 'dash']].map(function (q) { var k = R.clock[q[0]]; return { name: q[1], x: k[0], y: k[1], mode: 'lines', line: { color: q[2], width: 2.2, dash: q[3] }, hovertemplate: '%{y:.2f}' }; }),
+      { xaxis: with_(yt('horas somadas ao relógio do arquivo'), { dtick: 1, range: [-2, 6] }), yaxis: with_(yt('correlação da pressão'), { range: [-.4, 1] }),
+        shapes: [{ type: 'line', x0: 3, x1: 3, y0: 0, y1: 1, yref: 'paper', line: { color: '#6b6b6b', width: 1, dash: 'dot' } }], annotations: [{ x: 3, y: .06, yref: 'paper', text: '+3 h', showarrow: false, xanchor: 'left', xshift: 4, font: { size: 11 } }] });
     seg($('k-site'), [['P1_SODAR', 'P1'], ['P0_LiDAR', 'P0']], 'P1_SODAR', drawCell); drawCell('P1_SODAR');
   }
   function coast(g, X, Y) { // outline of the 1 km water pixels: keep the edges that belong to one pixel only

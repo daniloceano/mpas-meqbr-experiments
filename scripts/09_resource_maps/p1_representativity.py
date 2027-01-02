@@ -82,6 +82,7 @@ def main() -> int:
 
     O = a.data / "data/obs"; EO = O / "EOSOLAR_P1_Maranhao_LIDAR_SODAR"
     tidy = {"P1_SODAR": (P1, boa.read_sodar_tidy(EO / "P1_SODAR.mat")),
+            "P1_LiDAR": (P1, obs.read_p0_lidar(EO / "P1_LIDAR_matrix.mat")),      # 1-8 Nov 2021 only
             "P0_LiDAR": (P0, obs.read_lidar(cfg.site("P0"), a.data)),
             "LPI_LiDAR": (LPI, obs.read_lidar(cfg.site("LPI"), a.data))}
     hourly = lambda d, z: obs.to_hourly(d[d.height == z]).set_index("time").speed
@@ -101,7 +102,7 @@ def main() -> int:
             groups |= {s: ind & X.index.month.isin(m) for s, m in SEASONS.items()}
             for g, k in groups.items():
                 d = X[k]
-                if len(d) < 200:
+                if len(d) < 150:
                     continue
                 hr = (d.index.hour - 3) % 24
                 oc = d.obs.groupby(hr).mean()

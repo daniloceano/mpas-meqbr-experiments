@@ -110,15 +110,24 @@
   <div class="scroll" id="d-table"></div>
   <p class="caption"><b>c.</b> Amplitude e hora do máximo por estação do ano. “Erro da forma” é o RMSE entre as curvas médias depois de retirada a média de cada uma: menor é melhor.</p>
 
-  <h3>Por que o P1 falha? O perfil vertical dá uma pista</h3>
+  <h3>Por que o P1 falhava? Investigação em quatro passos</h3>
   <div class="grid-2">
-    <figure class="panel"><div class="chart" id="c-alpha" style="height:290px"></div><figcaption><b>d.</b> Expoente de cisalhamento α (50–150 m) por hora local no P0 e no P1. Linha cheia: medido; pontilhada: EXP03, na mesma célula.</figcaption></figure>
-    <div class="reason">
-      <p><b>O que se vê.</b> No P1 o SODAR mede α = {{ F.prof.P1_SODAR.alpha_obs|br }}, valor típico de escoamento sobre terra. A EXP03 dá {{ F.prof.P1_SODAR.alpha_EXP03|br }}, típico de mar. No P0, a poucos quilômetros, medida e modelo quase coincidem ({{ F.prof.P0_LiDAR.alpha_obs|br(3) }} e {{ F.prof.P0_LiDAR.alpha_EXP03|br(3) }}).</p>
-      <p><b>Interpretação provável.</b> O SODAR sente o solo, e a célula usada na comparação é oceânica. Parte do erro no P1 seria de representatividade da célula, não da física do modelo.</p>
-      <p><b>O que ainda não dá para afirmar.</b> Falta repetir a comparação com a célula terrestre mais próxima e conferir o cisalhamento com o LiDAR que operou no P1 em 1–8/11/2021. O fuso do SODAR também é inferido. Até lá, isto é uma hipótese.</p>
-    </div>
+    <div><p><b>Passo 1. O relógio.</b> Os arquivos do P0 e do P1 estão em hora local (UTC−3), mas eram lidos como UTC: cada medição era comparada com a simulação de 3 horas antes. A prova está nos barômetros dos LiDARs, que só acompanham a pressão da EXP03 quando se somam 3 horas. O SODAR não tem barômetro, mas anda junto com o P0, e seu cisalhamento noturno some logo após o nascer do sol quando lido em UTC−3.</p>
+      <p>A correção está em todos os números desta página. Ela contraria a informação recebida do operador em 13/11/2026 e deve ser confirmada com ele.</p>@@P1@@</div>
+    <figure class="panel"><div class="chart" id="c-clock" style="height:270px"></div><figcaption><b>d.</b> Correlação entre a pressão medida pelo LiDAR e a da EXP03, conforme as horas somadas ao relógio do arquivo.</figcaption></figure>
   </div>
+  <p><b>Passo 2. Onde estão os instrumentos.</b> Em terra. O P0 fica a 1,5 km da praia e o P1 a cerca de 5,5 km, com equipamentos em solo <a href="#ref-pim23">[8]</a> <a href="#ref-assireu">[14]</a>. Até 01/01/2027 o projeto descrevia o P0 como LiDAR flutuante e comparava os dois com a célula de mar mais próxima.</p>
+  <p><b>Passo 3. O que a malha tem ali.</b> A célula usada aparece como mar, mas não contém nenhum pixel de água na base de 1 km que gerou a malha. Uma regra do pré-processador do MPAS troca terra por mar quando o mapa de solos diz “água”. Isso ocorre em {{ F.mask.sea_in_mesh_land_in_source|br(0) }} células do domínio ({{ F.mask.of_these_without_any_water_pixel|br(0) }} sem água nenhuma); {{ F.fict_box }} estão na área dos mapas do capítulo 6. Porto-Ilha, a ANM-1 e as células das estações não são afetadas.</p>
+  <div class="grid-2">
+    <figure class="panel"><div class="svgmap" id="m-local"></div><figcaption><b>e.</b> Células da malha em volta do P0 e do P1: <span class="sw" style="background:#c9dcef"></span> mar, <span class="sw" style="background:#e9e2d0"></span> terra, <span class="sw" style="background:#e9a3c6"></span> mar fictício (terra na base de 1 km). Linha azul: contorno da água nessa base.</figcaption></figure>
+    <figure class="panel"><div class="chart" id="c-alpha" style="height:330px"></div><figcaption><b>f.</b> Expoente de cisalhamento α (50–150 m) por hora local. Em terra o solo esfria à noite e α sobe; sobre o mar fica baixo o dia todo.</figcaption></figure>
+  </div>
+  <p><b>Passo 4. Trocar de célula resolve?</b> @@P3@@</p>
+  <div class="controls"><div class="seg" id="k-site"></div></div>
+  <figure class="panel"><div class="chart" id="c-cellcyc" style="height:300px"></div><figcaption><b>g.</b> Ciclo diurno médio a 100 m, mesmas horas para todas as curvas. <span id="k-note"></span></figcaption></figure>
+  <div class="scroll" id="k-table"></div>
+  <p class="caption"><b>h.</b> Desempenho de cada célula contra a mesma medição. Skill positivo: melhor que a célula usada. Intervalo por sorteio de dias UTC inteiros.</p>
+  @@P4@@
 </section>
 
 <section class="chapter" id="ganho">
@@ -155,15 +164,19 @@
   <h3>Recurso simulado nos pontos, nov/2021 a jun/2023</h3>
   <div class="scroll" id="r-table"></div>
   <p class="caption"><b>c.</b> EXP03, todas as horas. Os 20 meses repetem nov–jun, portanto a média não é anual balanceada. Valores sem correção de viés; nas células terrestres, não validados a 100 m.</p>
-  <h3>Distribuição espacial</h3>
-  <div class="controls"><label>Campo<select id="p-var"></select></label><label>Mês<select id="p-per"><option value="2022">Out/2022</option><option value="2021">Nov/2021</option></select></label></div>
+  <h3>Distribuição espacial, nov/2021 a jun/2023</h3>
+  <p>@@M1@@</p>
+  <div class="controls"><label>Campo<select id="p-var"></select></label><label>Período<select id="p-per"></select></label><label class="inline"><input type="checkbox" id="p-fict"> marcar o mar fictício</label></div>
   <div class="grid-2"><div><h4>EXP03</h4><div class="svgmap" id="m-x"></div></div><div><h4>ERA5</h4><div class="svgmap" id="m-e"></div></div></div>
   <div class="colorbar" id="p-bar"></div>
-  <p class="caption"><b>d.</b> Únicos mapas existentes: os dois meses da seleção (MEQ-03), na mesma escala de cor. Áreas pontilhadas na EXP03: malha mais grossa, fora da região refinada.</p>
-  <div class="pending"><b>Reservado: mapas climatológicos da produção</b><p>Velocidade, densidade de potência, fator de capacidade, constância e amplitude diurna por estação do ano, e a diferença EXP03 − ERA5. A simulação já passou de 30/06/2023; falta autorizar os compostos do domínio inteiro.</p></div>
+  <div class="grid-2"><div><h4>EXP03 menos ERA5</h4><div class="svgmap" id="m-d"></div><div class="colorbar" id="p-bard"></div></div>
+    <div class="reason">@@M2@@</div></div>
+  <p class="caption"><b>d.</b> Vento a 100 m acima do solo, mesmas horas nas duas fontes. Cada mês do calendário pesa igual: novembro a junho são a média de dois anos, julho a outubro vêm só de 2022. ERA5 na resolução original (0,25°); na diferença, interpolado. Densidade de potência com ρ = 1,225 kg/m³. Fator de capacidade: curva idealizada de 15 MW, sem perdas nem esteiras. Nesses dois campos só aparece mar real.</p>
+  <div class="scroll" id="p-bands"></div>
+  <p class="caption"><b>e.</b> Média no mar por distância da costa real, EXP03 / ERA5, ponderada pela área das células. Os setores seguem a longitude. Na amplitude diurna e na constância o quadro mostra, respectivamente, a amplitude e a velocidade.</p>
   <h3>Os meses simulados foram típicos?</h3>
   <div class="controls"><div class="seg" id="l-site"></div></div>
-  <figure class="panel"><div class="chart" id="c-clim" style="height:290px"></div><figcaption><b>e.</b> Faixa: percentis 10–90 das médias mensais do ERA5 em 1990–2020. Tracejado: ERA5 nos meses simulados. A comparação com a faixa vale para o ERA5; a EXP03 aparece só como referência. Nov/2021 no P0 foi o novembro mais fraco da série.</figcaption></figure>
+  <figure class="panel"><div class="chart" id="c-clim" style="height:290px"></div><figcaption><b>f.</b> Faixa: percentis 10–90 das médias mensais do ERA5 em 1990–2020. Tracejado: ERA5 nos meses simulados. A comparação com a faixa vale para o ERA5; a EXP03 aparece só como referência. Nov/2021 no P0 foi o novembro mais fraco da série.</figcaption></figure>
   <div class="pending"><b>Reservado: incerteza de longo prazo</b><p>Correção para o clima de 30 anos (MCP) e variabilidade interanual. Exige pelo menos 12 meses balanceados por estação e a decisão sobre estender a rodada até jan/2025.</p></div>
 </section>
 
@@ -195,7 +208,8 @@
   <h2>Como os números foram feitos</h2>
   <table class="kv"><tbody>
     <tr><th>Modelo</th><td>MPAS-Atmosphere, configuração EXP03 (TSM diária OISST corrigida na costa, malha Oval de ~5 km). Saída horária de 2021-11-01 a 2023-06-30 UTC.</td></tr>
-    <tr><th>Célula</th><td>Oceânica mais próxima nos perfiladores; terrestre mais próxima nas estações. ERA5 por interpolação bilinear.</td></tr>
+    <tr><th>Célula</th><td>Nos perfiladores, a célula de mar mais próxima segundo a malha; no P0 e no P1 ela é mar fictício (capítulo 4). Nas estações, a terrestre mais próxima. ERA5 por interpolação bilinear.</td></tr>
+    <tr><th>Mapas</th><td>Somas horárias de todas as células da malha, lidas uma vez dos 14.568 arquivos da produção; vento interpolado em altura. Roteiro em <code>scripts/09_resource_maps/</code>.</td></tr>
     <tr><th>Observação</th><td>Médias horárias centradas, com pelo menos 4 de 6 amostras de 10 min. O controle de qualidade difere entre instrumentos (DEC-MEQ-004).</td></tr>
     <tr><th>Incerteza</th><td>Reamostragem em blocos de 24 h, 2000 repetições. Nas comparações com o ERA5 sorteiam-se dias UTC inteiros, com todas as horas válidas; nas demais, só blocos sem falhas (rotina da MEQ-04), que sub-representam horas perto de lacunas. Sem correção para comparações múltiplas. As figuras de escala, espectro e energia não têm intervalo de confiança.</td></tr>
     <tr><th>Escala</th><td>Médias em blocos sem sobreposição, com pelo menos 80 % das horas válidas.</td></tr>
