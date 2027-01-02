@@ -1,12 +1,13 @@
 {
- "date_utc": "2027-01-02T03:28:34+00:00",
+ "date_utc": "2027-01-02T12:57:06+00:00",
  "production": {
   "run": "EXP03, mesh meqbr_05km_oval_meq02a, MEQ-06.10 (block 2 running)",
-  "files_read": 13680,
-  "files_used": 13104,
+  "files_read": 15144,
+  "files_used": 14568,
   "first": "2021-11-01 00 UTC",
-  "last_used": "2023-04-30 23 UTC",
-  "stop": "3 h rate fell from 70 to 66 files (rule: 5 %), confirmed after a 10 min wait; not resumed"
+  "last_used": "2023-06-30 23 UTC",
+  "stop": "first pass stopped at 13680 files (3 h rate fell from 70 to 66 files, rule 5 %); May-June 2023 read later the same day with the 24 h mean as reference (66.2 files per 3 h), 65 per 3 h during the read",
+  "files_read_note": "13680 in the first pass (May 2023 partial, discarded) + 1464 in the second (May and June 2023)"
  },
  "production_rate": {
   "median_s_per_file": {
@@ -18,7 +19,7 @@
  },
  "processing": {
   "accumulation": "Swell, 1 process, nice 19, ionice idle",
-  "maps_and_cells": "local copy of the monthly sums, 19 of 19 files match by MD5"
+  "maps_and_cells": "local copy of the monthly sums, all match by MD5"
  },
  "check": "LPI, P0 and ANM-1 mean speed and WPD equal those computed from exp03_site_series.csv.gz (independent extraction)",
  "era5": "hourly 10/100 m winds, provenance in ../MEQ-07.1/",
@@ -41,10 +42,12 @@
   "maps_2023-02.npz": "d301a7c1368c1a4c3bc322848f164d45",
   "maps_2023-03.npz": "512b0c8d78338b776d9faa272f319ba3",
   "maps_2023-04.npz": "2583bbafd28fdb8f4314cc372c19bae5",
-  "mesh.npz": "a4740c5ce2d7c8c1c1599dc35e802be7"
+  "mesh.npz": "a4740c5ce2d7c8c1c1599dc35e802be7",
+  "maps_2023-05.npz": "2e41ef2072b5cab744ac6d050d49201c",
+  "maps_2023-06.npz": "7bd2f1cd8f26b216ee820264b1c2dab7"
  },
  "scripts_md5": {
-  "scripts/09_resource_maps/accumulate_domain_wind.py": "80ac1656bc2b602a2ebc23ee81b80491",
+  "scripts/09_resource_maps/accumulate_domain_wind.py": "2c583a3222ed8281d8926b43e2cfa305",
   "scripts/09_resource_maps/build_resource_maps.py": "3f7643ce3235fbdff2064eefb17b77db",
   "scripts/09_resource_maps/clock_audit.py": "fc52595799949a2294db2246e139d939",
   "scripts/09_resource_maps/export_local_geometry.py": "89dc027373dbabb2771104fae702d335",
@@ -61,13 +64,13 @@
   "results/resource_maps/meq07_2/clock_lags.csv": "498882635ac485dc0746dd208b8bfffa",
   "results/resource_maps/meq07_2/clock_shear.csv": "36be98a9b74419eea2b3f576233cc042",
   "results/resource_maps/meq07_2/clock_tide.csv": "73fa24a77343765fbd15acb9688a8cda",
-  "results/resource_maps/meq07_2/layers.json": "11c9db93b3c4718f3b1eca39176bf401",
+  "results/resource_maps/meq07_2/layers.json": "013deebb2e500707e5df38a5cddb1f3c",
   "results/resource_maps/meq07_2/local_geometry.json": "d3d9886f3c2ba460941c8a94ab50ea1f",
-  "results/resource_maps/meq07_2/mask_effect_coast.csv": "09f5d439f175c2d5330dad010889bbf6",
+  "results/resource_maps/meq07_2/mask_effect_coast.csv": "5ea7a9c30e6fd8966dbc171e867c5923",
   "results/resource_maps/meq07_2/mask_summary.csv": "313dd875e9969c0215d560483f83fe45",
-  "results/resource_maps/meq07_2/months.csv": "ca27a034bc8a4767fe384192c4d0f514",
-  "results/resource_maps/meq07_2/point_values.csv": "98bbd38d7199d0a4e10f931365c3a426",
-  "results/resource_maps/meq07_2/sea_band_statistics.csv": "e4c62be151b7a9b5e936cc3ecca182c8",
+  "results/resource_maps/meq07_2/months.csv": "023028db598160c2bdfdd1f5afae9d61",
+  "results/resource_maps/meq07_2/point_values.csv": "26441ef050ccca44bef72bf8de290fb0",
+  "results/resource_maps/meq07_2/sea_band_statistics.csv": "f1999bca216cb846ee61bbe909b9ed59",
   "results/resource_maps/meq07_2/site_surface.csv": "500cd9fef42e4e92da97299e5ed88bf2"
  }
 }

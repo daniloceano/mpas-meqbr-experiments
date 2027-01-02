@@ -255,6 +255,16 @@ a margin that is not detectable. `EXP03` no longer beats `CTL` detectably at 50
 and 100 m (it does at 150 and 200 m). The support for `EXP03` now rests on LPI;
 P0 neither supports nor contradicts it against `EXP01`, `EXP02` and `EXP04`.
 
+*Tables.* `results/tables/` now holds the corrected values; those behind
+`DEC-MEQ-001` are archived in `results/tables/p0_clock_original/`. The decision is
+unchanged.
+
+**INMET intervals published before this date were too narrow**, by a factor of about
+2 (1.5–2.6): the gap test read microsecond time stamps as nanoseconds, so the 24 h
+blocks became 1 h blocks. Estimates are unchanged, and so is every verdict against
+ERA5 except one (`EXP02`, station 81715099999, 2021: gain no longer detectable).
+LiDAR intervals were not affected.
+
 **P0 and P1 stand on land** (1.5 and about 5.5 km from the beach) and were
 compared with a cell that is sea only in the model. MPAS preprocessing turns a cell
 into water when its dominant *soil* class is water, whatever the land use: 1,558
@@ -270,14 +280,14 @@ with too little nocturnal stability near the ground **[UNCERTAIN]**: there is no
 temperature profile to test it. At P0 the nearest land cell is 5.7 km away and is
 slightly worse.
 
-**Maps, 2021-11 to 2023-04.** All calendar months are covered and weighted equally
-(November–April from two years, May–October from 2022 only). Over the sea at 100 m,
+**Maps, 2021-11 to 2023-06.** All calendar months are covered and weighted equally
+(November–June from two years, July–October from 2022 only). Over the sea at 100 m,
 `EXP03` WPD exceeds ERA5 by 47 % within 20 km of land and by 20 % at 20–50 km; the
-difference vanishes at 100–200 km (−1 %), but only because −25 % and −21 % in DJF
+difference vanishes at 100–200 km (−1 %), but only because −25 % and −20 % in DJF
 and MAM offset +8 % and +9 % in JJA and SON. The only validated 100 m measurement
 over the sea, LPI, is 5 km from land and supports the coastal excess (WPD bias −9 %
 in `EXP03`, −45 % in ERA5). Nothing tests the field beyond 20 km. The maps are not
-bias corrected, and 18 months are not a climatology.
+bias corrected, and 20 months are not a climatology.
 
 ### 2026-11-11 — MEQ-03 selection re-opened with the EOSOLAR P1 SODAR — **[decision record; no new result]**
 

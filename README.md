@@ -76,10 +76,10 @@ configuration, `EXP02` preprocessing; see above), and
 
 Current paired result for `EXP02` vs `EXP01`
 ([`results/tables/pairwise_tests_current.csv`](results/tables/pairwise_tests_current.csv),
-8 site-period-height contrasts, 24 h block bootstrap, 95 % CI): **6 with no
-detectable difference, 1 favouring `EXP02`** (P0/2021, 200 m) **and 1 favouring
-`EXP01`** (LPI/2022, 200 m). This replaces the "8 of 8 no difference" count
-quoted in the 2026-10-07 notes entry.
+8 site-period-height contrasts, 24 h block bootstrap, 95 % CI): **7 with no
+detectable difference and 1 favouring `EXP01`** (LPI/2022, 200 m). Until
+2027-01-02 the count was 6/1/1, with P0 read 3 h off (MEQ-07.2; earlier tables in
+[`results/tables/p0_clock_original/`](results/tables/p0_clock_original/README.md)).
 
 ## Where the answers are
 

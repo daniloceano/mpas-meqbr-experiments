@@ -43,3 +43,13 @@ def test_gap_aware_skill_has_expected_sign():
     assert result["delta_mse"] > 0
     assert result["skill"] == pytest.approx(0.75)
     assert result["significant"]
+
+
+def test_blocks_do_not_depend_on_the_time_unit():
+    """pandas 3 reads CSV times in microseconds; gaps must be found in any unit."""
+    times = pd.date_range("2021-11-01", periods=100, freq="h").delete([50])
+    expected = [b.tolist() for b in metrics._contiguous_block_indices(times, 24)]
+    assert len(expected) == 53
+    for unit in ("us", "ms", "s"):
+        got = metrics._contiguous_block_indices(times.as_unit(unit), 24)
+        assert [b.tolist() for b in got] == expected

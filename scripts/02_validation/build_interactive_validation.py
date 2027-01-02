@@ -36,7 +36,7 @@ def correlation(obs, model) -> float:
 
 
 def score_source(times, obs, model, *, reference=None, n_boot=2000,
-                 seed=20261018) -> dict:
+                 seed=20261018, resample="blocks") -> dict:
     statistics = {
         "bias": lambda o, m: float(np.mean(m - o)),
         "rmse": lambda o, m: float(np.sqrt(np.mean((m - o) ** 2))),
@@ -45,7 +45,7 @@ def score_source(times, obs, model, *, reference=None, n_boot=2000,
     intervals = {
         name: metrics.gap_aware_block_bootstrap_ci(
             times, obs, model, statistic, block_hours=24,
-            n_boot=n_boot, seed=seed + offset)
+            n_boot=n_boot, seed=seed + offset, resample=resample)
         for offset, (name, statistic) in enumerate(statistics.items())
     }
     out = {
@@ -65,7 +65,7 @@ def score_source(times, obs, model, *, reference=None, n_boot=2000,
     else:
         test = metrics.gap_aware_paired_skill_test(
             times, obs, reference, model, block_hours=24,
-            n_boot=n_boot, seed=seed + 10)
+            n_boot=n_boot, seed=seed + 10, resample=resample)
         out.update({
             "rmse_reduction_vs_era5": (
                 1.0 - test["rmse_model"] / test["rmse_reference"]),
@@ -97,7 +97,8 @@ def build_inmet(cfg, n_boot: int) -> list[dict]:
             score = score_source(
                 common.index, common["obs_speed"], common[source],
                 reference=None if source == "ERA5" else common["ERA5"],
-                n_boot=n_boot, seed=20261018 + int(period))
+                n_boot=n_boot, seed=20261018 + int(period),
+                resample="days")      # many short gaps: blocks would bias the interval
             if source == "ERA5":
                 score.update({"rmse_reduction_vs_era5": 0.0,
                               "skill_vs_era5": 0.0})
@@ -224,7 +225,7 @@ def main() -> int:
             ),
             "confidence_interval": (
                 f"95% moving-block bootstrap; 24 h blocks; {args.n_boot} resamples; "
-                "blocks never cross data gaps"),
+                "blocks never cross data gaps; INMET draws whole UTC days"),
             "networks_combined": False,
             "lidar_250m": (
                 "P0 250 m is descriptive only and is excluded from selection tests"),

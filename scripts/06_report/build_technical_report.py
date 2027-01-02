@@ -184,7 +184,7 @@ TABLE_SPECS = [
         "notes": [
             "Skill de Murphy = 1 − MSE(MPAS)/MSE(ERA5); positivo indica ganho.",
             "Ausência de significância não demonstra equivalência; indica que o intervalo de incerteza inclui zero.",
-            "Esta validação terrestre a 10 m permanece separada do LiDAR offshore.",
+            "Esta validação terrestre a 10 m permanece separada do LiDAR.",
         ],
     },
     {
@@ -219,7 +219,7 @@ TABLE_SPECS = [
     },
     {
         "id": "lidar",
-        "title": "Validação offshore em alturas de rotor — LiDAR",
+        "title": "Validação em alturas de rotor — LiDAR",
         "path": "results/tables/experiment_ranking.csv",
         "columns": ["experiment", "period", "site", "height_m", "n", "rmse",
                     "rmse_lo", "rmse_hi", "bias", "r", "wpd_rel_bias_pct"],
@@ -435,7 +435,7 @@ GROUP_TITLES = OrderedDict([
     ("validation_network", "Região e rede observacional"),
     ("observed_data", "Características dos dados nos sítios LiDAR"),
     ("inmet_validation", "Comparação com estações automáticas INMET"),
-    ("lidar_validation", "Comparação com os LiDARs offshore"),
+    ("lidar_validation", "Comparação com os LiDARs"),
     ("added_value", "Comparação com ERA5 e valor adicionado"),
     ("mechanisms", "Mecanismos físicos e seleção da configuração"),
 ])
@@ -834,8 +834,11 @@ def read_table(spec: dict, superseded: set[str]) -> dict | None:
 
 def copy_media(report_dir: Path) -> tuple[dict[str, dict], list[dict]]:
     asset_root = report_dir / "assets"
-    if asset_root.exists():
-        shutil.rmtree(asset_root)
+    # The maps of the MEQ-07 page live in the same bundle and have their own builder
+    # (build_meq07_dashboard.py): clearing everything would leave that page blank.
+    for old in sorted(asset_root.glob("*")) + sorted((asset_root / "interactive").glob("*")):
+        if old.name not in ("interactive", "meq07_2"):
+            shutil.rmtree(old) if old.is_dir() else old.unlink()
     groups = OrderedDict()
     manifest = []
     interactive_groups = {"spatial_fields", "site_structure", "animations"}

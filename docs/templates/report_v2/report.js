@@ -620,7 +620,7 @@
         m.addTo(p.network === 'LiDAR' ? lidar : inmet);
         markers[p.point] = { marker: m, kind: kind };
       });
-      L.control.layers(null, { 'LiDAR offshore': lidar, 'Estações INMET': inmet, 'Domínios das malhas': domains }, { collapsed: false, position: 'topright' }).addTo(map);
+      L.control.layers(null, { 'LiDAR': lidar, 'Estações INMET': inmet, 'Domínios das malhas': domains }, { collapsed: false, position: 'topright' }).addTo(map);
     }
     $('network-legend').innerHTML = '<span><span class="sym circle"></span>P0 — LiDAR em terra, a 1,5 km da praia (2021)</span><span><span class="sym"></span>LPI — LiDAR fixo (2022)</span>' +
       '<span><span class="sym tri"></span>Estação automática INMET (10 m)</span><span><span class="sym dash"></span>Domínio das malhas (camada opcional)</span>';
@@ -929,7 +929,7 @@
       lay['xaxis' + ax] = { domain: [k * 0.35, k * 0.35 + 0.3], title: { text: m[1] }, anchor: 'y' };
       ['LiDAR', 'INMET'].forEach(function (net, j) {
         var rows = ns.filter(function (r) { return r.network === net; });
-        tr.push({ type: 'scatter', mode: 'markers', name: net === 'LiDAR' ? 'LiDAR offshore' : 'INMET 10 m', showlegend: k === 0, legendgroup: net, xaxis: 'x' + ax, yaxis: 'y',
+        tr.push({ type: 'scatter', mode: 'markers', name: net === 'LiDAR' ? 'LiDAR' : 'INMET 10 m', showlegend: k === 0, legendgroup: net, xaxis: 'x' + ax, yaxis: 'y',
           x: rows.map(function (r) { return r[m[0]]; }), y: rows.map(function (r) { return r.source; }),
           marker: { symbol: j ? 'triangle-up-open' : 'circle', size: 8, color: rows.map(function (r) { return color(r.source); }), line: { width: 1.5, color: rows.map(function (r) { return color(r.source); }) } },
           hovertemplate: '%{y} · ' + net + ': %{x:.2f}<extra></extra>' });

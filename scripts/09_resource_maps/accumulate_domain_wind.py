@@ -45,6 +45,7 @@ def main() -> int:
     for n in ("repo", "run", "out"):
         ap.add_argument(f"--{n}", type=Path, required=True)
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--base-hours", type=int, default=24, help="window before the start that sets the reference production rate; 3 h is too noisy")
     a = ap.parse_args()
     sys.path.insert(0, str(a.repo / "src"))
     from mpas_meqbr import vertical
@@ -78,8 +79,8 @@ def main() -> int:
     if not (a.out / "mesh.npz").exists():
         np.savez_compressed(a.out / "mesh.npz", lat=lat, lon=lon, landmask=mask, height=h[sel], cells=sel, terrain=zg[:, 0])
 
-    base = rate(a.run, 3)
-    print(f"{len(files)} files, {nc} cells, {len(sel)} point cells; production {base} files/3 h", flush=True)
+    base = rate(a.run, a.base_hours) * 3 / a.base_hours
+    print(f"{len(files)} files, {nc} cells, {len(sel)} point cells; production {base:.1f} files/3 h over {a.base_hours} h", flush=True)
     if a.limit:
         files, times = files[:a.limit], times[:a.limit]
     months, t0, done = times.strftime("%Y-%m"), time.time(), 0

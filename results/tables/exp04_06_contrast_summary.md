@@ -6,14 +6,14 @@ Positive MSE(A) − MSE(B) favours B. Intervals use 24-hour moving blocks, 2,000
 
 | experiment_a   | experiment_b   |   comparisons |   b_better |   a_better |   not_detected |   mean_delta_mse |
 |:---------------|:---------------|--------------:|-----------:|-----------:|---------------:|-----------------:|
-| EXP01          | EXP04          |             8 |          0 |          0 |              8 |           0.1449 |
-| EXP01          | EXP05          |             8 |          0 |          4 |              4 |          -1.0394 |
-| EXP01          | EXP06          |             8 |          0 |          4 |              4 |          -1.5092 |
-| EXP03          | EXP04          |             8 |          0 |          1 |              7 |          -0.3258 |
-| EXP03          | EXP05          |             8 |          0 |          5 |              3 |          -1.51   |
-| EXP03          | EXP06          |             8 |          0 |          6 |              2 |          -1.9799 |
-| EXP04          | EXP05          |             8 |          0 |          4 |              4 |          -1.1843 |
-| EXP05          | EXP06          |             8 |          0 |          0 |              8 |          -0.4698 |
+| EXP01          | EXP04          |             8 |          0 |          0 |              8 |           0.0839 |
+| EXP01          | EXP05          |             8 |          0 |          4 |              4 |          -1.271  |
+| EXP01          | EXP06          |             8 |          0 |          4 |              4 |          -1.7073 |
+| EXP03          | EXP04          |             8 |          0 |          1 |              7 |          -0.1636 |
+| EXP03          | EXP05          |             8 |          0 |          5 |              3 |          -1.5184 |
+| EXP03          | EXP06          |             8 |          0 |          6 |              2 |          -1.9547 |
+| EXP04          | EXP05          |             8 |          0 |          4 |              4 |          -1.3548 |
+| EXP05          | EXP06          |             8 |          0 |          0 |              8 |          -0.4363 |
 
 ## Scientific scope
 
