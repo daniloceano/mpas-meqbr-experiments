@@ -622,7 +622,7 @@
       });
       L.control.layers(null, { 'LiDAR offshore': lidar, 'Estações INMET': inmet, 'Domínios das malhas': domains }, { collapsed: false, position: 'topright' }).addTo(map);
     }
-    $('network-legend').innerHTML = '<span><span class="sym circle"></span>P0 — LiDAR flutuante (2021)</span><span><span class="sym"></span>LPI — LiDAR fixo (2022)</span>' +
+    $('network-legend').innerHTML = '<span><span class="sym circle"></span>P0 — LiDAR em terra, a 1,5 km da praia (2021)</span><span><span class="sym"></span>LPI — LiDAR fixo (2022)</span>' +
       '<span><span class="sym tri"></span>Estação automática INMET (10 m)</span><span><span class="sym dash"></span>Domínio das malhas (camada opcional)</span>';
 
     // Source chips (shared by the three point charts)

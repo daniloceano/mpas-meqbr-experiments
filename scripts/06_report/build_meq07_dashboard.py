@@ -31,6 +31,8 @@ from mpas_meqbr.plotting import EXPERIMENT_COLORS  # noqa: E402
 SV = ROOT / "results/site_validation/meq07_1"
 DG = ROOT / "results/site_validation/meq07_dashboard/site_diagnostics.json"
 TPL = ROOT / "docs/templates/meq07_dashboard"
+RM = ROOT / "results/resource_maps/meq07_2"
+LAYERS = "assets/interactive/meq07_2"
 OUT = ROOT / "results/report/meq07_avaliacao.html"
 BBOX = (-46.5, -33.5, -7.5, 1.0)          # lon0, lon1, lat0, lat1
 
@@ -55,6 +57,10 @@ def scores():
     ci = [c for c in s.columns if c.endswith(("_lo", "_hi"))]
     s.loc[k, ci] = b.loc[pd.MultiIndex.from_frame(s.loc[k, key]), ci].values
     return s
+
+
+def rows_of(d):
+    return clean(d.round(4).astype(object).where(d.notna(), None).to_dict("records"))
 
 
 def rows(path, drop=()):
@@ -106,18 +112,29 @@ def geography():
 
 
 def maps():
-    m = json.loads((ROOT / "results/interactive/meteorological_viewer.json").read_text())
+    """MEQ-07.2 production maps (annual and seasonal, balanced by calendar month)."""
+    m = json.loads((RM / "layers.json").read_text())
     res = {}
     for e in m["entries"]:
-        src = e.get("experiment") or e.get("source")
-        if e.get("kind") != "georaster" or src not in ("EXP03", "ERA5"):
-            continue
-        f = ROOT / "results/report/assets/interactive/layers" / Path(e["source"]).name
-        if f.exists():
-            res[f"{e['variable']}|{e['period']}|{src}"] = dict(
-                src=f"assets/interactive/layers/{f.name}", vmin=e["vmin"], vmax=e["vmax"], unit=e["unit"],
-                label=e["variable_label"], extent=e["extent"], stops=[s["colour"] for s in e["colour_stops"]])
+        if not (ROOT / "results/report" / LAYERS / e["file"]).exists():
+            raise SystemExit(f"layer {e['file']} missing: run scripts/09_resource_maps/fetch_results.sh")
+        res[f"{e['variable']}|{e['period']}|{e['source']}"] = dict(
+            src=f"{LAYERS}/{e['file']}", **{k: e[k] for k in ("vmin", "vmax", "unit", "label", "extent", "stops")})
     return res
+
+
+def representativity():
+    """Cell-by-cell scores around P0/P1 and the local geometry of the mesh."""
+    c = pd.read_csv(RM / "cell_scores.csv")
+    c = c[c.instrument.isin(["P1_SODAR", "P0_LiDAR"]) & (c.height_m == 100)]
+    y = pd.read_csv(RM / "cell_cycles.csv")
+    y = y[y.instrument.isin(["P1_SODAR", "P0_LiDAR"]) & (y.height_m == 100)]
+    cyc = {f"{i}|{g}|{s}|{k}": clean(d.sort_values("local_hour").speed.round(3).tolist())
+           for (i, g, s, k), d in y.groupby(["instrument", "group", "source", "cell"])}
+    h = pd.read_csv(RM / "cell_shear.csv")
+    shear = {f"{i}|{s}|{k}": clean(d.sort_values("local_hour").alpha.round(3).tolist())
+             for (i, s, k), d in h.groupby(["instrument", "source", "cell"])}
+    return dict(scores=rows_of(c), cycles=cyc, shear=shear, geometry=json.loads((RM / "local_geometry.json").read_text()))
 
 
 def climatology():
@@ -231,7 +248,8 @@ def main() -> int:
     data = dict(
         scores=rows(scores()), monthly=rows(SV / "scores_monthly.csv"),
         cyc=rows(SV / "diurnal_metrics.csv", keep_cols), curves=rows(SV / "diurnal_curves.csv"),
-        diag=diag, monitor=mon, clim=climatology(), avail=availability(), geo=geography(), maps=maps(),
+        diag=diag, monitor=mon, clim=climatology(), avail=availability(), geo=geography(), maps=maps(), rep=representativity(),
+        bands=rows_of(pd.read_csv(RM / "sea_band_statistics.csv")),
         bbox=BBOX, colors={k: EXPERIMENT_COLORS[k] for k in ("OBS", "EXP03", "ERA5")},
         pal={k: [x["colour"] for x in sci_colormaps.stops(k, 24)] for k in ("batlow", "vik", "lipari")})
     env = Environment(loader=FileSystemLoader(TPL), undefined=StrictUndefined, autoescape=False)

@@ -256,7 +256,7 @@
     var I = ORDER.concat(instruments().filter(function (i) { return !PN[i] && one(CU, { instrument: i }); }));
     options($('d-inst'), I.map(function (i) { return [i, instName(i)]; }), 'P1_SODAR');
     $('d-inst').onchange = function () { dHeights(); drawDiur(); }; $('d-height').onchange = $('d-anom').onchange = drawDiur; $('d-group').onchange = drawDiur;
-    dHeights(); $('d-group').value = 'fora_nov2021'; if (!$('d-group').value) $('d-group').selectedIndex = 0; drawDiur(); drawAlpha();
+    dHeights(); $('d-group').value = 'fora_nov2021'; if (!$('d-group').value) $('d-group').selectedIndex = 0; drawDiur(); initCell();
   }
   function dHeights() {
     var i = $('d-inst').value, g = $('d-group').value, hs = PN[i] ? [50, 100, 150, 200] : [10];
@@ -304,12 +304,34 @@
     });
     $('d-table').innerHTML = k ? w + '</tbody></table>' : '<div class="empty">Sem estação do ano com horas suficientes.</div>';
   }
-  function drawAlpha() {
-    var h = [], T = []; for (var i = 0; i < 24; i++) h.push(i);
-    [['P1_SODAR', 'P1', '#A1611C'], ['P0_LiDAR', 'P0', '#1950A6']].forEach(function (q) { var p = G.validation[q[0]].profile.ano;
-      T.push({ name: q[1] + ' medido', x: h, y: p.alpha_h_obs, mode: 'lines', line: { color: q[2], width: 2.2 } }, { name: q[1] + ' EXP03', x: h, y: p.alpha_h_EXP03, mode: 'lines', line: { color: q[2], width: 2, dash: 'dot' } }); });
-    T.forEach(function (t) { t.hovertemplate = '%{y:.2f}'; });
-    plot('c-alpha', T, { xaxis: with_(yt('hora local'), { dtick: 3 }), yaxis: with_(yt('α (50–150 m)'), { zeroline: true, zerolinecolor: '#b5b5b5' }) });
+  var KN = { mar: 'Mar', mar_falso: 'Mar fictício', mar_ficticio: 'Mar fictício', terra: 'Terra' }, KC = { mar: '#c9dcef', mar_ficticio: '#e9a3c6', terra: '#e9e2d0' }, CC = { used: '#B3337A', land: '#A1611C' };
+  function initCell() {
+    var R = D.rep, GEO = R.geometry, b = GEO.box, W = 560, H = W * (b[3] - b[2]) / (b[1] - b[0]), X = function (o) { return ((o - b[0]) / (b[1] - b[0]) * W).toFixed(1); }, Y = function (a) { return ((b[3] - a) / (b[3] - b[2]) * H).toFixed(1); };
+    var s = GEO.cells.map(function (c) { return '<polygon points="' + c.poly.map(function (p) { return X(p[0]) + ',' + Y(p[1]); }).join(' ') + '" fill="' + KC[c.kind] + '" stroke="#fff" stroke-width="1" data-tip="Célula ' + c.id + ': ' + KN[c.kind].toLowerCase() + ' no modelo; ' + fmt(100 * c.fw, 0) + ' % de água na base de 1 km"/>'; }).join('');
+    s += '<g fill="none" stroke="#1950A6" stroke-width="1.6" pointer-events="none"><path d="' + coast(GEO, X, Y) + '"/></g>';
+    [['P0', -2.694107, -42.554807, 9, -8], ['P1', -2.724877, -42.575182, 9, 16]].forEach(function (q) { s += '<circle cx="' + X(q[2]) + '" cy="' + Y(q[1]) + '" r="5" fill="#1a1a1a" stroke="#fff" stroke-width="2" pointer-events="none"/><text x="' + (+X(q[2]) + q[3]) + '" y="' + (+Y(q[1]) + q[4]) + '" font-size="14" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">' + q[0] + '</text>'; });
+    var km = 10 / 111.1 / (b[1] - b[0]) * W; s += '<path d="M14 ' + (H - 14) + 'h' + km.toFixed(1) + '" stroke="#1a1a1a" stroke-width="2"/><text x="14" y="' + (H - 20) + '" font-size="12" stroke="#fff" stroke-width="3" paint-order="stroke">10 km</text>';
+    $('m-local').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H.toFixed(0) + '" font-family="Arial" role="img" aria-label="Células da malha em volta do P0 e do P1, por tipo de superfície">' + s + '</svg>';
+    seg($('k-site'), [['P1_SODAR', 'P1'], ['P0_LiDAR', 'P0']], 'P1_SODAR', drawCell); drawCell('P1_SODAR');
+  }
+  function coast(g, X, Y) { // outline of the 1 km water pixels: keep the edges that belong to one pixel only
+    var set = {}, d = g.dy, out = ''; g.water.forEach(function (r) { var n = Math.round((r[1] - r[0]) / d); for (var i = 0; i < n; i++) set[Math.round((r[0] + (i + .5) * d) / d) + '_' + Math.round(r[2] / d)] = [r[0] + i * d, r[2] - d / 2]; });
+    Object.keys(set).forEach(function (k) { var q = k.split('_').map(Number), p = set[k], a = X(p[0]), b2 = X(p[0] + d), y0 = Y(p[1]), y1 = Y(p[1] + d);
+      if (!set[(q[0] - 1) + '_' + q[1]] && p[0] - d > g.box[0]) out += 'M' + a + ' ' + y0 + 'L' + a + ' ' + y1; if (!set[(q[0] + 1) + '_' + q[1]] && p[0] + 2 * d < g.box[1]) out += 'M' + b2 + ' ' + y0 + 'L' + b2 + ' ' + y1;
+      if (!set[q[0] + '_' + (q[1] - 1)] && p[1] - d > g.box[2]) out += 'M' + a + ' ' + y0 + 'L' + b2 + ' ' + y0; if (!set[q[0] + '_' + (q[1] + 1)] && p[1] + 2 * d < g.box[3]) out += 'M' + a + ' ' + y1 + 'L' + b2 + ' ' + y1; });
+    return out;
+  }
+  function drawCell(i) {
+    var R = D.rep, g = i === 'P0_LiDAR' ? 'independentes' : 'independentes', S = R.scores.filter(function (r) { return r.instrument === i && r.group === g; }), x = S.filter(function (r) { return r.source === 'EXP03'; });
+    x.sort(function (a, b) { return a.distance_km - b.distance_km; });
+    var used = x.filter(function (r) { return r.reference; })[0], land = x.filter(function (r) { return r.kind === 'terra'; })[0], sea = x.filter(function (r) { return r.kind === 'mar'; })[0], e = S.filter(function (r) { return r.source === 'ERA5'; })[0];
+    var h = []; for (var j = 0; j < 24; j++) h.push(j);
+    var L = [['obs', -1, 'obs', NAME.obs, { color: C.OBS, width: 3 }], ['EXP03', used.cell, '', 'EXP03, célula usada (mar fictício)', { color: CC.used, width: 2.2 }], ['EXP03', land.cell, '', 'EXP03, terra mais próxima', { color: CC.land, width: 2.2, dash: 'dot' }], ['ERA5', -1, '', 'ERA5', { color: C.ERA5, width: 2, dash: 'dash' }]];
+    plot('c-cellcyc', L.map(function (q) { return { name: q[3], x: h, y: R.cycles[i + '|' + g + '|' + q[0] + '|' + q[1]], mode: 'lines', line: q[4], hovertemplate: '%{y:.1f} m/s' }; }), { xaxis: with_(yt('hora local'), { dtick: 3 }), yaxis: yt('m/s a 100 m') });
+    plot('c-alpha', L.slice(0, 3).filter(function (q) { return R.shear[i + '|' + q[0] + '|' + q[1]]; }).map(function (q) { return { name: q[3], x: h, y: R.shear[i + '|' + q[0] + '|' + q[1]], mode: 'lines', line: q[4], hovertemplate: '%{y:.2f}' }; }), { xaxis: with_(yt('hora local'), { dtick: 3 }), yaxis: with_(yt('α (50–150 m)'), { zeroline: true, zerolinecolor: '#b5b5b5' }) });
+    function row(r, n) { return '<tr><td>' + n + '</td><td>' + (r.distance_km === null ? '—' : fmt(r.distance_km, 1)) + '</td><td>' + fmt(r.bias, 2, 1) + '</td><td>' + fmt(r.wpd_rel_bias_pct, 0, 1) + ' %</td><td>' + fmt(r.rmse) + '</td><td>' + fmt(r.r) + '</td><td>' + fmt(r.amp_model, 1) + '</td><td>' + fmt(r.cycle_r, 2) + '</td><td>' + (r.skill_vs_reference === null ? 'referência' : fmt(r.skill_vs_reference, 2, 1) + ' [' + fmt(r.skill_ref_lo, 2, 1) + '; ' + fmt(r.skill_ref_hi, 2, 1) + ']') + '</td></tr>'; }
+    $('k-table').innerHTML = '<table class="data"><thead><tr><th>Célula</th><th>km</th><th>Viés (m/s)</th><th>Viés de WPD</th><th>RMSE</th><th>r</th><th>Amplitude diurna</th><th>r do ciclo</th><th>Skill sobre a célula usada [IC 95 %]</th></tr></thead><tbody>' + row(used, 'Usada até agora (mar fictício)') + x.filter(function (r) { return r.kind === 'terra'; }).slice(0, 3).map(function (r, n) { return row(r, 'Terra, ' + (n + 1) + 'ª mais próxima'); }).join('') + (sea ? row(sea, 'Mar real mais próximo') : '') + (e ? row(e, 'ERA5') : '') + '</tbody></table>';
+    $('k-note').textContent = fmt(used.n, 0) + ' h, fora dos meses da seleção. Amplitude medida: ' + fmt(used.amp_obs, 1) + ' m/s.';
   }
 
   // ---------- 5. added value ----------
@@ -352,16 +374,22 @@
     var K = Object.keys(G.sites).sort(function (x, y) { return G.sites[y].season.ano.wpd - G.sites[x].season.ano.wpd; });
     $('r-table').innerHTML = '<table class="data"><thead><tr><th>Ponto</th><th class="l">Célula</th><th>Média 100 m (m/s)</th><th>P10–P90 (m/s)</th><th>Weibull k / A</th><th>WPD (W/m²)</th><th>FC ideal 150 m (%)</th><th class="l">Estação mais forte</th></tr></thead><tbody>' + K.map(function (k) { var q = G.sites[k], s = q.season.ano, best = ['DJF', 'MAM', 'JJA', 'SON'].sort(function (x, y) { return q.season[y].wpd - q.season[x].wpd; })[0];
       return '<tr><td>' + esc(sname(k)) + '</td><td class="l">' + (q.surface === 'ocean' ? 'oceânica' : 'terrestre') + '</td><td>' + fmt(s.mean, 1) + '</td><td>' + fmt(s.p10, 1) + '–' + fmt(s.p90, 1) + '</td><td>' + fmt(s.k, 1) + ' / ' + fmt(s.A, 1) + '</td><td>' + fmt(s.wpd, 0) + '</td><td>' + fmt(100 * s.cf150, 0) + '</td><td class="l">' + SL[best] + ' (' + fmt(q.season[best].wpd, 0) + ' W/m²)</td></tr>'; }).join('') + '</tbody></table>';
-    var vs = []; Object.keys(D.maps).forEach(function (k) { var v = k.split('|')[0]; if (D.maps[v + '|2022|ERA5'] && !vs.some(function (q) { return q[0] === v; })) vs.push([v, D.maps[k].label]); });
-    options($('p-var'), vs, 'wpd100_mean'); $('p-var').onchange = $('p-per').onchange = drawMaps; drawMaps();
+    var vs = [], ps = []; Object.keys(D.maps).forEach(function (k) { var q = k.split('|'); if (!vs.some(function (x) { return x[0] === q[0]; })) vs.push([q[0], D.maps[k].label]); if (ps.indexOf(q[1]) < 0) ps.push(q[1]); });
+    options($('p-var'), vs, 'wpd'); options($('p-per'), ps.map(function (p) { return [p, p === 'ano' ? 'Ano (meses com peso igual)' : SL[p]]; }), 'ano');
+    $('p-var').onchange = $('p-per').onchange = $('p-fict').onchange = drawMaps; drawMaps();
     seg($('l-site'), [['LPI', 'Porto-Ilha'], ['P0', 'P0']], 'LPI', drawClim); drawClim('LPI');
   }
   function drawMaps() {
-    var k = $('p-var').value + '|' + $('p-per').value + '|';
-    [['m-x', 'EXP03'], ['m-e', 'ERA5']].forEach(function (q) { var m = D.maps[k + q[1]], e = m.extent, mk = ['P0', 'LPI', 'ANM'].map(function (s) { var c = G.sites[s]; return '<circle cx="' + px(c.lon) + '" cy="' + py(c.lat) + '" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.4"/><text ' + lab(s, px(c.lon), py(c.lat), 7) + ' font-size="12" stroke="#fff" stroke-width="3" paint-order="stroke">' + sname(s) + '</text>'; }).join('');
-      $(q[0]).innerHTML = mapSvg(mk, '<image href="' + m.src + '" x="' + px(e[0]) + '" y="' + py(e[3]) + '" width="' + (px(e[1]) - px(e[0])) + '" height="' + (py(e[2]) - py(e[3])) + '" preserveAspectRatio="none"/>', m.label + ', ' + q[1]); });
-    var m = D.maps[k + 'EXP03'], dg = m.vmax < 5 ? 2 : m.vmax < 50 ? 1 : 0;
-    $('p-bar').innerHTML = '<span>' + fmt(m.vmin, dg) + '</span><span class="bar" style="background:linear-gradient(90deg,' + m.stops.join(',') + ')"></span><span>' + fmt(m.vmax, dg) + ' ' + esc(m.unit) + '</span>';
+    var v = $('p-var').value, p = $('p-per').value, k = v + '|' + p + '|', A = D.maps[k + 'EXP03'];
+    [['m-x', 'EXP03'], ['m-e', 'ERA5'], ['m-d', 'DIF']].forEach(function (q) { var m = D.maps[k + q[1]], e = m.extent;
+      function im(src) { return '<image href="' + src + '" x="' + px(e[0]) + '" y="' + py(e[3]) + '" width="' + (px(e[1]) - px(e[0])) + '" height="' + (py(e[2]) - py(e[3])) + '" preserveAspectRatio="none"/>'; }
+      var mk = ['P0', 'LPI', 'ANM'].map(function (s) { var c = G.sites[s]; return '<circle cx="' + px(c.lon) + '" cy="' + py(c.lat) + '" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.4"/><text ' + lab(s, px(c.lon), py(c.lat), 7) + ' font-size="12" stroke="#fff" stroke-width="3" paint-order="stroke">' + sname(s) + '</text>'; }).join('');
+      $(q[0]).innerHTML = mapSvg(mk, im(m.src) + ($('p-fict').checked && q[1] === 'EXP03' ? im(A.src.replace(/[^\/]+$/, 'mar_ficticio.png')) : ''), m.label + ', ' + (q[1] === 'DIF' ? 'EXP03 menos ERA5' : q[1])); });
+    function bar(el, m) { var dg = Math.abs(m.vmax) < 5 ? 2 : Math.abs(m.vmax) < 50 ? 1 : 0; $(el).innerHTML = '<span>' + fmt(m.vmin, dg) + '</span><span class="bar" style="background:linear-gradient(90deg,' + m.stops.join(',') + ')"></span><span>' + fmt(m.vmax, dg) + ' ' + esc(m.unit) + '</span>'; }
+    bar('p-bar', A); bar('p-bard', D.maps[k + 'DIF']);
+    var R = D.bands.filter(function (r) { return r.period === p; }), f = v === 'const' ? 'speed' : v, dg = f === 'wpd' || f === 'cf' ? 0 : 1, sec = [], bd = [];
+    R.forEach(function (r) { if (sec.indexOf(r.sector) < 0) sec.push(r.sector); if (bd.indexOf(r.band_km) < 0) bd.push(r.band_km); });
+    $('p-bands').innerHTML = '<table class="data"><thead><tr><th>' + { wpd: 'WPD (W/m²)', speed: 'Velocidade (m/s)', cf: 'FC ideal (%)', amp: 'Amplitude diurna (m/s)' }[f] + '</th>' + bd.map(function (b) { return '<th>' + b + ' km da costa</th>'; }).join('') + '</tr></thead><tbody>' + sec.map(function (q) { return '<tr><td>' + esc(q) + '</td>' + bd.map(function (b) { var r = one(R, { sector: q, band_km: b }); return '<td>' + (r ? fmt(r[f + '_exp03'], dg) + ' / ' + fmt(r[f + '_era5'], dg) : '—') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
   }
   function drawClim(s) {
     var M = G.months, x = M.map(ml), c = D.clim[s], g = function (j) { return M.map(function (m) { return c[+m.slice(5) - 1][j]; }); }, q = G.sites[s].monthly;

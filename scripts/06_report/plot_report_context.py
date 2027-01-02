@@ -301,7 +301,7 @@ def plot_validation_network(cfg, output: Path) -> None:
         Line2D([0], [0], marker="^", color="none", markerfacecolor="#e76f51",
                markeredgecolor="white", markersize=9, label="INMET automática (10 m)"),
         Line2D([0], [0], marker="o", color="none", markerfacecolor="none",
-               markeredgecolor="black", markersize=8, label="P0 — LiDAR flutuante"),
+               markeredgecolor="black", markersize=8, label="P0 — LiDAR na costa"),
         Line2D([0], [0], marker="s", color="none", markerfacecolor="none",
                markeredgecolor="black", markersize=8, label="LPI — LiDAR fixo"),
     ], loc="lower left", fontsize=8)

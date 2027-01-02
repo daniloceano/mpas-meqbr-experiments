@@ -53,9 +53,12 @@ Neither record has a download script: both were received from their operators.
 description of how each was prepared, and verifies both read back with the
 expected shape and period.
 
-### P0 — floating LiDAR
+### P0 — ground-based LiDAR on the coast
 
-- 2.694107 °S, 42.554807 °W; ~5 km from the modelled coastline.
+- 2.694107 °S, 42.554807 °W; on land, 1.5 km from the beach
+  (Pimenta et al. 2023, doi:10.3390/en16145555; Assireu et al. 2022,
+  doi:10.3390/en15072319). Described here as a floating LiDAR until 2027-01-02;
+  see MEQ-07.2.
 - `data/obs/P0_LIDAR_matrix.mat`, MATLAB v5 struct `L`, 4831 records at 10 min.
 - 2021-11-09 → 2021-12-13, fully inside the `2021` analysis window.
 - 20 heights, 40-260 m. Heights used: 50, 100, 150, 200, and (240+260)/2 for the
@@ -231,7 +234,7 @@ assumes that every source below is already UTC when it is read.
 | ERA5 periods and single months (`data/era5/era5_wind_<period>.nc`, `era5_wind_YYYY-MM.nc`) and site series | UTC | `valid_time:units = "seconds since 1970-01-01"` with no zone (CF default UTC); ERA5 is distributed in UTC by ECMWF. Read without conversion (`src/mpas_meqbr/era5.py:92`). | confirmed |
 | ERA5 1990-2020 archive | UTC (assumed) | Same product family; files were not opened in this audit. Used for monthly statistics, where an hour-level offset is immaterial, except the local-hour ERA5 layer in `scripts/05_exploration/export_interactive_layers.py`, which applies UTC-3 to UTC input. | not verified |
 | LPI fixed LiDAR (`LPI_processed.csv.gz`) | UTC | Raw workbook column `Timestamp (UTC-03)`; converted by `+3 h` in the sibling repo, `scripts/exploratory/preprocess_lpi_lidar.py:114` (`df["time"] = pd.to_datetime(df["time_local"]) + pd.Timedelta(hours=3)`), documented in its `data/README.md:63-64`. Read here without conversion (`src/mpas_meqbr/obs.py:78-84`). A lag check against ERA5 100 m at the site (Oct 2022) peaks at 0 h shift (r = 0.847; +1 h: 0.846; −1 h: 0.789). | confirmed |
-| P0 floating LiDAR (`P0_LIDAR_matrix.mat`) | UTC | Confirmed by the instrument operator (communication to the researcher, 2026-11-13). Struct `L` has no zone field or attribute (fields `mtime`, `press`, …, `Pt_VE8`); the MAT header only records the export date (2022-10-21). Read without conversion (`src/mpas_meqbr/obs.py:52-56`). Start/end-of-interval stamp convention not verified. | confirmed by the operator — see note |
+| P0 LiDAR (`P0_LIDAR_matrix.mat`) | UTC | Confirmed by the instrument operator (communication to the researcher, 2026-11-13). Struct `L` has no zone field or attribute (fields `mtime`, `press`, …, `Pt_VE8`); the MAT header only records the export date (2022-10-21). Read without conversion (`src/mpas_meqbr/obs.py:52-56`). Start/end-of-interval stamp convention not verified. | confirmed by the operator — see note |
 | SODAR P1 (`P1_SODAR.mat`; excluded, `DEC-MEQ-003`) | UTC (inferred) | No zone in the struct `SD` or in the operator's `P1_Sodar_export.ipynb`. Hourly 100 m speed against P0 (UTC), 2021-11-10 → 2021-12-13, n = 771: r = 0.869 at 0 h; −1 h 0.737, +1 h 0.774; −24 h 0.338, +24 h 0.290 (`scripts/06_audit/verify_sodar_p0_overlap.py`). Alignment with P0 resolved to ~1 h. Start/end-of-interval stamp convention not verified. | inferred; not used by the pipeline |
 | INMET / airport stations (NOAA ISD `global-hourly`) | UTC | ISD `DATE` is UTC per the NCEI ISD format documentation; parsed without conversion (`src/mpas_meqbr/obs.py:208`). | documented by the provider; not cross-checked against data here |
 

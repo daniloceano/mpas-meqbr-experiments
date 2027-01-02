@@ -946,7 +946,7 @@ def _enrich_validation(validation: dict | None, media_groups: dict[str, dict]) -
         point["available_periods"] = periods
         point["available_heights_m"] = heights
         point["instrument"] = (
-            "LiDAR flutuante" if point.get("point") == "P0" else
+            "LiDAR na costa" if point.get("point") == "P0" else
             "LiDAR fixo em Porto-Ilha" if point.get("point") == "LPI" else
             "Estação automática INMET, arquivo internacional ISD"
         )
@@ -1181,7 +1181,7 @@ def observation_methods(cfg) -> list[dict]:
     return [
         {
             "site": "P0",
-            "instrument": "LiDAR flutuante",
+            "instrument": "LiDAR na costa",
             "period": "novembro de 2021",
             "native": "registros em intervalos de 10 min; cada bin traz disponibilidade por altura",
             "qc": "disponibilidade ≥80% e velocidade entre 0–40 m s⁻¹",

@@ -37,7 +37,7 @@ MATLAB_EPOCH_OFFSET = 719529   # datenum of 1970-01-01
 
 def read_p0_lidar(path, *, avail_min_percent: float = 80.0,
                   speed_range=(0.0, 40.0)) -> pd.DataFrame:
-    """P0 floating LiDAR (MATLAB struct) -> tidy frame ``[time, height, speed, direction]``.
+    """P0 LiDAR (ground-based, coast) (MATLAB struct) -> tidy frame ``[time, height, speed, direction]``.
 
     QC: per-height ``avail`` (the completeness of that 10-min averaging bin) must
     be at least *avail_min_percent*, and speeds must be inside *speed_range*.

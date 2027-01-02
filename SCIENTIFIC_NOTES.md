@@ -148,7 +148,7 @@ Variables used: `uReconstructZonal/Meridional`, `theta`, `pressure`, `relhum`,
 
 | | **P0** | **LPI** |
 |---|---|---|
-| Instrument | floating LiDAR | fixed LiDAR (Porto-Ilha terminal) |
+| Instrument | ground-based LiDAR on the coast, 1.5 km inland ("floating" until 2027-01-02) | fixed LiDAR (Porto-Ilha terminal) |
 | Position | 2.694 °S, 42.555 °W | 4.879 °S, 37.148 °W |
 | Coverage | 2021-11-09 → 2021-12-13 | 2022-06-23 → 2025-06-06 |
 | Overlaps | `2021` window only | `2022` window only |
