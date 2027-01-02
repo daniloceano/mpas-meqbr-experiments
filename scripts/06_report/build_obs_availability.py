@@ -121,7 +121,7 @@ def read_sodar_tidy(path: Path) -> pd.DataFrame:
     for i, lev in enumerate(levels):
         t = (pd.Timestamp("1970-01-01") + pd.to_timedelta(
             np.asarray(sd["mtime"], float)[i] - obs.MATLAB_EPOCH_OFFSET, unit="D"))
-        t = pd.DatetimeIndex(t).round("min")
+        t = pd.DatetimeIndex(t).round("min") + pd.Timedelta(hours=obs.EOSOLAR_TO_UTC_H)
         s = pd.Series(np.asarray(sd["speed"], float)[i], index=t)
         s = s[~s.index.duplicated(keep="first")]
         s = s[np.isfinite(s) & (s >= 0) & (s <= 40)]

@@ -222,7 +222,7 @@ def main() -> int:
     fr = []
     for i, lev in enumerate(np.asarray(sd["levels"], float)):
         tt = pd.DatetimeIndex(pd.Timestamp("1970-01-01") + pd.to_timedelta(
-            np.asarray(sd["mtime"], float)[i] - obs.MATLAB_EPOCH_OFFSET, unit="D")).round("min")
+            np.asarray(sd["mtime"], float)[i] - obs.MATLAB_EPOCH_OFFSET, unit="D")).round("min") + pd.Timedelta(hours=obs.EOSOLAR_TO_UTC_H)
         fr.append(pd.DataFrame(dict(time=tt, height=lev, direction=np.asarray(sd["dir"], float)[i])))
     dd = pd.concat(fr).drop_duplicates(["time", "height"])
     dd.loc[~dd.direction.between(0, 360), "direction"] = np.nan

@@ -67,10 +67,11 @@ expected shape and period.
   96 314 QC-passed height-records.
 - The met sensor (`temp`/`press`/`humid`) fails after ~140 records and reports
   exact zeros; only the wind channels are read.
-- **Time reference: UTC**, confirmed by the instrument operator (communication
-  to the researcher, 2026-11-13). The file itself carries no zone; `mtime` is
-  read without conversion. Whether a stamp marks the start or the end of its
-  10-min interval is not verified. See section 7.
+- **Time reference: UTC-3** (local time), converted to UTC on reading
+  (`obs.EOSOLAR_TO_UTC_H = 3`) since 2027-01-02. The file carries no zone. It was
+  read as UTC before, following the operator's communication of 2026-11-13; the
+  barometer contradicts that reading. Whether a stamp marks the start or the end
+  of its 10-min interval is not verified. See section 7.
 
 ### LPI — fixed LiDAR, Porto-Ilha terminal
 
@@ -92,9 +93,10 @@ covers only part of both analysis windows. See
 [`DEC-MEQ-003`](../research/MEQ-03-selection-decision.md#registro-de-decisão-dec-meq-003).
 No SODAR data are linked into this repository.
 
-Time reference: **UTC by inference** — no zone is declared in `P1_SODAR.mat` or
-in the operator's notebook, but the hourly 100 m speed correlation with P0
-(UTC) peaks at 0 h lag (resolution ~1 h). Whether a stamp marks the start or the
+Time reference: **UTC-3, same clock as P0** — no zone is declared in
+`P1_SODAR.mat` or in the operator's notebook, but the 100 m speed is in step
+with P0 (10-min lag scan peaks at 0 min in each of four sub-periods), and the P0
+file is in UTC-3 (section 7). Converted to UTC on reading since 2027-01-02. Whether a stamp marks the start or the
 end of its 10-min interval is not verified. Overlap with P0: 2021-11-10 →
 2021-12-13 (771 simultaneous hours at 100 m), checked by
 `scripts/06_audit/verify_sodar_p0_overlap.py`; see section 7.
@@ -225,7 +227,7 @@ Audited 2026-11-13 (read-only; Swell files read in place, nothing modified). The
 pipeline holds every timestamp as a **naive UTC** value: no reader attaches a
 time zone, and `io.validate_time_index` (`src/mpas_meqbr/io.py:44-45`) converts
 any tz-aware index to UTC before dropping the zone. Hourly pairing therefore
-assumes that every source below is already UTC when it is read.
+assumes that every source below is UTC once its reader returns.
 
 | Source | Time reference | Evidence | Status |
 |---|---|---|---|
@@ -234,8 +236,9 @@ assumes that every source below is already UTC when it is read.
 | ERA5 periods and single months (`data/era5/era5_wind_<period>.nc`, `era5_wind_YYYY-MM.nc`) and site series | UTC | `valid_time:units = "seconds since 1970-01-01"` with no zone (CF default UTC); ERA5 is distributed in UTC by ECMWF. Read without conversion (`src/mpas_meqbr/era5.py:92`). | confirmed |
 | ERA5 1990-2020 archive | UTC (assumed) | Same product family; files were not opened in this audit. Used for monthly statistics, where an hour-level offset is immaterial, except the local-hour ERA5 layer in `scripts/05_exploration/export_interactive_layers.py`, which applies UTC-3 to UTC input. | not verified |
 | LPI fixed LiDAR (`LPI_processed.csv.gz`) | UTC | Raw workbook column `Timestamp (UTC-03)`; converted by `+3 h` in the sibling repo, `scripts/exploratory/preprocess_lpi_lidar.py:114` (`df["time"] = pd.to_datetime(df["time_local"]) + pd.Timedelta(hours=3)`), documented in its `data/README.md:63-64`. Read here without conversion (`src/mpas_meqbr/obs.py:78-84`). A lag check against ERA5 100 m at the site (Oct 2022) peaks at 0 h shift (r = 0.847; +1 h: 0.846; −1 h: 0.789). | confirmed |
-| P0 LiDAR (`P0_LIDAR_matrix.mat`) | UTC | Confirmed by the instrument operator (communication to the researcher, 2026-11-13). Struct `L` has no zone field or attribute (fields `mtime`, `press`, …, `Pt_VE8`); the MAT header only records the export date (2022-10-21). Read without conversion (`src/mpas_meqbr/obs.py:52-56`). Start/end-of-interval stamp convention not verified. | confirmed by the operator — see note |
-| SODAR P1 (`P1_SODAR.mat`; excluded, `DEC-MEQ-003`) | UTC (inferred) | No zone in the struct `SD` or in the operator's `P1_Sodar_export.ipynb`. Hourly 100 m speed against P0 (UTC), 2021-11-10 → 2021-12-13, n = 771: r = 0.869 at 0 h; −1 h 0.737, +1 h 0.774; −24 h 0.338, +24 h 0.290 (`scripts/06_audit/verify_sodar_p0_overlap.py`). Alignment with P0 resolved to ~1 h. Start/end-of-interval stamp convention not verified. | inferred; not used by the pipeline |
+| P0 LiDAR (`P0_LIDAR_matrix.mat`) | **UTC-3 in the file**; UTC after reading (+3 h) | Barometer against the EXP03 surface pressure (UTC): r peaks at +3.0 h (0.955; 0.433 at 0 h), one day of valid records. In step with the P1 SODAR. No zone field in struct `L`. Contradicts the operator's communication of 2026-11-13 (UTC). | established by MEQ-07.2; operator to be asked again |
+| P1 LiDAR (`P1_LIDAR_matrix.mat`) | **UTC-3 in the file**; UTC after reading (+3 h) | Barometer against EXP03: r peaks at +3.0 h (0.928; 0.385 at 0 h). Semidiurnal pressure maximum (52 days) at 9.4 h solar if the file is UTC-3, at 6.4 h if it is UTC; five ISD stations with known UTC give 9.5-10.5 h. Warmest hour 12 and coolest 5 in the file clock. | established by MEQ-07.2 |
+| SODAR P1 (`P1_SODAR.mat`) | **UTC-3 in the file**; UTC after reading (+3 h) | No barometer. 10-min lag scan of the 100 m speed (variations shorter than 12 h) against P0, 2021-11-10 to 2021-12-13: peak at 0 min in each of four sub-periods (r 0.63-0.73); at +/-3 h r is negative. After that date: the nocturnal shear collapses at 7.0-8.3 h of the file clock in all five quarters, i.e. 1-2 h after sunrise if UTC-3, before sunrise if UTC (`clock_shear.csv`). | established by MEQ-07.2 |
 | INMET / airport stations (NOAA ISD `global-hourly`) | UTC | ISD `DATE` is UTC per the NCEI ISD format documentation; parsed without conversion (`src/mpas_meqbr/obs.py:208`). | documented by the provider; not cross-checked against data here |
 
 **Local time in the code.** Only diurnal-cycle composites and their phase
@@ -247,12 +250,13 @@ and the animation/cross-section scripts in `scripts/05_exploration/`. These shif
 are applied to observation and model alike after pairing; they do not move the
 pairing itself.
 
-**P0 note — UTC, confirmed by the instrument operator (communication to the
-researcher, 2026-11-13).** The pipeline already read P0 as UTC, so no pairing
-changes. The text below is the earlier assessment, kept as history: the lag
-check against ERA5 was only an indication and is superseded by the operator's
-confirmation. Whether a P0 stamp marks the start or the end of its 10-min
-interval is still not verified.
+**P0 and P1 note — the files are in UTC-3 (MEQ-07.2, 2027-01-02).** Evidence in
+the table above and in `results/resource_maps/meq07_2/clock_tide.csv` and
+`clock_lags.csv` and `clock_shear.csv`, made by `scripts/09_resource_maps/clock_audit.py`. The readers
+now add 3 h. `MEQ_EOSOLAR_TO_UTC_H=0` reproduces the earlier results: the MEQ-03
+and MEQ-04.3 tables come back to within 5e-6. This replaces the reading adopted on
+2026-11-13 from the operator's communication, which should be raised again with
+the operator.
 
 *Earlier assessment (2026-11-13, before the confirmation).* The P0 time zone
 cannot be established from the file or its provenance. A read-only lag check (hourly P0 at 100 m with the same QC

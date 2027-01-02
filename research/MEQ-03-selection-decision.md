@@ -112,6 +112,10 @@ Exclusão do SODAR P1 da reavaliação aberta pela `DEC-MEQ-002`. Entrada no for
 > - **Limitação — controle de qualidade assimétrico:** o P0 entra com `avail ≥ 80` e velocidade entre 0 e 40 m/s; o SODAR, só com descarte de NaN e de timestamps duplicados (sem filtro por `error` nem por faixa).
 > - **Script original temporário:** o r = 0,87 (n = 771) citado acima veio de um script temporário (`/tmp/meqdiag_sodar/b5.py`, 12/11/2026), apagado ao fim do diagnóstico e nunca versionado. A verificação está agora versionada em [`scripts/06_audit/verify_sodar_p0_overlap.py`](../scripts/06_audit/verify_sodar_p0_overlap.py). O script só lê os arquivos, recebe os caminhos como argumentos e imprime na saída padrão, sem gravar nada. Arquivos usados: SODAR MD5 `dfb33de066d7778e3397bdb0da969bb7`; P0 MD5 `2ae6c60b0a72ebc40ab58b34e7c68e0c`.
 
+> **Nota (02/01/2027) — o arquivo do P0 está em UTC−3, não em UTC (MEQ-07.2).** O barômetro do próprio LiDAR só acompanha a pressão da EXP03 com +3 h (r = 0,955; 0,433 sem correção); o do LiDAR P1 dá o mesmo resultado em 52 dias. Isso contraria a informação do operador de 13/11/2026, que deve ser consultado de novo. O SODAR usa o mesmo relógio do P0. Os textos e as decisões acima ficam como foram escritos.
+>
+> **Efeito na seleção (P0, nov/2021; Porto-Ilha não muda).** Com a correção, EXP01, EXP02, EXP03 e EXP04 ficam com RMSE entre 1,85 e 1,91 m/s a 100 m, sem diferença detectável entre a EXP03 e as outras três nas quatro alturas. Antes a EXP03 superava o CTL nas quatro alturas; agora só em 150 e 200 m. Continua superando EXP05 e EXP06 em todas. Nenhum experimento supera a EXP03 no P0, e ela segue com o menor RMSE em Porto-Ilha. O que sustentava a `DEC-MEQ-001` em Porto-Ilha permanece; o apoio do P0 fica mais fraco. Tabelas em `results/tables/p0_clock_utc3/`. Cabe ao pesquisador dizer se a decisão precisa ser revista.
+
 ## Registro de decisão `DEC-MEQ-004`
 
 Tratamento da divergência de `to_hourly` (pendência 1 da `DEC-MEQ-003`) e encerramento da reabertura da MEQ-03. Entrada no formato da seção 7 do [ROADMAP](ROADMAP.md); a `DEC-MEQ-001`, a `DEC-MEQ-002` e a `DEC-MEQ-003` acima não são apagadas nem alteradas.

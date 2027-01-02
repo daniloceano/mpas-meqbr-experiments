@@ -227,6 +227,9 @@ def facts(diag):
         prof={k: V[k]["profile"]["ano"] for k in ("P0_LiDAR", "P1_SODAR", "LPI_LiDAR")},
         dist=L["dist"]["common"], rival=L.get("rival"), share=share, direction={k: V[k]["direction"] for k in V},
         n_era=len(diag["era5_months"]), n_months=len(diag["months"]), missing=diag["era5_missing"])
+    F["mask"] = pd.read_csv(RM / "mask_summary.csv").set_index("item").value
+    t = pd.read_csv(RM / "cells_turned_into_sea.csv")
+    F["fict_box"] = int((t.lon.between(*BBOX[:2]) & t.lat.between(*BBOX[2:])).sum())
     st = s[(s.kind != "profiler") & (s["sample"] == "comum_era5") & (s.group == "independentes")
            & (s.source == "EXP03") & s.skill_vs_era5.notna()]
     F["st_better"] = int((st.skill_vs_era5_lo > 0).sum())
