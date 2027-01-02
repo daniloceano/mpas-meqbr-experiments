@@ -11,6 +11,10 @@ O pré-processador (`src/core_init_atmosphere/mpas_init_atm_static.F`, bloco "CO
 
 Corrigir a máscara melhora o vento em P0 e P1, sobretudo o ciclo diurno, sem piorar Porto-Ilha?
 
+## O que já se sabe (com o relógio corrigido)
+
+Ler a célula de terra vizinha, sem refazer a rodada, já melhora o P1 (20 meses): RMSE de 2,09 para 1,97 m/s e r do ciclo de 0,47 para 0,80. A amplitude diurna continua em metade da medida e o cisalhamento noturno em um terço. A rodada com a máscara corrigida só vale o custo se for além disso; por isso a comparação abaixo também é feita contra a célula de terra vizinha da rodada atual.
+
 ## Correção proposta
 
 Nas células em que o uso do solo é terra e o solo é "água", manter a terra e trocar o solo:
@@ -36,7 +40,7 @@ Células com uso do solo dominante de água continuam como mar. Por esse critér
 
 | Resultado | Leitura |
 |---|---|
-| No P1 a amplitude diurna a 100 m se aproxima da medida **e** o RMSE cai, com IC de 95 % da diferença fora de zero | a máscara explica parte relevante do erro; avaliar refazer a produção ou corrigir a faixa costeira |
+| No P1 a amplitude diurna a 100 m se aproxima da medida **e** o RMSE cai, com IC de 95 % da diferença fora de zero, tanto contra a célula usada como contra a terra vizinha da rodada atual | a máscara explica parte relevante do erro; avaliar refazer a produção ou corrigir a faixa costeira |
 | Muda só a célula local, sem ganho detectável | a máscara é um defeito, mas não a causa principal; investigar camada limite e brisa |
 | Porto-Ilha muda mais que 0,1 m/s na média | o efeito chega ao mar: rever os mapas |
 

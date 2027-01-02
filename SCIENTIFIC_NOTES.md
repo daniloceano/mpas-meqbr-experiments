@@ -236,6 +236,42 @@ In brief:
 
 ## Results and Interpretation
 
+### 2027-01-02 — MEQ-07.2: P0/P1 clock and surface, P1 cell test, production maps — **[PRELIMINARY]**
+
+Full record: [`results/resource_maps/meq07_2/README.md`](results/resource_maps/meq07_2/README.md).
+
+**The P0 and P1 files are in UTC−3, not UTC.** The LiDAR barometers follow the
+model surface pressure only when 3 h are added (r = 0.93 at P1 over 52 days, 0.96
+at P0 over one day; 0.39 and 0.43 without the shift). The semidiurnal pressure
+maximum then falls at 9.4 h solar time, next to the 9.5–10.5 h of five
+stations of known clock (6.4 h if the file were UTC). The P1 SODAR has no barometer; it is in
+step with P0, and its nocturnal shear collapses just after sunrise only if read in
+UTC−3, in all five quarters. Every earlier comparison with P0 or P1 paired each
+observation with the model state 3 h before it.
+
+*Consequence for MEQ-03.* LPI is unchanged. At P0, `EXP01`–`EXP04` come within
+0.06 m s⁻¹ of RMSE at 100 m (1.85–1.91), `EXP03` being the highest of the four by
+a margin that is not detectable. `EXP03` no longer beats `CTL` detectably at 50
+and 100 m (it does at 150 and 200 m). The support for `EXP03` now rests on LPI;
+P0 neither supports nor contradicts it against `EXP01`, `EXP02` and `EXP04`.
+
+**P0 and P1 stand on land** (1.5 and about 5.5 km from the beach) and were
+compared with a cell that is sea only in the model. MPAS preprocessing turns a cell
+into water when its dominant *soil* class is water, whatever the land use: 1,558
+cells of the `EXP03` mesh, 655 of them without a single water pixel at 1 km.
+
+**At P1 the cell matters, and the clock error hid it.** With the nearest land cell
+the 100 m RMSE falls from 2.09 to 1.97 m s⁻¹ (skill 0.11 [0.08, 0.13]), the
+correlation of the mean diurnal curve rises from 0.47 to 0.80, and the deficit
+against ERA5 is no longer detectable (−0.04 [−0.14, 0.04]). What remains is
+physical: half the observed diurnal amplitude (1.0 against 1.9 m s⁻¹) and a third
+of the nocturnal shear exponent (0.09 against 0.30). That pattern is compatible
+with too little nocturnal stability near the ground **[UNCERTAIN]**: there is no
+temperature profile to test it. At P0 the nearest land cell is 5.7 km away and is
+slightly worse.
+
+@@NOTESMAPS@@
+
 ### 2026-11-11 — MEQ-03 selection re-opened with the EOSOLAR P1 SODAR — **[decision record; no new result]**
 
 On 2026-11-11 the researcher decided to re-evaluate the MEQ-03 selection
@@ -634,6 +670,10 @@ a property of this comparison, not of the site.
 
 ## Caveats and Limitations
 
+0. **Entries dated before 2027-01-02 use P0 with a 3 h clock error** and call it
+   an offshore, floating LiDAR. Both are wrong (entry of 2027-01-02). Biases and
+   WPD are almost unaffected; RMSE, correlation and every diurnal statement at P0
+   are. LPI results stand.
 1. **`EXP01_BADSST` and `EXP02_BADSST` are compromised at the sites** (Result 1) and must not
    be quoted as evidence about SST updating or boundary treatment. They are
    superseded by `EXP01` and `EXP02` and are retained only as
