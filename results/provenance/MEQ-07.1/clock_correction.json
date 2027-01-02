@@ -1,0 +1,23 @@
+{
+ "date_utc": "2027-01-02T02:23:09+00:00",
+ "change": "EOSOLAR files (P0 LiDAR, P1 SODAR) read as UTC-3 (+3 h) instead of UTC; only P0/P1 rows replaced",
+ "code_commit": "d7778d0e13bca75505893c9e1a490e1f61b78657",
+ "previous_version_commit": "80249a5",
+ "run_on": "local copy of the Swell inputs; 54 input files match the MD5 in provenance.json, 0 mismatches",
+ "regression": "MEQ_EOSOLAR_TO_UTC_H=0 returns the published scores (max diff 3e-4, float noise), diurnal metrics and curves (identical)",
+ "outputs_md5": {
+  "anm_diurnal_metrics.csv": "64c730a431042ac9a165bb9959df9ae7",
+  "anm_scores.csv": "bd53be279121d65c6d2785ebf6b1ae3c",
+  "check_nov2021_vs_60x90.csv": "3c304cee24072efd6b9f41a1fe7788fe",
+  "diurnal_curves.csv": "271f52cd562ca7b0fad21226a5c78f87",
+  "diurnal_metrics.csv": "51f7b1f0366f31011422181bca41f0ae",
+  "exp03_hours_per_month.csv": "4b3dd07d7bfd6bc41c523511fc3b8592",
+  "exp03_level_heights.csv": "0eae064bd362bb72c353be86011c507f",
+  "exp03_site_series.csv.gz": "d3656d40be7d55bfc98865f8c5968ae4",
+  "hours_per_month.csv": "8a7ab06f42a559d00e96c4aa0cb5bd8e",
+  "scores.csv": "5b4f5d6415237dca910a858a2c647bd1",
+  "scores_day_bootstrap.csv": "72e5e4201e646688e42cd5606a12fc7b",
+  "scores_monthly.csv": "b3b2cf18b0e55686158d9c4a8c57a379",
+  "site_diagnostics.json": "516910b05722dcaecec53e28ed0f2027"
+ }
+}
