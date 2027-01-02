@@ -1,0 +1,502 @@
+{
+ "generated_utc": "2027-01-02T12:17Z",
+ "sim_now": "2023-09-29T22:06Z",
+ "sim_days": 708.9211805555556,
+ "block_started": true,
+ "prod_start": "2026-12-29T05:56Z",
+ "rate_mean": 21.32333543103532,
+ "rate_24h": 22.087847222222223,
+ "rate_6h": 21.518055555555556,
+ "rate_step": 22.34711778048426,
+ "s_per_step": 1.342455,
+ "bins6": [
+  {
+   "t": "2026-12-29T08:56Z",
+   "rate": 23.166666666666668
+  },
+  {
+   "t": "2026-12-29T14:56Z",
+   "rate": 21.833333333333332
+  },
+  {
+   "t": "2026-12-29T20:56Z",
+   "rate": 21.0
+  },
+  {
+   "t": "2026-12-30T02:56Z",
+   "rate": 17.833333333333332
+  },
+  {
+   "t": "2026-12-30T08:56Z",
+   "rate": 22.0
+  },
+  {
+   "t": "2026-12-30T14:56Z",
+   "rate": 20.333333333333332
+  },
+  {
+   "t": "2026-12-30T20:56Z",
+   "rate": 20.333333333333332
+  },
+  {
+   "t": "2026-12-31T02:56Z",
+   "rate": 21.333333333333332
+  },
+  {
+   "t": "2026-12-31T08:56Z",
+   "rate": 21.5
+  },
+  {
+   "t": "2026-12-31T14:56Z",
+   "rate": 21.166666666666668
+  },
+  {
+   "t": "2026-12-31T20:56Z",
+   "rate": 21.166666666666668
+  },
+  {
+   "t": "2027-01-01T02:56Z",
+   "rate": 21.166666666666668
+  },
+  {
+   "t": "2027-01-01T08:56Z",
+   "rate": 21.333333333333332
+  },
+  {
+   "t": "2027-01-01T14:56Z",
+   "rate": 21.666666666666668
+  },
+  {
+   "t": "2027-01-01T20:56Z",
+   "rate": 23.666666666666668
+  },
+  {
+   "t": "2027-01-02T02:56Z",
+   "rate": 21.5
+  },
+  {
+   "t": "2027-01-02T08:56Z",
+   "rate": 21.5
+  }
+ ],
+ "rate_median6": 21.333333333333332,
+ "n_restarts": 708,
+ "last_restart": "2023-09-29T00:00Z",
+ "last_restart_written": "2027-01-02T11:15Z",
+ "lbc_ready_until": "2023-12-01T00:00Z",
+ "lbc_months_ready": 26,
+ "lbc_months_total": 26,
+ "lbc_failed": [],
+ "era5_until": "2023-12-01T00:00Z",
+ "era5_n": 3085,
+ "era5_last_log": "[2026-12-30T22:44:23Z] END intermediates=613/613",
+ "era5_rate": 10.083333333333334,
+ "lbc_slack_days": 62.07881944444444,
+ "rate_used": 22.087847222222223,
+ "rate_used_src": "24 h",
+ "decisions": [
+  {
+   "label": "2023-06-30",
+   "target": "2023-07-01T00:00Z",
+   "authorized": true,
+   "status": "alcançado em 24/12/2026 (MEQ-06.7)",
+   "sim_days_total": 618.0,
+   "sim_days_left": 0.0,
+   "pct": 100.0,
+   "machine_days_left": 0.0,
+   "eta_rate": "2027-01-02T12:17Z",
+   "eta_data": null,
+   "eta": "2027-01-02T12:17Z",
+   "eta_limited_by": "vazão",
+   "data_note": "",
+   "disk_used_tb": 5.506406816456,
+   "disk_free_tb_at": 130.851052781568
+  },
+  {
+   "label": "2023-11-30",
+   "target": "2023-12-01T00:00Z",
+   "authorized": true,
+   "status": "autorizado (MEQ-06.10, DEC-MEQ-007); parada obrigatória",
+   "sim_days_total": 771.0,
+   "sim_days_left": 62.07881944444444,
+   "pct": 91.94827244559735,
+   "machine_days_left": 2.810541870372408,
+   "eta_rate": "2027-01-05T07:44Z",
+   "eta_data": null,
+   "eta": "2027-01-05T07:44Z",
+   "eta_limited_by": "vazão",
+   "data_note": "",
+   "disk_used_tb": 5.980561498042289,
+   "disk_free_tb_at": 130.37689809998173
+  },
+  {
+   "label": "2025-01-31",
+   "target": "2025-02-01T00:00Z",
+   "authorized": false,
+   "status": "projeção; pressupõe ERA5 e autorização a tempo",
+   "sim_days_total": 1199.0,
+   "sim_days_left": 490.07881944444443,
+   "pct": 59.126036743582624,
+   "machine_days_left": 22.187713203276058,
+   "eta_rate": "2027-01-24T16:47Z",
+   "eta_data": null,
+   "eta": "2027-01-24T16:47Z",
+   "eta_limited_by": "vazão",
+   "data_note": "",
+   "disk_used_tb": 9.249602461370289,
+   "disk_free_tb_at": 127.10785713665372
+  }
+ ],
+ "active": 1,
+ "legs": [
+  {
+   "tag": "2021-10",
+   "sim_start": "2021-10-21T00:00Z",
+   "sim_end": "2021-11-01T00:00Z",
+   "start": "2026-11-22T13:14Z",
+   "done": "2026-11-23T07:14Z",
+   "attempts": 1,
+   "waits": 0,
+   "dur_h": 18.0,
+   "rate": 14.666666666666666,
+   "state": "concluído"
+  },
+  {
+   "tag": "2021-11",
+   "sim_start": "2021-11-01T00:00Z",
+   "sim_end": "2021-12-01T00:00Z",
+   "start": "2026-11-23T07:20Z",
+   "done": "2026-11-25T03:40Z",
+   "attempts": 1,
+   "waits": 0,
+   "dur_h": 44.33611111111111,
+   "rate": 16.23958398596579,
+   "state": "concluído"
+  },
+  {
+   "tag": "2021-12",
+   "sim_start": "2021-12-01T00:00Z",
+   "sim_end": "2022-01-01T00:00Z",
+   "start": "2026-11-25T03:40Z",
+   "done": "2026-11-26T18:13Z",
+   "attempts": 1,
+   "waits": 0,
+   "dur_h": 38.56027777777778,
+   "rate": 19.294466816023974,
+   "state": "concluído"
+  },
+  {
+   "tag": "2022-01",
+   "sim_start": "2022-01-01T00:00Z",
+   "sim_end": "2022-02-01T00:00Z",
+   "start": "2026-11-26T18:13Z",
+   "done": "2026-11-28T07:28Z",
+   "attempts": 1,
+   "waits": 0,
+   "dur_h": 37.235277777777775,
+   "rate": 19.981051422262343,
+   "state": "concluído"
+  },
+  {
+   "tag": "2022-02",
+   "sim_start": "2022-02-01T00:00Z",
+   "sim_end": "2022-03-01T00:00Z",
+   "start": "2026-11-28T07:28Z",
+   "done": "2026-11-29T17:33Z",
+   "attempts": 1,
+   "waits": 0,
+   "dur_h": 34.085,
+   "rate": 19.715417339005427,
+   "state": "concluído"
+  },
+  {
+   "tag": "2022-03",
+   "sim_start": "2022-03-01T00:00Z",
+   "sim_end": "2022-04-01T00:00Z",
+   "start": "2026-11-29T17:33Z",
+   "done": "2026-12-01T04:37Z",
+   "attempts": 1,
+   "waits": 0,
+   "dur_h": 35.06861111111111,
+   "rate": 21.215553636918106,
+   "state": "concluído"
+  },
+  {
+   "tag": "2022-04",
+   "sim_start": "2022-04-01T00:00Z",
+   "sim_end": "2022-05-01T00:00Z",
+   "start": "2026-12-01T04:37Z",
+   "done": "2026-12-02T13:29Z",
+   "attempts": 1,
+   "waits": 0,
+   "dur_h": 32.86833333333333,
+   "rate": 21.905582881192636,
+   "state": "concluído"
+  },
+  {
+   "tag": "2022-05",
+   "sim_start": "2022-05-01T00:00Z",
+   "sim_end": "2022-06-01T00:00Z",
+   "start": "2026-12-02T13:29Z",
+   "done": "2026-12-03T23:30Z",
+   "attempts": 1,
+   "waits": 0,
+   "dur_h": 34.01833333333333,
+   "rate": 21.87055999216109,
+   "state": "concluído"
+  },
+  {
+   "tag": "2022-06",
+   "sim_start": "2022-06-01T00:00Z",
+   "sim_end": "2022-07-01T00:00Z",
+   "start": "2026-12-03T23:30Z",
+   "done": "2026-12-05T14:37Z",
+   "attempts": 1,
+   "waits": 0,
+   "dur_h": 39.11888888888889,
+   "rate": 18.40543073820547,
+   "state": "concluído"
+  },
+  {
+   "tag": "2022-07",
+   "sim_start": "2022-07-01T00:00Z",
+   "sim_end": "2022-08-01T00:00Z",
+   "start": "2026-12-05T14:37Z",
+   "done": "2026-12-07T20:55Z",
+   "attempts": 1,
+   "waits": 0,
+   "dur_h": 54.30416666666667,
+   "rate": 13.700606153610067,
+   "state": "concluído"
+  },
+  {
+   "tag": "2022-08",
+   "sim_start": "2022-08-01T00:00Z",
+   "sim_end": "2022-09-01T00:00Z",
+   "start": "2026-12-07T20:55Z",
+   "done": "2026-12-09T13:18Z",
+   "attempts": 1,
+   "waits": 0,
+   "dur_h": 40.369166666666665,
+   "rate": 18.42990731375018,
+   "state": "concluído"
+  },
+  {
+   "tag": "2022-09",
+   "sim_start": "2022-09-01T00:00Z",
+   "sim_end": "2022-10-01T00:00Z",
+   "start": "2026-12-09T13:18Z",
+   "done": "2026-12-11T01:27Z",
+   "attempts": 1,
+   "waits": 0,
+   "dur_h": 36.151944444444446,
+   "rate": 19.915941204945177,
+   "state": "concluído"
+  },
+  {
+   "tag": "2022-10",
+   "sim_start": "2022-10-01T00:00Z",
+   "sim_end": "2022-11-01T00:00Z",
+   "start": "2026-12-11T01:27Z",
+   "done": "2026-12-12T14:32Z",
+   "attempts": 2,
+   "waits": 0,
+   "dur_h": 37.09361111111111,
+   "rate": 20.05736237896613,
+   "state": "concluído"
+  },
+  {
+   "tag": "2022-11",
+   "sim_start": "2022-11-01T00:00Z",
+   "sim_end": "2022-12-01T00:00Z",
+   "start": "2026-12-12T14:32Z",
+   "done": "2026-12-14T00:16Z",
+   "attempts": 1,
+   "waits": 0,
+   "dur_h": 33.735,
+   "rate": 21.342819030680303,
+   "state": "concluído"
+  },
+  {
+   "tag": "2022-12",
+   "sim_start": "2022-12-01T00:00Z",
+   "sim_end": "2023-01-01T00:00Z",
+   "start": "2026-12-14T00:16Z",
+   "done": "2026-12-15T14:13Z",
+   "attempts": 1,
+   "waits": 0,
+   "dur_h": 37.93611111111111,
+   "rate": 19.611920626784798,
+   "state": "concluído"
+  },
+  {
+   "tag": "2023-01",
+   "sim_start": "2023-01-01T00:00Z",
+   "sim_end": "2023-02-01T00:00Z",
+   "start": "2026-12-15T14:13Z",
+   "done": "2026-12-17T00:39Z",
+   "attempts": 1,
+   "waits": 0,
+   "dur_h": 34.43555555555555,
+   "rate": 21.60557563242127,
+   "state": "concluído"
+  },
+  {
+   "tag": "2023-02",
+   "sim_start": "2023-02-01T00:00Z",
+   "sim_end": "2023-03-01T00:00Z",
+   "start": "2026-12-17T00:39Z",
+   "done": "2026-12-18T07:20Z",
+   "attempts": 1,
+   "waits": 0,
+   "dur_h": 30.685277777777777,
+   "rate": 21.899752867372158,
+   "state": "concluído"
+  },
+  {
+   "tag": "2023-03",
+   "sim_start": "2023-03-01T00:00Z",
+   "sim_end": "2023-04-01T00:00Z",
+   "start": "2026-12-18T07:20Z",
+   "done": "2026-12-19T17:55Z",
+   "attempts": 1,
+   "waits": 0,
+   "dur_h": 34.58555555555556,
+   "rate": 21.511870723166382,
+   "state": "concluído"
+  },
+  {
+   "tag": "2023-04",
+   "sim_start": "2023-04-01T00:00Z",
+   "sim_end": "2023-05-01T00:00Z",
+   "start": "2026-12-19T17:55Z",
+   "done": "2026-12-21T02:38Z",
+   "attempts": 1,
+   "waits": 0,
+   "dur_h": 32.71861111111111,
+   "rate": 22.00582407226604,
+   "state": "concluído"
+  },
+  {
+   "tag": "2023-05",
+   "sim_start": "2023-05-01T00:00Z",
+   "sim_end": "2023-06-01T00:00Z",
+   "start": "2026-12-21T02:38Z",
+   "done": "2026-12-22T18:48Z",
+   "attempts": 1,
+   "waits": 0,
+   "dur_h": 40.16916666666667,
+   "rate": 18.521668775802333,
+   "state": "concluído"
+  },
+  {
+   "tag": "2023-06",
+   "sim_start": "2023-06-01T00:00Z",
+   "sim_end": "2023-07-01T00:00Z",
+   "start": "2026-12-22T18:48Z",
+   "done": "2026-12-24T05:43Z",
+   "attempts": 1,
+   "waits": 0,
+   "dur_h": 34.91972222222222,
+   "rate": 20.618720716564184,
+   "state": "concluído"
+  },
+  {
+   "tag": "2023-07",
+   "sim_start": "2023-07-01T00:00Z",
+   "sim_end": "2023-08-01T00:00Z",
+   "start": "2026-12-29T05:56Z",
+   "done": "2026-12-30T17:19Z",
+   "attempts": 1,
+   "waits": 5,
+   "dur_h": 35.37888888888889,
+   "rate": 21.029490279827897,
+   "state": "concluído"
+  },
+  {
+   "tag": "2023-08",
+   "sim_start": "2023-08-01T00:00Z",
+   "sim_end": "2023-09-01T00:00Z",
+   "start": "2026-12-30T17:19Z",
+   "done": "2027-01-01T04:33Z",
+   "attempts": 1,
+   "waits": 0,
+   "dur_h": 35.23583333333333,
+   "rate": 21.11486885982546,
+   "state": "concluído"
+  },
+  {
+   "tag": "2023-09",
+   "sim_start": "2023-09-01T00:00Z",
+   "sim_end": "2023-10-01T00:00Z",
+   "start": "2027-01-01T04:33Z",
+   "done": null,
+   "attempts": 1,
+   "waits": 0,
+   "dur_h": 31.717620593055557,
+   "rate": 21.883997612522847,
+   "state": "em execução"
+  }
+ ],
+ "alerts": [
+  {
+   "code": "carga",
+   "msg": "carga 100.0 > 95",
+   "when": "2027-01-02T12:17Z",
+   "evidence": "/proc/loadavg = 100.00 100.01 100.00; nproc = 112"
+  }
+ ],
+ "load": [
+  100.0,
+  100.01,
+  100.0
+ ],
+ "nproc": 112,
+ "n_model_threads": 270,
+ "disk_free_tb": 130.851052781568,
+ "disk_total_tb": 199.202097184768,
+ "used_prod_tb": 5.506406816456,
+ "reached_stop": false,
+ "last_driver": [
+  "[2027-01-01T04:33Z] DONE 2023-08",
+  "[2027-01-01T04:33Z] STATUS sim=2023-09-01_00 last_restart=2023-09-01_00.00.00 load=56.30 92.22 100.93 disk_free=120T run_size=4.3T",
+  "[2027-01-01T04:33Z] START 2023-09 attempt=0 start=2023-09-01_00:00:00 duration=30_00:00:00 do_restart=true load=56.30 92.22 100.93",
+  "[2027-01-01T10:34Z] STATUS sim=2023-09-06_08 last_restart=2023-09-06_00.00.00 load=104.20 104.98 104.70 disk_free=120T run_size=4.4T",
+  "[2027-01-01T16:34Z] STATUS sim=2023-09-11_16 last_restart=2023-09-11_00.00.00 load=93.61 93.90 94.39 disk_free=120T run_size=4.4T",
+  "[2027-01-01T22:34Z] STATUS sim=2023-09-17_12 last_restart=2023-09-17_00.00.00 load=91.00 90.94 90.74 disk_free=120T run_size=4.4T",
+  "[2027-01-02T04:34Z] STATUS sim=2023-09-23_01 last_restart=2023-09-23_00.00.00 load=100.12 100.05 100.01 disk_free=120T run_size=4.5T",
+  "[2027-01-02T10:34Z] STATUS sim=2023-09-28_09 last_restart=2023-09-28_00.00.00 load=100.00 100.00 100.00 disk_free=120T run_size=4.5T"
+ ],
+ "cpu_other_users": {
+  "fpimenta": {
+   "pcpu": 999.9,
+   "cores_in_prod": [],
+   "cores_free": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    50,
+    51,
+    52,
+    53,
+    54
+   ]
+  }
+ },
+ "got": [
+  "history horários: 17015 arquivos (nome e mtime)",
+  "restarts: 708",
+  "log.atmosphere.0000.out (último passo, s/passo)",
+  "production.log: 223 linhas com carimbo",
+  "production_block2.log: 33 linhas com carimbo",
+  "manifestos LBC: 26",
+  "ERA5 intermediários prontos: 3085",
+  "df e tamanho do diretório da produção",
+  "CPU instantânea por thread (5 s, /proc/*/task/*/stat): 1409 threads"
+ ],
+ "missing": [],
+ "script_blob_sha": "56a76ef4dfc43c1ecb8ce7d25c94790349d85b9d",
+ "runtime_s": 5.84
+}
