@@ -1,6 +1,7 @@
 # MEQ-07.2 — relógio, máscara terra–mar, teste de células no P1 e mapas da produção
 
-Usa a produção da EXP03 (MEQ-06.10) só para leitura: 14.568 arquivos `history`, 2021-11-01 00 a 2023-06-30 23 UTC. Resultados preliminares, sem conclusão científica aprovada. A situação da MEQ-07 não muda.
+Usa a produção da EXP03 (MEQ-06.10) só para leitura: 13.104 arquivos `history`, 2021-11-01 00 a 2023-04-30 23 UTC (18 meses).
+A leitura parou antes de mai–jun/2023 por regra de segurança: ver "Parada da leitura". Resultados preliminares, sem conclusão científica aprovada. A situação da MEQ-07 não muda.
 
 ## O que foi encontrado
 
@@ -8,7 +9,7 @@ Usa a produção da EXP03 (MEQ-06.10) só para leitura: 14.568 arquivos `history
 2. **P0 e P1 estão em terra**, a 1,5 km e a cerca de 5,5 km da praia (doi:10.3390/en16145555, doi:10.3390/en15072319). O projeto descrevia o P0 como LiDAR flutuante. Era só texto: não entrava em cálculo.
 3. **A célula usada nos dois é mar fictício.** O pré-processador do MPAS troca terra por mar onde o mapa de solos diz "água".
 4. **No P1, ler a célula de terra vizinha melhora a EXP03**, mas não resolve a amplitude diurna nem o cisalhamento noturno.
-5. **Mapas dos 20 meses** para o recurso na margem, com o ERA5 nas mesmas horas.
+5. **Mapas de 18 meses** (todos os meses do calendário) para o recurso na margem, com o ERA5 nas mesmas horas.
 
 ## 1. Relógio (`clock_tide.csv`, `clock_lags.csv`, `clock_shear.csv`)
 
@@ -62,15 +63,41 @@ O teste troca a célula lida. Não mostra o que aconteceria se a máscara fosse 
 
 ## 4. Mapas
 
-@@MAPS@@
+| Distância da terra | WPD EXP03 (W/m²) | WPD ERA5 | Diferença | Velocidade EXP03 / ERA5 (m/s) |
+|---|---:|---:|---:|---:|
+| 0–20 km | 407 | 276 | +47 % | 7,8 / 6,9 |
+| 20–50 km | 444 | 370 | +20 % | 8,1 / 7,8 |
+| 50–100 km | 417 | 388 | +7 % | 7,9 / 7,9 |
+| 100–200 km | 357 | 361 | −1 % | 7,5 / 7,7 |
 
-Método: somas por hora do dia em cada célula (`accumulate_domain_wind.py`), vento interpolado linearmente a 100 m acima do solo. Cada mês do calendário pesa igual; novembro a junho são a média de dois anos e julho a outubro vêm só de 2022. WPD com ρ = 1,225 kg/m³. Fator de capacidade com curva idealizada de 15 MW, sem perdas nem esteiras. Distância da costa: até o centro da célula de terra mais próxima, contando o mar fictício como terra.
+Todos os setores e estações em `sea_band_statistics.csv`.
+
+- **Setores (20–50 km):** de 247 W/m² em PA–MA a 658 W/m² no norte do RN.
+- **Perto da costa a medição apoia a EXP03.** Porto-Ilha fica a 4,9 km da terra; ali o viés de WPD é −9 % na EXP03 e −45 % no ERA5 (MEQ-07.1). Além de 20 km não há medição validada a 100 m.
+- **A concordância em mar aberto é uma compensação entre estações:** a 100–200 km a diferença é −25 % em DJF, −21 % em MAM, +8 % em JJA e +9 % em SON.
+- **Costa com mar fictício (`mask_effect_coast.csv`):** até 8 km do mar real, a terra que virou mar tem 7,1 m/s a 100 m, contra 6,6 na terra mantida (6,1 contra 4,2 a 10 m). É uma associação espacial, não o efeito de corrigir a máscara. Essas células não entram nas médias no mar.
+- **Conferência:** velocidade e WPD em Porto-Ilha, P0 e ANM-1 são iguais às calculadas a partir das séries dos sítios, extraídas por outro programa.
+
+Método: somas por hora do dia em cada célula (`accumulate_domain_wind.py`), vento interpolado linearmente a 100 m acima do solo. Cada mês do calendário pesa igual; novembro a abril são a média de dois anos e maio a outubro vêm só de 2022. WPD com ρ = 1,225 kg/m³. Fator de capacidade com curva idealizada de 15 MW, sem perdas nem esteiras. Distância da costa: até o centro da célula de terra mais próxima, contando o mar fictício como terra.
+
+## Parada da leitura
+
+A passada pelos arquivos parava se a produção caísse mais de 5 % em relação às 3 h anteriores ao início. Em 02/01/2027 a produção foi de 70 para 66 arquivos por 3 h, também depois de 10 min de pausa, e a leitura parou com 13.680 dos 14.568 arquivos lidos.
+
+| Produção | Arquivos por 3 h | Mediana por arquivo |
+|---|---:|---:|
+| 24 h antes | 66,2 | 166 s |
+| 3 h antes (a referência) | 70,0 | 152 s |
+| Durante a leitura | 63,1 | 170 s |
+
+A referência coincidiu com as 3 h mais rápidas dos dias anteriores, e nos 12 arquivos seguintes à parada o ritmo continuou o mesmo (mediana de 171 s). Não há indício de que a leitura tenha causado a queda, mas a regra foi mantida e maio e junho de 2023 não foram relidos. O teste do P1 não depende deles: o SODAR termina em out/2022.
 
 ## Limites
 
 - Os mapas não têm correção de viés. A EXP03 só foi validada no mar em Porto-Ilha.
-- Vinte meses não são climatologia, e julho a outubro têm um ano só.
+- Dezoito meses não são climatologia, e maio a outubro têm um ano só.
 - O fuso vem dos dados, não de um documento do operador.
+- Maio e junho de 2023 não entram nos mapas; entram nas séries dos sítios (MEQ-07.1).
 - No P0 o barômetro só funcionou por um dia; o resto do registro se apoia na sincronia com o SODAR.
 - Sem correção para comparações múltiplas.
 
@@ -81,7 +108,7 @@ scripts/09_resource_maps/accumulate_domain_wind.py   # Swell, 1 processo; para s
 scripts/09_resource_maps/mask_audit.py               # Swell
 scripts/09_resource_maps/clock_audit.py
 scripts/09_resource_maps/p1_representativity.py
-scripts/09_resource_maps/build_resource_maps.py
+scripts/09_resource_maps/build_resource_maps.py --last 2023-04
 scripts/09_resource_maps/export_local_geometry.py
 scripts/09_resource_maps/fetch_results.sh <host> <maps> <p1> <mask> <clock>
 scripts/06_report/build_meq07_dashboard.py

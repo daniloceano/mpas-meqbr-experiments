@@ -1,0 +1,11 @@
+item,value
+cells,102968.0
+sea_in_mesh,60634.0
+land_in_mesh,42334.0
+sea_in_mesh_land_in_source,1558.0
+of_these_without_any_water_pixel,655.0
+of_these_with_dominant_land_class,1218.0
+of_these_with_dominant_soil_water,1361.0
+area_km2_sea_in_mesh_land_in_source,63118.25408
+land_in_mesh_sea_in_source,3.0
+median_pixels_per_cell,26.0

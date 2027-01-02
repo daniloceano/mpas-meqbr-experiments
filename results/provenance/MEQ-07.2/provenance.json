@@ -1,0 +1,73 @@
+{
+ "date_utc": "2027-01-02T03:28:34+00:00",
+ "production": {
+  "run": "EXP03, mesh meqbr_05km_oval_meq02a, MEQ-06.10 (block 2 running)",
+  "files_read": 13680,
+  "files_used": 13104,
+  "first": "2021-11-01 00 UTC",
+  "last_used": "2023-04-30 23 UTC",
+  "stop": "3 h rate fell from 70 to 66 files (rule: 5 %), confirmed after a 10 min wait; not resumed"
+ },
+ "production_rate": {
+  "median_s_per_file": {
+   "before_24h": 165.6,
+   "before_3h": 152.1,
+   "during": 170.3,
+   "after_12_files": 171.2
+  }
+ },
+ "processing": {
+  "accumulation": "Swell, 1 process, nice 19, ionice idle",
+  "maps_and_cells": "local copy of the monthly sums, 19 of 19 files match by MD5"
+ },
+ "check": "LPI, P0 and ANM-1 mean speed and WPD equal those computed from exp03_site_series.csv.gz (independent extraction)",
+ "era5": "hourly 10/100 m winds, provenance in ../MEQ-07.1/",
+ "monthly_sums_md5": {
+  "maps_2021-11.npz": "fcc864a835ea12be5feffd58960f4d0f",
+  "maps_2021-12.npz": "e261a24d5d4e383271801a16777dd4d0",
+  "maps_2022-01.npz": "8b12f8db74dff459e3e6c2a349a4260b",
+  "maps_2022-02.npz": "99ea2d21fcc18c25dcf091fca202e9ae",
+  "maps_2022-03.npz": "e2cccbb959406d0edb05cfcfd7093af5",
+  "maps_2022-04.npz": "462b9bb9cc529110701321682a058025",
+  "maps_2022-05.npz": "25ba5983e6f5bfcfc25e2c79bc363275",
+  "maps_2022-06.npz": "769e5a23ca10e21c7f31b99d49c6f037",
+  "maps_2022-07.npz": "2566bfcd40a534f6b36fa026485750ff",
+  "maps_2022-08.npz": "a830d0e786692962f3d455e088fc035c",
+  "maps_2022-09.npz": "c8e88c64c47a2fcc7fa9555c8a49e6b1",
+  "maps_2022-10.npz": "08a231026bc3cf90af3d11808c764a04",
+  "maps_2022-11.npz": "c74ce551c49d0645fddd1c130516c7c1",
+  "maps_2022-12.npz": "045f59cab4562f2ef2dd69760129e47b",
+  "maps_2023-01.npz": "7d6077cd1adbb51caa98e32ae8ba8d69",
+  "maps_2023-02.npz": "d301a7c1368c1a4c3bc322848f164d45",
+  "maps_2023-03.npz": "512b0c8d78338b776d9faa272f319ba3",
+  "maps_2023-04.npz": "2583bbafd28fdb8f4314cc372c19bae5",
+  "mesh.npz": "a4740c5ce2d7c8c1c1599dc35e802be7"
+ },
+ "scripts_md5": {
+  "scripts/09_resource_maps/accumulate_domain_wind.py": "80ac1656bc2b602a2ebc23ee81b80491",
+  "scripts/09_resource_maps/build_resource_maps.py": "3f7643ce3235fbdff2064eefb17b77db",
+  "scripts/09_resource_maps/clock_audit.py": "fc52595799949a2294db2246e139d939",
+  "scripts/09_resource_maps/export_local_geometry.py": "89dc027373dbabb2771104fae702d335",
+  "scripts/09_resource_maps/fetch_results.sh": "3f78dcd6f83793bb9e7dfda8b988a3e5",
+  "scripts/09_resource_maps/mask_audit.py": "19889eddd590c76ea0e92edd11cb3de3",
+  "scripts/09_resource_maps/p1_representativity.py": "a4e432f5fe44586f37ef5bde5ec88cb4"
+ },
+ "outputs_md5": {
+  "results/resource_maps/meq07_2/cell_cycles.csv": "31a6de7db108673809396bfb23b5d29d",
+  "results/resource_maps/meq07_2/cell_scores.csv": "015483db7b1f2e396f48d5ddd4bf1e78",
+  "results/resource_maps/meq07_2/cell_shear.csv": "4e5426656c4a0a4553d00d61731e6a53",
+  "results/resource_maps/meq07_2/cells.csv": "b43774cfc0d0cff490df0b49f2b58f25",
+  "results/resource_maps/meq07_2/cells_turned_into_sea.csv": "648137df5ddc63f8e9f7793d44b4a4f5",
+  "results/resource_maps/meq07_2/clock_lags.csv": "498882635ac485dc0746dd208b8bfffa",
+  "results/resource_maps/meq07_2/clock_shear.csv": "36be98a9b74419eea2b3f576233cc042",
+  "results/resource_maps/meq07_2/clock_tide.csv": "73fa24a77343765fbd15acb9688a8cda",
+  "results/resource_maps/meq07_2/layers.json": "11c9db93b3c4718f3b1eca39176bf401",
+  "results/resource_maps/meq07_2/local_geometry.json": "d3d9886f3c2ba460941c8a94ab50ea1f",
+  "results/resource_maps/meq07_2/mask_effect_coast.csv": "09f5d439f175c2d5330dad010889bbf6",
+  "results/resource_maps/meq07_2/mask_summary.csv": "313dd875e9969c0215d560483f83fe45",
+  "results/resource_maps/meq07_2/months.csv": "ca27a034bc8a4767fe384192c4d0f514",
+  "results/resource_maps/meq07_2/point_values.csv": "98bbd38d7199d0a4e10f931365c3a426",
+  "results/resource_maps/meq07_2/sea_band_statistics.csv": "e4c62be151b7a9b5e936cc3ecca182c8",
+  "results/resource_maps/meq07_2/site_surface.csv": "500cd9fef42e4e92da97299e5ed88bf2"
+ }
+}

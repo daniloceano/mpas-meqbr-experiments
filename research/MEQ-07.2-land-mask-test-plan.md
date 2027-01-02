@@ -13,7 +13,7 @@ Corrigir a máscara melhora o vento em P0 e P1, sobretudo o ciclo diurno, sem pi
 
 ## O que já se sabe (com o relógio corrigido)
 
-Ler a célula de terra vizinha, sem refazer a rodada, já melhora o P1 (20 meses): RMSE de 2,09 para 1,97 m/s e r do ciclo de 0,47 para 0,80. A amplitude diurna continua em metade da medida e o cisalhamento noturno em um terço. A rodada com a máscara corrigida só vale o custo se for além disso; por isso a comparação abaixo também é feita contra a célula de terra vizinha da rodada atual.
+Ler a célula de terra vizinha, sem refazer a rodada, já melhora o P1 (SODAR, dez/2021 a set/2022): RMSE de 2,09 para 1,97 m/s e r do ciclo de 0,47 para 0,80. A amplitude diurna continua em metade da medida e o cisalhamento noturno em um terço. A rodada com a máscara corrigida só vale o custo se for além disso; por isso a comparação abaixo também é feita contra a célula de terra vizinha da rodada atual.
 
 ## Correção proposta
 

@@ -25,7 +25,7 @@ python scripts/06_report/build_meq07_dashboard.py
 | Andamento da rodada | branch `monitor` |
 | Cobertura das observações | `results/obs_availability/` |
 | Climatologia do ERA5 1990–2020 | `results/tables/era5_climatology_sites.csv` |
-| Mapas dos 20 meses, célula a célula no P0/P1, máscara terra–mar e relógio | `results/resource_maps/meq07_2/` e `results/report/assets/interactive/meq07_2/` |
+| Mapas de nov/2021 a abr/2023, célula a célula no P0/P1, máscara terra–mar e relógio | `results/resource_maps/meq07_2/` e `results/report/assets/interactive/meq07_2/` |
 
 Os números do texto são calculados pelo gerador a partir dessas tabelas. As frases de interpretação não são: **releia os capítulos 3 a 7 sempre que os dados mudarem.** Última releitura: 02/01/2027, com o relógio do P0 e do P1 corrigido e os mapas dos 20 meses. Os avisos “ERA5 parcial” só voltam se faltar algum mês.
 

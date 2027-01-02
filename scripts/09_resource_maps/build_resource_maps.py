@@ -71,6 +71,7 @@ def main() -> int:
     for n in ("repo", "data", "acc", "mask", "out"):
         ap.add_argument(f"--{n}", type=Path, required=True)
     ap.add_argument("--allow-partial", action="store_true", help="test on the months already written")
+    ap.add_argument("--last", default="2023-06", help="last complete month (YYYY-MM); every month from 2021-11 to it must exist")
     a = ap.parse_args()
     sys.path.insert(0, str(a.repo / "src"))
     from mpas_meqbr import era5, plotting, sci_colormaps
@@ -82,7 +83,7 @@ def main() -> int:
     truesea, turned = (mesh["landmask"] == 0) & ~mask["turned"], mask["turned"]
 
     X, qc = {}, []
-    want = pd.period_range("2021-11", "2023-06", freq="M").astype(str)
+    want = pd.period_range("2021-11", a.last, freq="M").astype(str)
     for m in want:
         p = a.acc / f"maps_{m}.npz"
         if not p.exists():
@@ -125,7 +126,7 @@ def main() -> int:
     tree = cKDTree(xyz(lat, lon)); dist, near = tree.query(xyz(LA.ravel(), LO.ravel()))
     dist, near = dist.reshape(LA.shape), near.reshape(LA.shape)
     en = np.abs(LA.ravel()[:, None] - elat).argmin(1), np.abs(LO.ravel()[:, None] - elon).argmin(1)
-    shown = dist <= 8
+    shown = dist <= 0.7 * np.sqrt(area * 2 / 3 ** .5)[near]        # inside the nearest hexagon: spacing grows away from the coast
     have = {int(m[5:]) for m in X}
     periods = {k: v for k, v in PERIODS.items() if set(v) <= have} or {"ano": sorted(have)}
     F = {p: (derive(balanced(X, c)), derive(balanced(E, c))) for p, c in periods.items()}

@@ -1,0 +1,16 @@
+site,lat,lon,pixel_landuse,site_surface_1km,km_to_other_surface,nearest_cell,nearest_cell_mesh,nearest_cell_water_fraction,cell_used,cell_used_km,cell_used_mesh,cell_used_water_fraction,cell_used_turned_into_sea
+P0,-2.694107,-42.554807,5,terra,2.6,12266,mar,0.0,12266,1.92,mar,0.0,True
+LPI,-4.8789425,-37.1478801,17,mar,4.5,84205,mar,1.0,84205,0.59,mar,1.0,False
+P1,-2.724877,-42.575182,8,terra,4.0,12266,mar,0.0,12266,2.18,mar,0.0,True
+ANM,-4.70467,-36.82571,17,mar,27.1,35433,mar,1.0,35433,2.26,mar,1.0,False
+81752099999 PARNAIBA (INMET A),-3.067,-41.783,9,terra,4.2,5622,terra,0.0,5622,2.1,terra,0.0,False
+82288099999 PARNAIBA / Joao Silva Filho,-2.894,-41.732,10,terra,7.8,67251,terra,0.0,67251,1.97,terra,0.0,False
+81715099999 SAO LUIS (INMET A),-2.533,-44.217,13,terra,7.9,93980,terra,0.0,93980,2.14,terra,0.0,False
+82281099999 SAO LUIS / Cunha Machado,-2.585,-44.234,10,terra,11.3,78997,terra,0.0,78997,1.95,terra,0.0,False
+81758099999 FORTALEZA (INMET A),-3.8,-38.533,13,terra,10.2,91345,terra,0.0,91345,2.59,terra,0.0,False
+82398099999 FORTALEZA / Pinto Martins,-3.776,-38.533,10,terra,7.8,91345,terra,0.0,91345,1.48,terra,0.0,False
+81798099999 JAGUARUANA (INMET A),-4.783,-37.783,8,terra,27.3,77961,terra,0.0,77961,2.41,terra,0.0,False
+82591099999 MOSSORO / Dix-Sept Rosado,-5.202,-37.364,13,terra,2.0,13170,terra,0.04,13170,1.2,terra,0.04,False
+81835099999 APODI (INMET A),-5.627,-37.832,9,terra,5.6,49978,terra,0.0,49978,1.35,terra,0.0,False
+82595099999 CALCANHAR (cape lighthouse),-5.167,-35.483,7,terra,2.0,70878,mar,0.73,21434,2.85,terra,0.04,False
+81754099999 SOBRAL (INMET A),-3.75,-40.35,10,terra,13.0,1442,terra,0.0,1442,1.73,terra,0.0,False

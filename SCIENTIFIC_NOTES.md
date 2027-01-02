@@ -270,7 +270,14 @@ with too little nocturnal stability near the ground **[UNCERTAIN]**: there is no
 temperature profile to test it. At P0 the nearest land cell is 5.7 km away and is
 slightly worse.
 
-@@NOTESMAPS@@
+**Maps, 2021-11 to 2023-04.** All calendar months are covered and weighted equally
+(November–April from two years, May–October from 2022 only). Over the sea at 100 m,
+`EXP03` WPD exceeds ERA5 by 47 % within 20 km of land and by 20 % at 20–50 km; the
+difference vanishes at 100–200 km (−1 %), but only because −25 % and −21 % in DJF
+and MAM offset +8 % and +9 % in JJA and SON. The only validated 100 m measurement
+over the sea, LPI, is 5 km from land and supports the coastal excess (WPD bias −9 %
+in `EXP03`, −45 % in ERA5). Nothing tests the field beyond 20 km. The maps are not
+bias corrected, and 18 months are not a climatology.
 
 ### 2026-11-11 — MEQ-03 selection re-opened with the EOSOLAR P1 SODAR — **[decision record; no new result]**
 

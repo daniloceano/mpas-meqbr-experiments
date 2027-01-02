@@ -245,6 +245,11 @@ def facts(diag):
     F["k1"] = dict(u=u, l=l, e=cell("P1_SODAR", "independentes", "ERA5"), djf=cell("P1_SODAR", "DJF", "terra"),
                    lid_u=cell("P1_LiDAR", "todos", "usada"), lid_l=cell("P1_LiDAR", "todos", "terra"), p0_l=cell("P0_LiDAR", "independentes", "terra"),
                    a_obs=night("P1_SODAR", -1), a_u=night("P1_SODAR", u.cell), a_l=night("P1_SODAR", l.cell))
+    b = pd.read_csv(RM / "sea_band_statistics.csv")
+    F["band"] = {(p, c): q.iloc[0] for (p, c), q in b[b.sector.str.startswith("Toda")].groupby(["period", "band_km"])}
+    q = b[(b.period == "ano") & (b.band_km == "20–50")].sort_values("wpd_exp03")
+    F["sec"] = dict(hi=q.iloc[-1], lo=q.iloc[0])
+    F["coast"] = pd.read_csv(RM / "mask_effect_coast.csv").groupby(["km_to_sea", "group"]).first().loc["0–8"]
     F["mask"] = pd.read_csv(RM / "mask_summary.csv").set_index("item").value
     t = pd.read_csv(RM / "cells_turned_into_sea.csv")
     F["fict_box"] = int((t.lon.between(*BBOX[:2]) & t.lat.between(*BBOX[2:])).sum())
